@@ -33,6 +33,12 @@ ecad parts collect my-part.zip --to . --maker "Maker Name"
 ecad parts check .
 ```
 
+## Every part is looked at before it goes in
+
+Nothing goes in by itself. The automatic check finds missing fields, pads and files, but it can't know whether pin 3
+really is the output. So somebody of Falkonda compares each part with its data sheet, and only then merges it. That holds
+for everybody, and for parts that a program made too.
+
 ## Look at somebody's part
 
 1. Open the data sheet at the maker's page.
