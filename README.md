@@ -26,6 +26,9 @@ A program checks every part: all pins have pads, no two pads touch by mistake, w
 name, maker and data sheet are there. It can't know if a pin has the right **name**. So a person compares the
 table of pins with the data sheet before the part goes in.
 
+The first parts, of SG Micro, were made by Falkonda from the data sheets, and no person compared each one. A pin went in
+only where the drawing and the table of pins say the same.
+
 Still, compare a part with its data sheet before you order boards. Nobody gives a warranty. Did you find a mistake?
 [Tell us](../../issues/new?template=mistake.yml).
 

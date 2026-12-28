@@ -1,0 +1,216 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(symbol "SGM41100A"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -2.54 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SGM41100A"
+			(at 6.35 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "SG_Micro:TDFN-6-1EP_2x1.5mm_P0.5mm_EP0.9x1.1mm"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.sg-micro.com/product/SGM41100A"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "True Monolithic Li-Ion/Polymer Battery Protector in Tiny Thin Package"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "battery protection ics SGM41100A-420M03YUDT6G/TR SGM41100A-420M05YUDT6G/TR SGM41100A-420M09YUDT6G/TR SGM41100A-420N03YUDT6G/TR SGM41100A-420N05YUDT6G/TR SGM41100A-420N09YUDT6G/TR SGM41100A-420O03YUDT6G/TR SGM41100A-420O05YUDT6G/TR SGM41100A-420O09YUDT6G/TR SGM41100A-420P03YUDT6G/TR SGM41100A-420P05YUDT6G/TR SGM41100A-420P09YUDT6G/TR SGM41100A-425M03YUDT6G/TR SGM41100A-425M05YUDT6G/TR SGM41100A-425M09YUDT6G/TR SGM41100A-425N03YUDT6G/TR SGM41100A-425N05YUDT6G/TR SGM41100A-425N09YUDT6G/TR SGM41100A-425O03YUDT6G/TR SGM41100A-425O05YUDT6G/TR SGM41100A-425O09YUDT6G/TR SGM41100A-425P03YUDT6G/TR SGM41100A-425P05YUDT6G/TR SGM41100A-425P09YUDT6G/TR SGM41100A-430M03YUDT6G/TR SGM41100A-430M05YUDT6G/TR SGM41100A-430M09YUDT6G/TR SGM41100A-430N03YUDT6G/TR SGM41100A-430N05YUDT6G/TR SGM41100A-430N09YUDT6G/TR SGM41100A-430O03YUDT6G/TR SGM41100A-430O05YUDT6G/TR SGM41100A-430O09YUDT6G/TR SGM41100A-430P03YUDT6G/TR SGM41100A-430P05YUDT6G/TR SGM41100A-430P09YUDT6G/TR SGM41100A-435M03YUDT6G/TR SGM41100A-435M05YUDT6G/TR SGM41100A-435M09YUDT6G/TR SGM41100A-435N03YUDT6G/TR SGM41100A-435N05YUDT6G/TR SGM41100A-435N09YUDT6G/TR SGM41100A-435O03YUDT6G/TR SGM41100A-435O05YUDT6G/TR SGM41100A-435O09YUDT6G/TR SGM41100A-435P03YUDT6G/TR SGM41100A-435P05YUDT6G/TR SGM41100A-435P09YUDT6G/TR SGM41100A-440M03YUDT6G/TR SGM41100A-440M05YUDT6G/TR SGM41100A-440M09YUDT6G/TR SGM41100A-440N03YUDT6G/TR SGM41100A-440N05YUDT6G/TR SGM41100A-440N09YUDT6G/TR SGM41100A-440O03YUDT6G/TR SGM41100A-440O05YUDT6G/TR SGM41100A-440O09YUDT6G/TR SGM41100A-440P03YUDT6G/TR SGM41100A-440P05YUDT6G/TR SGM41100A-440P09YUDT6G/TR SGM41100A-445M03YUDT6G/TR SGM41100A-445M05YUDT6G/TR SGM41100A-445M09YUDT6G/TR SGM41100A-445N03YUDT6G/TR SGM41100A-445N05YUDT6G/TR SGM41100A-445N09YUDT6G/TR SGM41100A-445O03YUDT6G/TR SGM41100A-445O05YUDT6G/TR SGM41100A-445O09YUDT6G/TR SGM41100A-445P03YUDT6G/TR SGM41100A-445P05YUDT6G/TR SGM41100A-445P09YUDT6G/TR SGM41100A-450M03YUDT6G/TR SGM41100A-450M05YUDT6G/TR SGM41100A-450M09YUDT6G/TR SGM41100A-450N03YUDT6G/TR SGM41100A-450N05YUDT6G/TR SGM41100A-450N09YUDT6G/TR SGM41100A-450O03YUDT6G/TR SGM41100A-450O05YUDT6G/TR SGM41100A-450O09YUDT6G/TR SGM41100A-450P03YUDT6G/TR SGM41100A-450P05YUDT6G/TR SGM41100A-450P09YUDT6G/TR SGM41100A-455M03YUDT6G/TR SGM41100A-455M05YUDT6G/TR SGM41100A-455M09YUDT6G/TR SGM41100A-455N03YUDT6G/TR SGM41100A-455N05YUDT6G/TR SGM41100A-455N09YUDT6G/TR SGM41100A-455O03YUDT6G/TR SGM41100A-455O05YUDT6G/TR SGM41100A-455O09YUDT6G/TR SGM41100A-455P03YUDT6G/TR SGM41100A-455P05YUDT6G/TR SGM41100A-455P09YUDT6G/TR"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "SG Micro"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SGM41100A_1_1"
+			(rectangle
+				(start -10.16 5.08)
+				(end 10.16 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin bidirectional line
+				(at -12.7 0 0)
+				(length 2.54)
+				(name "BYPS"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 7.62 270)
+				(length 2.54)
+				(name "PCKP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 7.62 270)
+				(length 2.54)
+				(name "PCKN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 7.62 270)
+				(length 2.54)
+				(hide yes)
+				(name "PCKN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 5.08 7.62 270)
+				(length 2.54)
+				(name "BATN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 7.62 270)
+				(length 2.54)
+				(hide yes)
+				(name "BATN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(hide yes)
+				(name "NC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+)
