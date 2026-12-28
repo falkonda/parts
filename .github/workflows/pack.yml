@@ -1,0 +1,38 @@
+# Makes the pack that Falkonda reads, after every change of a part.
+name: Pack
+
+on:
+  push:
+    branches: [main]
+    paths: ['*.kicad_symdir/**', '*.pretty/**', '*.3dshapes/**', about.txt, .github/falkonda.txt]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pack
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/checker
+      - run: |
+          ecad-collection check .
+          ecad-collection pack . out
+          gh release view pack > /dev/null 2>&1 || gh release create pack --title "Parts for Falkonda" \
+            --notes "Falkonda reads these files by itself. You don't need to download them."
+          # The pack first, and then the small file that names it.
+          gh release upload pack out/falkonda-parts-*.pack --clobber
+          gh release upload pack out/newest.txt --clobber
+          # Somebody may still read an older one. The last 30 stay.
+          gh release view pack --json assets --jq '[.assets[] | select(.name | endswith(".pack"))] | sort_by(.createdAt) | reverse | .[30:] | .[].name' |
+            while read -r old; do gh release delete-asset pack "$old" --yes; done

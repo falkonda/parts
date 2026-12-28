@@ -1,0 +1,35 @@
+# Builds the program that checks the parts, from the source of Falkonda at the commit in `falkonda.txt`.
+name: Checker
+description: Puts ecad-collection on the path
+runs:
+  using: composite
+  steps:
+    - id: at
+      shell: bash
+      run: |
+        commit=$(tr -d '[:space:]' < .github/falkonda.txt)
+        [[ $commit =~ ^[0-9a-f]{40}$ ]] || { echo "falkonda.txt has to name a commit"; exit 1; }
+        echo "commit=$commit" >> "$GITHUB_OUTPUT"
+        mkdir -p "$RUNNER_TEMP/checker"
+        echo "$RUNNER_TEMP/checker" >> "$GITHUB_PATH"
+    - id: cache
+      uses: actions/cache@v5
+      with:
+        path: ${{ runner.temp }}/checker
+        key: checker-${{ runner.os }}-${{ steps.at.outputs.commit }}
+    - if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/checkout@v7
+      with:
+        repository: falkonda/falkonda-ecad
+        ref: ${{ steps.at.outputs.commit }}
+        path: tool
+        persist-credentials: false
+    - if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        CARGO_PROFILE_RELEASE_LTO: "off"
+        CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      run: |
+        cargo build --release --locked --manifest-path tool/Cargo.toml -p ecad-collection
+        cp tool/target/release/ecad-collection "$RUNNER_TEMP/checker/"
+        rm -rf tool

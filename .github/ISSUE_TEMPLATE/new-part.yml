@@ -1,0 +1,33 @@
+name: Give a part to everyone
+description: Drop the zip that Falkonda made. No Git needed.
+title: "New part: "
+labels: ["new part"]
+body:
+  - type: input
+    id: maker
+    attributes:
+      label: Maker
+      description: Who makes the part? For example Texas Instruments.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: Drop the zip file here. It has the symbol, the footprint and the 3D file.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything to know?
+      description: For example which page of the data sheet has the pins.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you send it
+      options:
+        - label: I made these files, or their licence allows to hand them on. They may be used as said in LICENSE.md.
+          required: true
+        - label: I compared the pins with the data sheet.
+          required: false

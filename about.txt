@@ -1,0 +1,3 @@
+Name: Falkonda parts
+Licence: CC-BY-SA 4.0 with an exception for designs
+Credits: the people who added parts at github.com/falkonda/parts
