@@ -43,7 +43,7 @@ Maker_Name.3dshapes/PACKAGE.step
 ```
 
 The folder [standard](standard) is apart from these: screw holes, fiducials, pin headers, test points,
-chip resistors and capacitors, DIP and SO chips, whose sizes come from standards.
+chip resistors, capacitors, inductors and fuses, diodes, transistor packages, DIP and SO chips, whose sizes come from standards.
 
 ## Licence
 
