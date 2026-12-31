@@ -1,0 +1,219 @@
+(footprint "SolderWire-2sqmm_1x02_P7.8mm_D2mm_OD3.9mm_Relief"
+	(version 20240108)
+	(generator "ecad")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Place to solder 2 wires of 2 mm2, copper 2 mm, with insulation 3.9 mm, a hole that holds each")
+	(tags "wire cable solder")
+	(attr exclude_from_pos_files exclude_from_bom)
+	(property "Reference" "REF**"
+		(at 3.9 -3.15 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SolderWire-2sqmm_1x02_P7.8mm_D2mm_OD3.9mm_Relief"
+		(at 3.9 26.8 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 3.9 11.825 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -2.9 -2.45)
+		(end 10.5 -2.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 10.5 -2.45)
+		(end 10.5 26.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 10.5 26.1)
+		(end -2.9 26.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -2.9 26.1)
+		(end -2.9 -2.45)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_poly
+		(pts
+			(xy -2.25 0) (xy -2.65 -0.25) (xy -2.65 0.25)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.95 -1.95)
+		(end 1.95 -1.95)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 1.95 -1.95)
+		(end 1.95 23.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 1.95 23.4)
+		(end -1.95 23.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -1.95 23.4)
+		(end -1.95 -1.95)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -2.06 2.25)
+		(end -2.06 20.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 2.06 2.25)
+		(end 2.06 20.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 5.85 -1.95)
+		(end 9.75 -1.95)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 9.75 -1.95)
+		(end 9.75 23.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 9.75 23.4)
+		(end 5.85 23.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 5.85 23.4)
+		(end 5.85 -1.95)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 5.74 2.25)
+		(end 5.74 20.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 9.86 2.25)
+		(end 9.86 20.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 3.9 3.9)
+		(drill 2.5)
+		(layers "*.Cu" "*.Mask")
+		(roundrect_rratio 0.064103)
+	)
+	(pad "" np_thru_hole circle
+		(at 0 23.4)
+		(size 4.4 4.4)
+		(drill 4.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "2" thru_hole circle
+		(at 7.8 0)
+		(size 3.9 3.9)
+		(drill 2.5)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at 7.8 23.4)
+		(size 4.4 4.4)
+		(drill 4.4)
+		(layers "*.Cu" "*.Mask")
+	)
+)
