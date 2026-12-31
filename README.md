@@ -42,6 +42,8 @@ Maker_Name.pretty/FOOTPRINT.kicad_mod
 Maker_Name.3dshapes/PACKAGE.step
 ```
 
+The folder [standard](standard) is apart from these: screw holes, fiducials and net ties, which have no maker.
+
 ## Licence
 
 [CC-BY-SA 4.0 with an exception for designs](LICENSE.md), the same as KiCad's libraries. What you design with these
