@@ -1,3 +1,10 @@
+<p align="center">
+  <a href="https://github.com/falkonda/falkonda"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset=".github/pictures/find-a-part-still.webp">
+    <img src=".github/pictures/find-a-part.webp" width="100%" alt="A film of Falkonda's window: somebody types SGM722, the amplifier from this collection is found, put on the schematic, and Falkonda draws the two capacitors that belong to it">
+  </picture></a>
+</p>
+
 # Falkonda parts
 
 Symbols, footprints and 3D files of electronic parts, collected by the people who use them.
