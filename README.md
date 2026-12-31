@@ -1,7 +1,7 @@
 # Falkonda parts
 
 Symbols, footprints and 3D files of electronic parts, collected by the people who use them.
-[Falkonda](https://github.com/falkonda/falkonda-ecad) finds these parts when you search, and loads one when you pick
+[Falkonda](https://github.com/falkonda/falkonda) finds these parts when you search, and loads one when you pick
 it. KiCad can open the same folders.
 
 ## Use a part
