@@ -73,8 +73,8 @@
 		(layer "F.CrtYd")
 	)
 	(fp_line
-		(start -0.7325 -5.715)
-		(end 1.05 -5.715)
+		(start -0.9325 -5.715)
+		(end 1.25 -5.715)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -82,8 +82,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.05 -5.715)
-		(end 1.05 5.715)
+		(start 1.25 -5.715)
+		(end 1.25 5.715)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -91,8 +91,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.05 5.715)
-		(end -1.05 5.715)
+		(start 1.25 5.715)
+		(end -1.25 5.715)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -100,8 +100,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 5.715)
-		(end -1.05 -5.3975)
+		(start -1.25 5.715)
+		(end -1.25 -5.3975)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -109,8 +109,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 -5.3975)
-		(end -0.7325 -5.715)
+		(start -1.25 -5.3975)
+		(end -0.9325 -5.715)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -118,7 +118,7 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 -5.28)
+		(start -1.25 -5.28)
 		(end -2.5 -5.28)
 		(stroke
 			(width 0.1)
@@ -137,7 +137,7 @@
 	)
 	(fp_line
 		(start -2.5 -4.88)
-		(end -1.05 -4.88)
+		(end -1.25 -4.88)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -145,8 +145,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 -4.88)
-		(end -1.05 -5.28)
+		(start -1.25 -4.88)
+		(end -1.25 -5.28)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -154,7 +154,7 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.05 -4.01)
+		(start 1.25 -4.01)
 		(end 2.5 -4.01)
 		(stroke
 			(width 0.1)
@@ -173,7 +173,7 @@
 	)
 	(fp_line
 		(start 2.5 -3.61)
-		(end 1.05 -3.61)
+		(end 1.25 -3.61)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -181,8 +181,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.05 -3.61)
-		(end 1.05 -4.01)
+		(start 1.25 -3.61)
+		(end 1.25 -4.01)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -190,7 +190,7 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 -2.74)
+		(start -1.25 -2.74)
 		(end -2.5 -2.74)
 		(stroke
 			(width 0.1)
@@ -209,7 +209,7 @@
 	)
 	(fp_line
 		(start -2.5 -2.34)
-		(end -1.05 -2.34)
+		(end -1.25 -2.34)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -217,8 +217,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 -2.34)
-		(end -1.05 -2.74)
+		(start -1.25 -2.34)
+		(end -1.25 -2.74)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -226,7 +226,7 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.05 -1.47)
+		(start 1.25 -1.47)
 		(end 2.5 -1.47)
 		(stroke
 			(width 0.1)
@@ -245,7 +245,7 @@
 	)
 	(fp_line
 		(start 2.5 -1.07)
-		(end 1.05 -1.07)
+		(end 1.25 -1.07)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -253,8 +253,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.05 -1.07)
-		(end 1.05 -1.47)
+		(start 1.25 -1.07)
+		(end 1.25 -1.47)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -262,7 +262,7 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 -0.2)
+		(start -1.25 -0.2)
 		(end -2.5 -0.2)
 		(stroke
 			(width 0.1)
@@ -281,7 +281,7 @@
 	)
 	(fp_line
 		(start -2.5 0.2)
-		(end -1.05 0.2)
+		(end -1.25 0.2)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -289,8 +289,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 0.2)
-		(end -1.05 -0.2)
+		(start -1.25 0.2)
+		(end -1.25 -0.2)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -298,7 +298,7 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.05 1.07)
+		(start 1.25 1.07)
 		(end 2.5 1.07)
 		(stroke
 			(width 0.1)
@@ -317,7 +317,7 @@
 	)
 	(fp_line
 		(start 2.5 1.47)
-		(end 1.05 1.47)
+		(end 1.25 1.47)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -325,8 +325,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.05 1.47)
-		(end 1.05 1.07)
+		(start 1.25 1.47)
+		(end 1.25 1.07)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -334,7 +334,7 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 2.34)
+		(start -1.25 2.34)
 		(end -2.5 2.34)
 		(stroke
 			(width 0.1)
@@ -353,7 +353,7 @@
 	)
 	(fp_line
 		(start -2.5 2.74)
-		(end -1.05 2.74)
+		(end -1.25 2.74)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -361,8 +361,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 2.74)
-		(end -1.05 2.34)
+		(start -1.25 2.74)
+		(end -1.25 2.34)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -370,7 +370,7 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.05 3.61)
+		(start 1.25 3.61)
 		(end 2.5 3.61)
 		(stroke
 			(width 0.1)
@@ -389,7 +389,7 @@
 	)
 	(fp_line
 		(start 2.5 4.01)
-		(end 1.05 4.01)
+		(end 1.25 4.01)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -397,8 +397,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start 1.05 4.01)
-		(end 1.05 3.61)
+		(start 1.25 4.01)
+		(end 1.25 3.61)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -406,7 +406,7 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 4.88)
+		(start -1.25 4.88)
 		(end -2.5 4.88)
 		(stroke
 			(width 0.1)
@@ -425,7 +425,7 @@
 	)
 	(fp_line
 		(start -2.5 5.28)
-		(end -1.05 5.28)
+		(end -1.25 5.28)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -433,8 +433,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.05 5.28)
-		(end -1.05 4.88)
+		(start -1.25 5.28)
+		(end -1.25 4.88)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -442,8 +442,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -1.16 -5.825)
-		(end 1.16 -5.825)
+		(start -1.36 -5.825)
+		(end 1.36 -5.825)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -451,8 +451,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.16 5.825)
-		(end 1.16 5.825)
+		(start -1.36 5.825)
+		(end 1.36 5.825)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -460,8 +460,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.16 -5.825)
-		(end -1.16 -5.72)
+		(start -1.36 -5.825)
+		(end -1.36 -5.72)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -469,8 +469,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.16 -4.44)
-		(end -1.16 -3.18)
+		(start -1.36 -4.44)
+		(end -1.36 -3.18)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -478,8 +478,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.16 -1.9)
-		(end -1.16 -0.64)
+		(start -1.36 -1.9)
+		(end -1.36 -0.64)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -487,8 +487,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.16 0.64)
-		(end -1.16 1.9)
+		(start -1.36 0.64)
+		(end -1.36 1.9)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -496,8 +496,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.16 3.18)
-		(end -1.16 4.44)
+		(start -1.36 3.18)
+		(end -1.36 4.44)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -505,8 +505,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.16 5.72)
-		(end -1.16 5.825)
+		(start -1.36 5.72)
+		(end -1.36 5.825)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -514,8 +514,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 1.16 -5.825)
-		(end 1.16 -4.45)
+		(start 1.36 -5.825)
+		(end 1.36 -4.45)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -523,8 +523,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 1.16 -3.17)
-		(end 1.16 -1.91)
+		(start 1.36 -3.17)
+		(end 1.36 -1.91)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -532,8 +532,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 1.16 -0.63)
-		(end 1.16 0.63)
+		(start 1.36 -0.63)
+		(end 1.36 0.63)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -541,8 +541,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 1.16 1.91)
-		(end 1.16 3.17)
+		(start 1.36 1.91)
+		(end 1.36 3.17)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -550,8 +550,8 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start 1.16 4.45)
-		(end 1.16 5.825)
+		(start 1.36 4.45)
+		(end 1.36 5.825)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -559,7 +559,7 @@
 		(layer "F.SilkS")
 	)
 	(fp_line
-		(start -1.16 -5.72)
+		(start -1.36 -5.72)
 		(end -3 -5.72)
 		(stroke
 			(width 0.12)

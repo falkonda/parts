@@ -1,34 +1,36 @@
 # Parts that follow from standards
 
-6291 footprints of our own. Nothing is taken from KiCad's files.
+8037 footprints of our own. Nothing is taken from KiCad's files.
 
 | Library | What is in it | Sizes from |
 | --- | --- | --- |
 | `MountingHole`, `Fiducial`, `NetTie` | 517: screw holes (M1.6 to M10), tooling holes, fiducials, net ties | ISO 273, ISO 7380, DIN 965, ISO 14580, ISO 7089 |
-| `Connector_PinHeader_1.00mm`, `_1.27mm`, `_2.00mm`, `_2.54mm` | 834: headers upright, angled, and for the surface; 2.00 mm is complete | data sheets of GCT, Adam Tech, Harwin, Würth, Connfly, TE |
-| `Connector_PinSocket_2.54mm`, `_1.27mm` | 120: sockets upright, 1 to 40 rows | data sheets of two makers each |
-| `Connector_JST` | 375: XH, PH, EH, ZH, VH, XA, ZE, PHD, PUD, GH, SH | the sheet of each series |
+| `Connector_PinHeader_1.00mm`, `_1.27mm`, `_2.00mm`, `_2.54mm` | 912: headers upright, angled, and for the surface; 2.00 mm and 2.54 mm are complete | data sheets of GCT, Adam Tech, Harwin, Würth, Connfly, TE |
+| `Connector_PinSocket_1.00mm`, `_1.27mm`, `_2.00mm`, `_2.54mm` | 870: sockets upright, angled, and for the surface; 1.00 mm and 2.54 mm are complete | data sheets of GCT, Connfly, Sullins, Platan, Würth |
+| `Connector_JST` | 487: XH, PH, EH, ZH, VH, XA, ZE, PHD, PUD, GH, SH, SUR, SHL | the sheet of each series |
 | `Connector_Molex` | 300: PicoBlade, Micro-Fit, KK 396, SPOX, DuraClik and others | drawings of Molex |
-| `Connector_IDC` | 70: box headers, with and without levers | data sheets of three makers |
-| `Connector_Phoenix_…` (4), `TerminalBlock_Phoenix` | 610: headers MC, MCV, MSTB, GMSTB, screw terminals MKDS, PT, MPT | drilling plans of Phoenix Contact |
-| `Connector_Samtec_HLE_SMD` | 290: sockets for the surface | the land pattern of Samtec |
+| `Connector_IDC` | 122: box headers, with and without levers, with holes for bolts | data sheets of four makers |
+| `Connector_Phoenix_…` (5), `TerminalBlock_Phoenix` | 680: headers MC, MCV, MSTB, GMSTB, terminals with springs SPT, screw terminals MKDS, PT, MPT | drilling plans of Phoenix Contact |
+| `Connector_Samtec_…` (6), `Connector_Hirose_DF40` | 654: connectors from board to board, HLE, HSEC8, T1M, FSI, ERF8, ERM8, UMPT, DF40 | drawings of the makers |
+| `Connector_FFC-FPC` | 100: for flat cables | catalogue of TE |
+| `Connector_Dsub` | 64: straight and over the edge, 2 and 3 rows | data sheets of seven makers |
 | `Connector_Wire` | 330: places to solder wires to | copper and insulation |
 | `TestPoint` | 45: pads, holes, bent wires | plain geometry |
-| `Resistor_SMD`, `Capacitor_SMD` | 99: 01005 to 2512 and 01005 to 2225, also for soldering by hand; MELF; electrolytic 4 to 10 mm | data sheets of two makers each |
-| `Capacitor_Tantalum_SMD` | 24: cases A to E, S to Y, also for soldering by hand | data sheets of two makers |
+| `Resistor_SMD`, `Capacitor_SMD` | 111: 01005 to 2816 and 01005 to 2225, also for soldering by hand; MELF; electrolytic 4 to 10 mm | data sheets of two makers each |
+| `Capacitor_Tantalum_SMD` | 38: cases A to F, H, I, P, R to Y, also for soldering by hand | data sheets of Kemet, Kyocera AVX, Vishay |
 | `Capacitor_THT`, `Resistor_THT`, `Diode_THT` | 439: parts with wires, lying and standing, bridge rectifiers, shunts | data sheets, JEDEC DO-204 |
 | `Package_TO_SOT_THT` | 90: TO-220, TO-220F, TO-247, TO-126, TO-251, TO-262, TO-92, TO-3, metal cans | data sheets, MIL-HDBK-6100 |
 | `LED_THT` | 74: LEDs with legs, upright and lying | data sheets |
 | `Crystal` | 75: for the surface, in round cans, HC-49 to HC-52 | data sheets of Micro Crystal, Seiko Epson, Abracon and others |
-| `Button_Switch_SMD` | 56: DIP switches | data sheets of CTS, Omron, Nidec Copal |
+| `Button_Switch_SMD`, `Button_Switch_THT` | 174: DIP switches, push buttons, slide switches | data sheets of CTS, Omron, C&K, Panasonic, Alps and others |
 | `Mounting_Wuerth` | 190: steel spacers | drawings of Würth |
 | `Inductor_SMD` | 484: power inductors of 13 makers, inductors and ferrite beads 0402 to 1812 | data sheets of the makers |
 | `Inductor_THT` | 98: inductors with wires, ring cores, chokes for the mains | data sheets of five makers |
 | `Varistor` | 95: discs of 5 to 20 mm | data sheet of EPCOS |
 | `Jumper`, `Panelization` | 56: jumpers to solder, holes to break boards apart | plain geometry |
-| `Fuse` | 10: resettable fuses 0805 to 2920, also for soldering by hand | data sheets of two makers |
+| `Fuse` | 14: 0402 to 2920, melting and resettable, also for soldering by hand | data sheets of two makers |
 | `LED_SMD` | 6: 0603 to 1206, also for soldering by hand | data sheets of two makers |
-| `Diode_SMD` | 10: SMA, SMB, SMC, SMF, SOD-123, SOD-323, SOD-523, SOD-923, MELF, MiniMELF | data sheets of two makers each |
+| `Diode_SMD` | 18: SMA, SMB, SMC, SMF, SOD-123, SOD-323, SOD-523, SOD-923, MELF, MiniMELF, chips 0603 to 3220 | data sheets of two makers each |
 | `Package_TO_SOT_SMD` | 19: SOT-23, TSOT-23, SC-70, SOT-89, SOT-223, TO-252, TO-263 | data sheets of two makers each, JEDEC |
 | `Package_BGA` | 69: pitch of 0.4 to 1 mm | NXP AN10778, IPC-7351 |
 | `Package_DIP` | 216: 4 to 64 leads, also ceramic, in sockets, and bent for the surface | JEDEC MS-001, MS-011, data sheets |

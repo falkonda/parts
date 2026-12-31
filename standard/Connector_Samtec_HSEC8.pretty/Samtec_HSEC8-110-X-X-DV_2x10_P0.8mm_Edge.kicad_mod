@@ -1,0 +1,338 @@
+(footprint "Samtec_HSEC8-110-X-X-DV_2x10_P0.8mm_Edge"
+	(version 20240108)
+	(generator "ecad")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Edge of a board for the socket Samtec HSEC8-110-DV, 2 rows of 10, 0.8 mm pitch. Gold on the contacts, end of the board cut at 30 degrees, 0.45 mm")
+	(tags "samtec edge card gold fingers")
+	(attr exclude_from_pos_files exclude_from_bom)
+	(property "Reference" "REF**"
+		(at 0 -7.35 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Samtec_HSEC8-110-X-X-DV_2x10_P0.8mm_Edge"
+		(at 0 0.95 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -3.2 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -4.875 -6.65)
+		(end 4.875 -6.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 4.875 -6.65)
+		(end 4.875 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 4.875 0.25)
+		(end -4.875 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -4.875 0.25)
+		(end -4.875 -6.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -4.625 -6.4)
+		(end 4.625 -6.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 4.625 -6.4)
+		(end 4.625 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 4.625 0)
+		(end -4.625 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -4.625 0)
+		(end -4.625 -6.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -4.625 -6.4)
+		(end 4.625 -6.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -4.875 -6.65)
+		(end 4.875 -6.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "B.CrtYd")
+	)
+	(fp_line
+		(start 4.875 -6.65)
+		(end 4.875 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "B.CrtYd")
+	)
+	(fp_line
+		(start 4.875 0.25)
+		(end -4.875 0.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "B.CrtYd")
+	)
+	(fp_line
+		(start -4.875 0.25)
+		(end -4.875 -6.65)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "B.CrtYd")
+	)
+	(fp_line
+		(start -4.625 -6.4)
+		(end 4.625 -6.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "B.Fab")
+	)
+	(fp_line
+		(start 4.625 -6.4)
+		(end 4.625 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "B.Fab")
+	)
+	(fp_line
+		(start 4.625 0)
+		(end -4.625 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "B.Fab")
+	)
+	(fp_line
+		(start -4.625 0)
+		(end -4.625 -6.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "B.Fab")
+	)
+	(fp_line
+		(start -4.625 -6.4)
+		(end 4.625 -6.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "B.SilkS")
+	)
+	(fp_line
+		(start -4.625 -5)
+		(end -4.625 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+	)
+	(fp_line
+		(start 4.625 0)
+		(end 4.625 -5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+	)
+	(fp_line
+		(start -4.625 0)
+		(end 4.625 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Edge.Cuts")
+	)
+	(fp_text user "Cut at 30 degrees, 0.45 mm"
+		(at 0 1.2 0)
+		(layer "Cmts.User")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.11)
+			)
+		)
+	)
+	(pad "1" connect rect
+		(at -3.6 -2.4)
+		(size 0.55 2.8)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "2" connect rect
+		(at -3.6 -2.4)
+		(size 0.55 2.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "3" connect rect
+		(at -2.8 -2.4)
+		(size 0.55 2.8)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "4" connect rect
+		(at -2.8 -2.4)
+		(size 0.55 2.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "5" connect rect
+		(at -2 -2.4)
+		(size 0.55 2.8)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "6" connect rect
+		(at -2 -2.4)
+		(size 0.55 2.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "7" connect rect
+		(at -1.2 -2.4)
+		(size 0.55 2.8)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "8" connect rect
+		(at -1.2 -2.4)
+		(size 0.55 2.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "9" connect rect
+		(at -0.4 -2.4)
+		(size 0.55 2.8)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "10" connect rect
+		(at -0.4 -2.4)
+		(size 0.55 2.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "11" connect rect
+		(at 0.4 -2.4)
+		(size 0.55 2.8)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "12" connect rect
+		(at 0.4 -2.4)
+		(size 0.55 2.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "13" connect rect
+		(at 1.2 -2.4)
+		(size 0.55 2.8)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "14" connect rect
+		(at 1.2 -2.4)
+		(size 0.55 2.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "15" connect rect
+		(at 2 -2.4)
+		(size 0.55 2.8)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "16" connect rect
+		(at 2 -2.4)
+		(size 0.55 2.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "17" connect rect
+		(at 2.8 -2.4)
+		(size 0.55 2.8)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "18" connect rect
+		(at 2.8 -2.4)
+		(size 0.55 2.8)
+		(layers "B.Cu" "B.Mask")
+	)
+	(pad "19" connect rect
+		(at 3.6 -2.4)
+		(size 0.55 2.8)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "20" connect rect
+		(at 3.6 -2.4)
+		(size 0.55 2.8)
+		(layers "B.Cu" "B.Mask")
+	)
+)
