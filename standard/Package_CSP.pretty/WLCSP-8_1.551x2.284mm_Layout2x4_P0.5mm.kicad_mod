@@ -1,0 +1,207 @@
+(footprint "WLCSP-8_1.551x2.284mm_Layout2x4_P0.5mm"
+	(version 20240108)
+	(generator "ecad")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Chip with 8 balls below it, pitch 0.5 mm, body 1.551 x 2.284 mm, pads of 0.28 mm by NXP AN3846")
+	(tags "BGA")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -2.842 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WLCSP-8_1.551x2.284mm_Layout2x4_P0.5mm"
+		(at 0 2.842 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 0.2585 0.2585)
+				(thickness 0.038775)
+			)
+		)
+	)
+	(fp_line
+		(start -1.7755 -2.142)
+		(end 1.7755 -2.142)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 1.7755 -2.142)
+		(end 1.7755 2.142)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 1.7755 2.142)
+		(end -1.7755 2.142)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -1.7755 2.142)
+		(end -1.7755 -2.142)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -0.38775 -1.142)
+		(end 0.7755 -1.142)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 0.7755 -1.142)
+		(end 0.7755 1.142)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 0.7755 1.142)
+		(end -0.7755 1.142)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -0.7755 1.142)
+		(end -0.7755 -0.75425)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -0.7755 -0.75425)
+		(end -0.38775 -1.142)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -0.8855 -1.252)
+		(end 0.8855 -1.252)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 0.8855 -1.252)
+		(end 0.8855 1.252)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 0.8855 1.252)
+		(end -0.8855 1.252)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -0.8855 1.252)
+		(end -0.8855 -1.252)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_poly
+		(pts
+			(xy -1.0705 -0.75) (xy -1.4705 -1) (xy -1.4705 -0.5)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.SilkS")
+	)
+	(pad "A1" smd circle
+		(at -0.25 -0.75)
+		(size 0.28 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "A2" smd circle
+		(at 0.25 -0.75)
+		(size 0.28 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B1" smd circle
+		(at -0.25 -0.25)
+		(size 0.28 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "B2" smd circle
+		(at 0.25 -0.25)
+		(size 0.28 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "C1" smd circle
+		(at -0.25 0.25)
+		(size 0.28 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "C2" smd circle
+		(at 0.25 0.25)
+		(size 0.28 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "D1" smd circle
+		(at -0.25 0.75)
+		(size 0.28 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "D2" smd circle
+		(at 0.25 0.75)
+		(size 0.28 0.28)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+)
