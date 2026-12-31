@@ -1,0 +1,49 @@
+# Flat chips without legs, sawn from a large plate: QFN and DFN. Pin 1 is at the left, at the back.
+# nx, ny: contacts along the back and front, and along the left and right side. b, l: width and length of a contact.
+# ew, ed: the metal area below, 0 if there is none.
+
+def nolead(name,nx,ny,pitch,w,d,a,b,l,ew,ed):
+ model(name)
+ c=0.2
+ gap=0.02
+ # Contacts are rounded at their inner end and stand out of the plastic a little below.
+ foot=(rect([-w/2,-b/2],[-w/2+l-b/2,b/2])+circle(b/2).at(-w/2+l-b/2,0)).extrude(c)
+ # The saw goes through a bar that is etched to half its thickness from below, and drags the copper a little.
+ foot-=box([-w/2-1,-b,-1],[-w/2+0.05,b,0.02])
+ cut=box([-w/2-0.006,-b/2+0.01,0.03],[-w/2,b/2-0.01,c-0.01])
+ places=[]
+ if ny>0:
+  s=[[0,((ny-1)/2-i)*pitch,0] for i in range(ny)]
+  places+=[foot.at(s),foot.rotate(Z,180).at(s)]
+  cuts=[cut.at(s),cut.rotate(Z,180).at(s)]
+ if nx>0:
+  dy=(d-w)/2
+  s=[[((nx-1)/2-i)*pitch,0,0] for i in range(nx)]
+  places+=[foot.rotate(Z,-90).at(0,dy,0).at(s),foot.rotate(Z,90).at(0,-dy,0).at(s)]
+  cuts+=[cut.rotate(Z,-90).at(0,dy,0).at(s),cut.rotate(Z,90).at(0,-dy,0).at(s)]
+ body=box([-w/2,-d/2,gap],[w/2,d/2,a])
+ # The saw leaves sharp edges, only a little worn.
+ body.chamfer(0.012,Z)
+ body.chamfer(0.008,top)
+ body-=places
+ # Bars that hold the area in the middle run to the corners, inside; the saw shows their ends beside each corner.
+ e=0.075
+ bars=[]
+ for sx in [-1,1]:
+  for sy in [-1,1]:
+   bars+=[box([sx*w/2-0.03,sy*(d/2-0.2)-e,0.1],[sx*w/2+0.03,sy*(d/2-0.2)+e,c]) & box([-w/2-0.004,-d/2,0],[w/2+0.004,d/2,1])]
+ body-=bars
+ paint(places,"tin")
+ paint(cuts,"copper")
+ paint(bars,"copper")
+ if ew>0:
+  k=0.35
+  area=poly([-ew/2,-ed/2],[ew/2,-ed/2],[ew/2,ed/2],[-ew/2+k,ed/2],[-ew/2,ed/2-k],r=0.05).extrude(c)
+  body-=area
+  paint(area,"tin")
+ # The dot of pin 1, burnt by the laser: flat, and lighter than the plastic.
+ r=min(0.2,w*0.05)
+ at=[-w/2+0.5,d/2-0.5]
+ body-=cylinder(r,0.1).at(at[0],at[1],a-0.012)
+ paint(cylinder(r,0.004).at(at[0],at[1],a-0.012),"laser")
+ paint(body,"sawn_epoxy")

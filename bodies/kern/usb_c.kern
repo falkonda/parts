@@ -1,0 +1,89 @@
+# USB-C sockets that lie on the board. The opening is in front.
+# Sizes of the shell, feet, pegs and tails: drawing of GCT USB4105, revision B. Tongue and contacts: USB-C specification.
+
+
+def usb4105(name):
+ model(name)
+ f=-3.675
+ w=8.94
+ h=3.16
+ t=0.3
+ # Shell: a strip of steel, folded to a tube.
+ outer=rect(w,h,r=1.5)
+ inner=rect(w-2*t,h-2*t,r=1.2)
+ rear=2.95
+ shell=(outer-inner).on(XZ).extrude(rear-f).at(0,rear,h/2)
+ shell.fillet(0.07,front)
+ # Below, it ends earlier: there is the plastic with its two pegs.
+ shell-=box([-w,1.95,-1],[w,9,0.9])
+ # Its two ends meet below, held by a dovetail.
+ gap=0.04
+ tail=poly([-0.35,-1.2],[-0.6,-0.5],[0.6,-0.5],[0.35,-1.2])
+ seam=tail.offset(gap/2)-tail.offset(-gap/2)-rect([-0.33,-1.3],[0.33,-1.1])
+ seam+=rect([-gap/2,f-1],[gap/2,-1.2])+rect([-gap/2,-0.5],[gap/2,3])
+ shell-=seam.extrude(0.6).at(z=-0.1)
+ # Feet, cut out of its sides and bent straight down.
+ feet=[]
+ for p in [[-1.075,0.8],[3.105,1.1]]:
+  y=p[0]
+  b=p[1]
+  for s in [-1,1]:
+   shell-=box([s*3.1,y-b/2-0.15,-1],[s*6,y+b/2+0.15,h/2-0.02])
+   foot=poly([-b/2,h/2-0.02],[-b/2,-0.6],[-b/2+0.2,-0.95],[b/2-0.2,-0.95],[b/2,-0.6],[b/2,h/2-0.02]).on(YZ).extrude(t).at(s*(w/2-t/2)-t/2,y,0)
+   foot.fillet(0.04,X,z=[-1,0])
+   feet+=[foot]
+ # Windows in which the plastic snaps.
+ holes=box(1.25,0.8,1).at([[-1.75,1.9,h-0.6],[1.75,1.9,h-0.6]])
+ for q in holes: q.fillet(0.12,Z)
+ shell-=holes
+ nibs=box(1.1,0.55,0.18).at([[-1.75,1.92,h-t-0.02],[1.75,1.92,h-t-0.02]])
+ for q in nibs: q.fillet(0.05,top)
+
+ # Plastic: the block in the back, a step, and the tongue.
+ m=h/2
+ block=rect(w-2*t,h-2*t,r=1.2).on(XZ).extrude(1.35).at(0,rear,m)
+ block+=box([-3.9,1.97,0.04],[3.9,rear,m])
+ block+=nibs
+ step=box([-3.6,0.95,m-0.62],[3.6,2.4,m+0.62])
+ step.fillet(0.1,front)
+ tongue=box([-3.345,f+0.62,m-0.35],[3.345,1,m+0.35])
+ tongue.fillet(0.3,Z,front)
+ tongue.fillet(0.12,front)
+ pegs=cylinder(0.25,1).at([[-2.89,2.605,-0.6],[2.89,2.605,-0.6]])
+ for q in pegs: q.chamfer(0.1,bottom)
+ # The plate in the middle shows at both sides, where the plug snaps in.
+ plate=box([-3.355,f+1.1,m-0.075],[3.355,1.5,m+0.075])
+ notch=box(0.9,0.62,2).at([[-3.355,-1.95,0.5],[3.355,-1.95,0.5]])
+ for q in notch: q.fillet(0.12,Z)
+ plate-=notch
+ tongue-=box(1.0,0.72,2).at([[-3.355,-1.95,0.5],[3.355,-1.95,0.5]])
+ plastic=tongue+step+block+pegs
+ plastic-=plate
+ # Contacts, those for power and ground longer.
+ all=[]
+ for n in [1,4,5,6,7,8,9,12]:
+  x=(n-6.5)*0.5
+  y0=f+1.35
+  if n in [4,5,6,7,8,9]: y0+=0.35
+  if n in [4,9]: y0-=0.35
+  up=box([x-0.125,y0,m+0.3],[x+0.125,0.9,m+0.37])
+  up.fillet(0.03,top)
+  all+=[up,up.mirror(Z,at=[0,0,m])]
+ plastic-=all
+ # Tails behind: out of the block, down, and flat on the board.
+ xs=[-1.75,-1.25,-0.75,-0.25,0.25,0.75,1.25,1.75]
+ for s in [-1,1]:
+  for c in [2.4,3.2]: xs+=[s*c-0.125,s*c+0.125]
+ c=0.15
+ tail=path([0.0,2.8,0.55],[0.0,3.17,0.55],[0.0,3.22,c/2],[0.0,3.675,c/2],r=0.13).extrude([0.2,0,0]).thicken(c,center=True).at(-0.1,0,0)
+ tail.fillet(0.03,X,back)
+ tails=tail.at([[x,0,0] for x in xs])
+ plastic-=tails
+ paint(shell,"nickel")
+ paint(feet,"nickel")
+ paint(plastic,"black_plastic")
+ paint(plate,"steel")
+ paint(all,"gold")
+ paint(tails,"gold")
+
+usb4105("Connector_USB/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")

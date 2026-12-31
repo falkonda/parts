@@ -1,0 +1,68 @@
+# Chips with bent legs: SOIC, SSOP, TSSOP, MSOP. Pin 1 is at the left, at the back.
+# w,d: body across the legs and along them. span: over the toes. a: height, a1: gap below the body.
+# b: width of a leg, c: its thickness, foot: length of the foot, h: bevel along the side of pin 1.
+
+def leg(w,span,mid,b,c,foot):
+ # Outline of the left leg, seen from the front, along its middle line. The sole tilts by 3 degrees.
+ out=span/2
+ top=mid
+ low=c/2
+ heel=-out+foot
+ r=1.3*c
+ knee=-(w/2+0.27*(out-w/2))
+ line=path([-w/2+0.35,0,top],[knee,0,top],[heel-0.03,0,low+foot*sin(3)],[-out,0,low],r=r)
+ s=line.extrude([0,b,0])
+ s=s.thicken(c,center=True).at(0,-b/2,0)
+ s.fillet(0.12*c,X,convex)
+ return s
+
+def mould(w,d,z0,z1,mid,h):
+ # Two halves with a slope to get out of the mould, which meet at the middle of the legs.
+ up=loft(rect(w,d,r=0.1),rect(w-2*(z1-mid)*tan(7),d-2*(z1-mid)*tan(7),r=0.1).at(z=z1-mid))
+ up=up.at(z=mid)
+ down=loft(rect(w,d,r=0.1),rect(w-2*(mid-z0)*tan(7),d-2*(mid-z0)*tan(7),r=0.1).at(z=mid-z0))
+ down=down.mirror(Z).at(z=mid)
+ if h>0:
+  edge=w/2-(z1-mid)*tan(7)
+  up-=poly([-edge-h,z1-2*h],[-edge+h,z1],[-edge-h,z1]).on(XZ).extrude(d+2,center=True)
+ up.fillet(0.05,top)
+ down.fillet(0.05,bottom)
+ # What the mould leaves at its seam.
+ seam=rect(w+0.02,d+0.02,r=0.06).extrude(0.016).at(z=mid-0.008)
+ return up+down+seam
+
+def gull(name,pins,pitch,w,d,span,a,a1,b,c,foot,h):
+ model(name)
+ mid=a1+(a-a1)*0.5
+ body=mould(w,d,a1,a,mid,h)
+ n=pins//2
+ one=leg(w,span,mid,b,c,foot)
+ # The toe was cut after tinning: bare copper.
+ toe=one&box([-span,-1,-1],[-span/2+0.012,1,c+0.2])
+ rest=one-box([-span,-1,-1],[-span/2+0.012,1,c+0.2])
+ # Remains of the bar that held the legs in the mould.
+ dam=box([-w/2-0.12,-b/2-0.025,mid-c/2+0.03],[-w/2-0.05,b/2+0.025,mid+c/2-0.03])
+ rest+=dam
+ left=[[0,((n-1)/2-i)*pitch,0] for i in range(n)]
+ paint(rest.at(left),"tin")
+ paint(toe.at(left),"copper")
+ paint(rest.rotate(Z,180).at(left),"tin")
+ paint(toe.rotate(Z,180).at(left),"copper")
+ # Ends of the bars that carried the chip, cut off at both ends of the body.
+ bar=box([-0.3,-0.03,-c/2],[0.3,0.03,c/2])
+ bars=bar.at([[0,d/2+0.01,mid],[0,-d/2-0.01,mid]])
+ body-=bars
+ body-=one.at(left)
+ body-=one.rotate(Z,180).at(left)
+ # The dot of pin 1 and the mark of the pin that pushed the body out, both smooth like the mould.
+ edge=w/2-(a-mid)*tan(7)
+ r=min(0.4,w*0.09)
+ dot=[-edge+max(h,0.1)+r+0.22,d/2-(a-mid)*tan(7)-r-0.28]
+ body-=cylinder(r,0.2).at(dot[0],dot[1],a-0.08)
+ floor=cylinder(r,0.01).at(dot[0],dot[1],a-0.08)
+ body-=cylinder(0.12*w,0.2).at(0,0,a1-0.2+0.04)
+ under=cylinder(0.12*w,0.01).at(0,0,a1+0.03)
+ paint(body,"epoxy")
+ paint([floor,under],"polished_epoxy")
+ paint(bars,"copper")
+

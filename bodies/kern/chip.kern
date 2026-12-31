@@ -1,0 +1,41 @@
+# Resistors and capacitors without legs, lying along x.
+
+def resistor(name,l,w,h,upper,lower):
+ # upper, lower: length of the metal above and below.
+ model(name)
+ t=0.018
+ core=box([-l/2+t,-w/2+0.012,t],[l/2-t,w/2-0.012,h-0.035])
+ # The plate was scored by a laser and broken: a rough step runs around its upper edge.
+ core-=(rect(l*2,w*2)-rect(l*2,w-0.05)).extrude(1).at(z=h-0.035-0.3*h)
+ core.fillet(0.012,Z)
+ # Metal wraps around the ends, soft at its rims.
+ wrap=rect([-l/2,0],[-l/2+max(upper,lower),h-0.02],r=0.04)-rect([-l/2+t,t],[0,h-0.035])
+ if upper<lower: wrap-=rect([-l/2+upper,h/2],[0,h])
+ if lower<upper: wrap-=rect([-l/2+lower,-1],[0,h/2])
+ cap=wrap.on(XZ).extrude(w,center=True)
+ # The plating also creeps around the sides.
+ cap+=box([-l/2,-w/2,0],[-l/2+0.09,w/2,h-0.02])-core
+ cap.fillet(0.015,Z,left)
+ paint(core,"alumina")
+ paint([cap,cap.mirror(X)],"tin")
+ # Two layers of glass over the resistor, printed as paste: flat with a round rim, and a little over the metal.
+ gx=l/2-upper+0.03
+ glass=rect([-gx,-w/2+0.03],[gx,w/2-0.03],r=0.05).extrude(0.042).at(z=h-0.035)
+ glass.fillet(0.022,top)
+ cut=glass-[cap,cap.mirror(X)]
+ paint(cut,"glaze")
+
+def capacitor(name,l,w,h,band,stuff):
+ model(name)
+ t=0.02
+ # Tumbled before it was fired: all corners are round.
+ core=box([-l/2+t,-w/2+t,t],[l/2-t,w/2-t,h-t])
+ core.fillet(0.07*w)
+ # The ends were dipped into paste, then plated: thicker in the middle of each face, and longer there.
+ dip=box([-l/2,-w/2,0],[l/2,w/2,h])
+ dip.fillet(0.09*w)
+ r=2.2*w
+ ball=sphere(r).at(-l/2+band-r,0,h/2)
+ cap=(dip&ball)-core
+ paint(core,stuff)
+ paint([cap,cap.mirror(X)],"tin")

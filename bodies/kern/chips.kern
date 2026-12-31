@@ -1,0 +1,3 @@
+from chip import resistor, capacitor
+resistor("Resistor_SMD/R_0603_1608Metric",1.6,0.8,0.45,0.3,0.3)
+capacitor("Capacitor_SMD/C_0603_1608Metric",1.6,0.8,0.8,0.35,"ceramic")
