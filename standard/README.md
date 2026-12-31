@@ -1,19 +1,23 @@
 # Parts that follow from standards
 
-941 footprints of our own. Nothing is taken from KiCad's files.
+1789 footprints of our own. Nothing is taken from KiCad's files.
 
 | Library | What is in it | Sizes from |
 | --- | --- | --- |
 | `MountingHole`, `Fiducial`, `NetTie` | 517: screw holes (M1.6 to M10), tooling holes, fiducials, net ties | ISO 273, ISO 7380, DIN 965, ISO 14580, ISO 7089 |
 | `Connector_PinHeader_2.54mm`, `Connector_PinSocket_2.54mm` | 240: headers upright and angled, sockets upright, 1 to 40 rows | data sheets |
+| `Connector_PinHeader_2.00mm`, `Connector_PinHeader_1.27mm`, `Connector_PinSocket_1.27mm` | 160: headers upright, sockets upright | data sheets of two makers each |
 | `TestPoint` | 45: pads, holes, bent wires | plain geometry |
-| `Resistor_SMD`, `Capacitor_SMD` | 34: 0402 to 2512 and 0402 to 2225, also for soldering by hand | data sheets of two makers each |
+| `Resistor_SMD`, `Capacitor_SMD` | 42: 01005 to 2512 and 01005 to 2225, also for soldering by hand | data sheets of two makers each |
 | `Inductor_SMD` | 14: inductors and ferrite beads 0402 to 1812, also for soldering by hand | data sheets of two makers |
 | `Fuse` | 10: resettable fuses 0805 to 2920, also for soldering by hand | data sheets of two makers |
+| `LED_SMD` | 6: 0603 to 1206, also for soldering by hand | data sheets of two makers |
 | `Diode_SMD` | 6: SMA, SMB, SMC, SMF, SOD-123, SOD-323 | data sheets of two makers each |
-| `Package_TO_SOT_SMD` | 18: SOT-23, TSOT-23, SC-70, SOT-223, TO-252, TO-263 | data sheets of two makers each, JEDEC |
-| `Package_DIP` | 20: 8 to 40 leads | JEDEC MS-001, MS-011 |
-| `Package_SO` | 37: SOIC, SO, TSSOP, MSOP, QSOP, SSOP | JEDEC MS-012, MS-013, MO-153, MO-187, MO-137, MO-150, MO-118 |
+| `Package_TO_SOT_SMD` | 19: SOT-23, TSOT-23, SC-70, SOT-89, SOT-223, TO-252, TO-263 | data sheets of two makers each, JEDEC |
+| `Package_DIP` | 62: 8 to 40 leads, also in sockets | JEDEC MS-001, MS-011 |
+| `Package_SO` | 164: SOIC, SO, TSSOP, MSOP, QSOP, SSOP, TSOP, also with metal below | JEDEC MS-012, MS-013, MO-153, MO-187, MO-137, MO-150, MO-118, data sheets |
+| `Package_QFP` | 43: LQFP and TQFP | JEDEC MS-026 |
+| `Package_DFN_QFN`, `Package_SON` | 461: contacts under two or four edges, with metal below, with and without vias | JEDEC MO-220, MO-229 |
 
 - **Falkonda** has them built in from the version after 0.7.0, in place of KiCad's. There is nothing to do.
 - **KiCad:** add a folder as a library. `MountingHole`, `Fiducial` and `NetTie` hold everything that KiCad's have, so
