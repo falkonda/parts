@@ -8,7 +8,7 @@ runs:
       shell: bash
       run: |
         commit=$(tr -d '[:space:]' < .github/falkonda.txt)
-        [[ $commit =~ ^[0-9a-f]{40}$ ]] || { echo "falkonda.txt has to name a commit"; exit 1; }
+        [[ $commit =~ ^[0-9a-f]{64}$ ]] || { echo "falkonda.txt has to name a commit of falkonda/falkonda"; exit 1; }
         echo "commit=$commit" >> "$GITHUB_OUTPUT"
         mkdir -p "$RUNNER_TEMP/checker"
         echo "$RUNNER_TEMP/checker" >> "$GITHUB_PATH"
@@ -17,19 +17,20 @@ runs:
       with:
         path: ${{ runner.temp }}/checker
         key: checker-${{ runner.os }}-${{ steps.at.outputs.commit }}
-    - if: steps.cache.outputs.cache-hit != 'true'
-      uses: actions/checkout@v7
-      with:
-        repository: falkonda/falkonda-ecad
-        ref: ${{ steps.at.outputs.commit }}
-        path: tool
-        persist-credentials: false
+    # Only the circuit boards of Falkonda. That repository names its contents by SHA-256.
     - if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
       env:
+        COMMIT: ${{ steps.at.outputs.commit }}
         CARGO_PROFILE_RELEASE_LTO: "off"
         CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
       run: |
-        cargo build --release --locked --manifest-path tool/Cargo.toml -p ecad-collection
-        cp tool/target/release/ecad-collection "$RUNNER_TEMP/checker/"
-        rm -rf tool
+        tool="$RUNNER_TEMP/tool"
+        git init -q --object-format=sha256 "$tool"
+        git -C "$tool" remote add origin https://github.com/falkonda/falkonda
+        git -C "$tool" sparse-checkout set ecad
+        git -C "$tool" fetch -q --depth 1 --filter=blob:none origin "$COMMIT"
+        git -C "$tool" checkout -q "$COMMIT"
+        cargo build --release --locked --manifest-path "$tool/ecad/Cargo.toml" -p ecad-collection
+        cp "$tool/ecad/target/release/ecad-collection" "$RUNNER_TEMP/checker/"
+        rm -rf "$tool"
