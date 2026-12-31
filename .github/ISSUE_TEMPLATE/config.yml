@@ -1,1 +1,6 @@
-blank_issues_enabled: true
+# Here is only the place for parts. All about the program goes to the main repository.
+blank_issues_enabled: false
+contact_links:
+  - name: Something else
+    url: https://github.com/falkonda/falkonda/issues/new/choose
+    about: A mistake in Falkonda itself, an idea or a question. Click here, whatever it is about.
