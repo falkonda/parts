@@ -1,0 +1,71 @@
+(footprint "NetTie-4_SMD_Pad0.5mm"
+	(version 20240108)
+	(generator "ecad")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Net tie, 4 flat pads of 0.5 mm")
+	(tags "net tie")
+	(attr exclude_from_pos_files exclude_from_bom)
+	(property "Reference" "REF**"
+		(at 0 -1.7 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "NetTie-4_SMD_Pad0.5mm"
+		(at 0 1.7 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(net_tie_pad_groups "1, 2, 3, 4")
+	(fp_poly
+		(pts
+			(xy -0.75 -0.75) (xy 0.75 -0.75) (xy 0.75 0.75) (xy -0.75 0.75)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.Cu")
+	)
+	(pad "1" smd circle
+		(at -0.5 -0.5)
+		(size 0.5 0.5)
+		(layers "F.Cu")
+	)
+	(pad "2" smd circle
+		(at 0.5 -0.5)
+		(size 0.5 0.5)
+		(layers "F.Cu")
+	)
+	(pad "3" smd circle
+		(at -0.5 0.5)
+		(size 0.5 0.5)
+		(layers "F.Cu")
+	)
+	(pad "4" smd circle
+		(at 0.5 0.5)
+		(size 0.5 0.5)
+		(layers "F.Cu")
+	)
+)

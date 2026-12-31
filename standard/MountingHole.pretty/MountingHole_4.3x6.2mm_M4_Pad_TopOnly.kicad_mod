@@ -1,0 +1,129 @@
+(footprint "MountingHole_4.3x6.2mm_M4_Pad_TopOnly"
+	(version 20240108)
+	(generator "ecad")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Slot 4.3 x 6.2 mm for M4, copper at the top")
+	(tags "mounting hole M4 slot")
+	(attr exclude_from_pos_files exclude_from_bom)
+	(property "Reference" "REF**"
+		(at 0 -5.25 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "MountingHole_4.3x6.2mm_M4_Pad_TopOnly"
+		(at 0 5.25 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start 0.95 4.3)
+		(end -0.95 4.3)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "Cmts.User")
+	)
+	(fp_arc
+		(start -0.95 4.3)
+		(mid -5.25 0)
+		(end -0.95 -4.3)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "Cmts.User")
+	)
+	(fp_line
+		(start -0.95 -4.3)
+		(end 0.95 -4.3)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "Cmts.User")
+	)
+	(fp_arc
+		(start 0.95 -4.3)
+		(mid 5.25 0)
+		(end 0.95 4.3)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "Cmts.User")
+	)
+	(fp_line
+		(start 0.95 4.55)
+		(end -0.95 4.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_arc
+		(start -0.95 4.55)
+		(mid -5.5 0)
+		(end -0.95 -4.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -0.95 -4.55)
+		(end 0.95 -4.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_arc
+		(start 0.95 -4.55)
+		(mid 5.5 0)
+		(end 0.95 4.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(pad "1" thru_hole oval
+		(at 0 0)
+		(size 6.7 4.8)
+		(drill oval 6.2 4.3)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(zone_connect 2)
+	)
+	(pad "1" connect oval
+		(at 0 0)
+		(size 10.5 8.6)
+		(layers "F.Cu" "F.Mask")
+		(zone_connect 2)
+	)
+)
