@@ -1,6 +1,6 @@
 # Parts that follow from standards
 
-3353 footprints of our own. Nothing is taken from KiCad's files.
+4811 footprints of our own. Nothing is taken from KiCad's files.
 
 | Library | What is in it | Sizes from |
 | --- | --- | --- |
@@ -10,21 +10,26 @@
 | `Connector_JST` | 375: XH, PH, EH, ZH, VH, XA, ZE, PHD, PUD, GH, SH | the sheet of each series |
 | `Connector_Molex` | 300: PicoBlade, Micro-Fit, KK 396, SPOX, DuraClik and others | drawings of Molex |
 | `Connector_IDC` | 70: box headers, with and without levers | data sheets of three makers |
+| `Connector_Phoenix_…` (4), `TerminalBlock_Phoenix` | 610: headers MC, MCV, MSTB, GMSTB, screw terminals MKDS, PT, MPT | drilling plans of Phoenix Contact |
+| `Connector_Samtec_HLE_SMD` | 290: sockets for the surface | the land pattern of Samtec |
 | `Connector_Wire` | 330: places to solder wires to | copper and insulation |
 | `TestPoint` | 45: pads, holes, bent wires | plain geometry |
 | `Resistor_SMD`, `Capacitor_SMD` | 99: 01005 to 2512 and 01005 to 2225, also for soldering by hand; MELF; electrolytic 4 to 10 mm | data sheets of two makers each |
 | `Capacitor_Tantalum_SMD` | 24: cases A to E, S to Y, also for soldering by hand | data sheets of two makers |
-| `Capacitor_THT`, `Resistor_THT`, `Diode_THT` | 170: parts with wires, lying and standing | data sheets, JEDEC DO-204 |
+| `Capacitor_THT`, `Resistor_THT`, `Diode_THT` | 367: parts with wires, lying and standing | data sheets, JEDEC DO-204 |
 | `Package_TO_SOT_THT` | 90: TO-220, TO-220F, TO-247, TO-126, TO-251, TO-262, TO-92, TO-3, metal cans | data sheets, MIL-HDBK-6100 |
 | `LED_THT` | 74: LEDs with legs, upright and lying | data sheets |
 | `Crystal` | 1: HC-49 of low height | data sheets |
 | `Inductor_SMD` | 14: inductors and ferrite beads 0402 to 1812, also for soldering by hand | data sheets of two makers |
+| `Inductor_THT` | 98: inductors with wires, ring cores, chokes for the mains | data sheets of five makers |
+| `Varistor` | 95: discs of 5 to 20 mm | data sheet of EPCOS |
+| `Jumper`, `Panelization` | 56: jumpers to solder, holes to break boards apart | plain geometry |
 | `Fuse` | 10: resettable fuses 0805 to 2920, also for soldering by hand | data sheets of two makers |
 | `LED_SMD` | 6: 0603 to 1206, also for soldering by hand | data sheets of two makers |
 | `Diode_SMD` | 10: SMA, SMB, SMC, SMF, SOD-123, SOD-323, SOD-523, SOD-923, MELF, MiniMELF | data sheets of two makers each |
 | `Package_TO_SOT_SMD` | 19: SOT-23, TSOT-23, SC-70, SOT-89, SOT-223, TO-252, TO-263 | data sheets of two makers each, JEDEC |
 | `Package_BGA` | 69: pitch of 0.4 to 1 mm | NXP AN10778, IPC-7351 |
-| `Package_DIP` | 62: 8 to 40 leads, also in sockets | JEDEC MS-001, MS-011 |
+| `Package_DIP` | 174: 4 to 64 leads, also ceramic, in sockets, and bent for the surface | JEDEC MS-001, MS-011, data sheets |
 | `Package_SO` | 164: SOIC, SO, TSSOP, MSOP, QSOP, SSOP, TSOP, also with metal below | JEDEC MS-012, MS-013, MO-153, MO-187, MO-137, MO-150, MO-118, data sheets |
 | `Package_QFP` | 43: LQFP and TQFP | JEDEC MS-026 |
 | `Package_DFN_QFN`, `Package_SON` | 461: contacts under two or four edges, with metal below, with and without vias | JEDEC MO-220, MO-229 |

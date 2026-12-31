@@ -1,0 +1,398 @@
+(footprint "Samtec_HLE-107-02-xxx-DV-A_2x07_P2.54mm_Horizontal"
+	(version 20240108)
+	(generator "ecad")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Low socket for pins of 0.64 mm, Samtec HLE-107-02-DV-A, 2 rows of 7, 2.54 mm pitch, with pins that place it")
+	(tags "samtec socket")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -4.87 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Samtec_HLE-107-02-xxx-DV-A_2x07_P2.54mm_Horizontal"
+		(at 0 4.87 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -9.705 -4.17)
+		(end 9.39 -4.17)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 9.39 -4.17)
+		(end 9.39 4.17)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 9.39 4.17)
+		(end -9.705 4.17)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -9.705 4.17)
+		(end -9.705 -4.17)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -8.89 -2.54)
+		(end 8.89 -2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 8.89 -2.54)
+		(end 8.89 2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 8.89 2.54)
+		(end -8.89 2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -8.89 2.54)
+		(end -8.89 -2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -8.12 -2.54)
+		(end -7.62 -1.84)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -7.62 -1.84)
+		(end -7.12 -2.54)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -9 -2.65)
+		(end -8.525 -2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -6.715 -2.65)
+		(end -5.985 -2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -4.175 -2.65)
+		(end -3.445 -2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.635 -2.65)
+		(end -0.905 -2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 0.905 -2.65)
+		(end 1.635 -2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 3.445 -2.65)
+		(end 4.175 -2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 5.985 -2.65)
+		(end 6.715 -2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 8.525 -2.65)
+		(end 9 -2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -9 2.65)
+		(end -8.525 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -6.715 2.65)
+		(end -5.985 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -4.175 2.65)
+		(end -3.445 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -1.635 2.65)
+		(end -0.905 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 0.905 2.65)
+		(end 1.635 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 3.445 2.65)
+		(end 4.175 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 5.985 2.65)
+		(end 6.715 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 8.525 2.65)
+		(end 9 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start 9 -2.65)
+		(end 9 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -9 -2.65)
+		(end -9 2.65)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_poly
+		(pts
+			(xy -8.555 -3.37) (xy -8.955 -3.62) (xy -8.955 -3.12)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.SilkS")
+	)
+	(pad "1" smd roundrect
+		(at -7.62 -2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "2" smd roundrect
+		(at -7.62 2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "3" smd roundrect
+		(at -5.08 -2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "4" smd roundrect
+		(at -5.08 2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "5" smd roundrect
+		(at -2.54 -2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "6" smd roundrect
+		(at -2.54 2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "7" smd roundrect
+		(at 0 -2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "8" smd roundrect
+		(at 0 2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "9" smd roundrect
+		(at 2.54 -2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "10" smd roundrect
+		(at 2.54 2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "11" smd roundrect
+		(at 5.08 -2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "12" smd roundrect
+		(at 5.08 2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "13" smd roundrect
+		(at 7.62 -2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "14" smd roundrect
+		(at 7.62 2.525)
+		(size 1.27 2.29)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.19685)
+	)
+	(pad "" np_thru_hole circle
+		(at -6.35 0)
+		(size 1.78 1.78)
+		(drill 1.78)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "" np_thru_hole circle
+		(at 6.35 0)
+		(size 1.78 1.78)
+		(drill 1.78)
+		(layers "*.Cu" "*.Mask")
+	)
+)
