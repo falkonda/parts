@@ -1,6 +1,6 @@
 # Parts that follow from standards
 
-893 footprints of our own. Nothing is taken from KiCad's files.
+941 footprints of our own. Nothing is taken from KiCad's files.
 
 | Library | What is in it | Sizes from |
 | --- | --- | --- |
@@ -8,6 +8,10 @@
 | `Connector_PinHeader_2.54mm`, `Connector_PinSocket_2.54mm` | 240: headers upright and angled, sockets upright, 1 to 40 rows | data sheets |
 | `TestPoint` | 45: pads, holes, bent wires | plain geometry |
 | `Resistor_SMD`, `Capacitor_SMD` | 34: 0402 to 2512 and 0402 to 2225, also for soldering by hand | data sheets of two makers each |
+| `Inductor_SMD` | 14: inductors and ferrite beads 0402 to 1812, also for soldering by hand | data sheets of two makers |
+| `Fuse` | 10: resettable fuses 0805 to 2920, also for soldering by hand | data sheets of two makers |
+| `Diode_SMD` | 6: SMA, SMB, SMC, SMF, SOD-123, SOD-323 | data sheets of two makers each |
+| `Package_TO_SOT_SMD` | 18: SOT-23, TSOT-23, SC-70, SOT-223, TO-252, TO-263 | data sheets of two makers each, JEDEC |
 | `Package_DIP` | 20: 8 to 40 leads | JEDEC MS-001, MS-011 |
 | `Package_SO` | 37: SOIC, SO, TSSOP, MSOP, QSOP, SSOP | JEDEC MS-012, MS-013, MO-153, MO-187, MO-137, MO-150, MO-118 |
 
