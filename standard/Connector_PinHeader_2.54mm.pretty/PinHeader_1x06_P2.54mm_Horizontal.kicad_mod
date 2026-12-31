@@ -3,7 +3,7 @@
 	(generator "ecad")
 	(generator_version "8.0")
 	(layer "F.Cu")
-	(descr "Pin header, angled, pins of 6 mm, 1 x 6, pitch 2.54 mm, through the board")
+	(descr "Pin header, angled, 1 x 6, pitch 2.54 mm, through the board, pins of 6 mm")
 	(tags "pin header strip")
 	(attr through_hole)
 	(property "Reference" "REF**"

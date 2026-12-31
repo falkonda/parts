@@ -1,0 +1,196 @@
+(footprint "Mounting_Wuerth_WA-SMSI-M4_H10mm_9774100482"
+	(version 20240108)
+	(generator "ecad")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Steel spacer, 10 mm high, thread inside, soldered to the surface, Würth 9774100482")
+	(tags "spacer standoff mounting")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -5.65 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Mounting_Wuerth_WA-SMSI-M4_H10mm_9774100482"
+		(at 0 5.65 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_circle
+		(center 0 0)
+		(end 4.1 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 4.88 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 4.95 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.CrtYd")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 5.4 5.4)
+		(drill 5.4)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "1" smd custom
+		(at 3.7 0)
+		(size 2 2)
+		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_circle
+				(center -3.7 0)
+				(end 0 0)
+				(width 2)
+				(fill no)
+			)
+		)
+	)
+	(pad "" smd custom
+		(at 2.616295 2.616295)
+		(size 0.95 0.95)
+		(layers "F.Paste")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 2.016469 -2.216295) (xy 1.938529 -1.680304) (xy 1.798792 -1.157013) (xy 1.599154 -0.65352)
+					(xy 1.342324 -0.176656) (xy 1.031785 0.267108) (xy 0.671751 0.671751) (xy 0.267108 1.031785) (xy -0.176656 1.342324)
+					(xy -0.65352 1.599154) (xy -1.157013 1.798792) (xy -1.680304 1.938529) (xy -2.216295 2.016469)
+					(xy -2.216295 0.104458) (xy -1.92916 0.046475) (xy -1.649821 -0.041722) (xy -1.381448 -0.159131)
+					(xy -1.127087 -0.304422) (xy -0.889623 -0.475944) (xy -0.671751 -0.671751) (xy -0.475944 -0.889623)
+					(xy -0.304422 -1.127087) (xy -0.159131 -1.381448) (xy -0.041722 -1.649821) (xy 0.046475 -1.92916)
+					(xy 0.104458 -2.216295)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+	)
+	(pad "" smd custom
+		(at -2.616295 2.616295)
+		(size 0.95 0.95)
+		(layers "F.Paste")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 2.216295 2.016469) (xy 1.680304 1.938529) (xy 1.157013 1.798792) (xy 0.65352 1.599154) (xy 0.176656 1.342324)
+					(xy -0.267108 1.031785) (xy -0.671751 0.671751) (xy -1.031785 0.267108) (xy -1.342324 -0.176656)
+					(xy -1.599154 -0.65352) (xy -1.798792 -1.157013) (xy -1.938529 -1.680304) (xy -2.016469 -2.216295)
+					(xy -0.104458 -2.216295) (xy -0.046475 -1.92916) (xy 0.041722 -1.649821) (xy 0.159131 -1.381448)
+					(xy 0.304422 -1.127087) (xy 0.475944 -0.889623) (xy 0.671751 -0.671751) (xy 0.889623 -0.475944)
+					(xy 1.127087 -0.304422) (xy 1.381448 -0.159131) (xy 1.649821 -0.041722) (xy 1.92916 0.046475) (xy 2.216295 0.104458)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+	)
+	(pad "" smd custom
+		(at -2.616295 -2.616295)
+		(size 0.95 0.95)
+		(layers "F.Paste")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -2.016469 2.216295) (xy -1.938529 1.680304) (xy -1.798792 1.157013) (xy -1.599154 0.65352)
+					(xy -1.342324 0.176656) (xy -1.031785 -0.267108) (xy -0.671751 -0.671751) (xy -0.267108 -1.031785)
+					(xy 0.176656 -1.342324) (xy 0.65352 -1.599154) (xy 1.157013 -1.798792) (xy 1.680304 -1.938529)
+					(xy 2.216295 -2.016469) (xy 2.216295 -0.104458) (xy 1.92916 -0.046475) (xy 1.649821 0.041722) (xy 1.381448 0.159131)
+					(xy 1.127087 0.304422) (xy 0.889623 0.475944) (xy 0.671751 0.671751) (xy 0.475944 0.889623) (xy 0.304422 1.127087)
+					(xy 0.159131 1.381448) (xy 0.041722 1.649821) (xy -0.046475 1.92916) (xy -0.104458 2.216295)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+	)
+	(pad "" smd custom
+		(at 2.616295 -2.616295)
+		(size 0.95 0.95)
+		(layers "F.Paste")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -2.216295 -2.016469) (xy -1.680304 -1.938529) (xy -1.157013 -1.798792) (xy -0.65352 -1.599154)
+					(xy -0.176656 -1.342324) (xy 0.267108 -1.031785) (xy 0.671751 -0.671751) (xy 1.031785 -0.267108)
+					(xy 1.342324 0.176656) (xy 1.599154 0.65352) (xy 1.798792 1.157013) (xy 1.938529 1.680304) (xy 2.016469 2.216295)
+					(xy 0.104458 2.216295) (xy 0.046475 1.92916) (xy -0.041722 1.649821) (xy -0.159131 1.381448) (xy -0.304422 1.127087)
+					(xy -0.475944 0.889623) (xy -0.671751 0.671751) (xy -0.889623 0.475944) (xy -1.127087 0.304422)
+					(xy -1.381448 0.159131) (xy -1.649821 0.041722) (xy -1.92916 -0.046475) (xy -2.216295 -0.104458)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+	)
+	(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M4_H10mm_9774100482.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

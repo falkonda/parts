@@ -1,12 +1,12 @@
 # Parts that follow from standards
 
-4811 footprints of our own. Nothing is taken from KiCad's files.
+6291 footprints of our own. Nothing is taken from KiCad's files.
 
 | Library | What is in it | Sizes from |
 | --- | --- | --- |
 | `MountingHole`, `Fiducial`, `NetTie` | 517: screw holes (M1.6 to M10), tooling holes, fiducials, net ties | ISO 273, ISO 7380, DIN 965, ISO 14580, ISO 7089 |
-| `Connector_PinHeader_2.54mm`, `Connector_PinSocket_2.54mm` | 240: headers upright and angled, sockets upright, 1 to 40 rows | data sheets |
-| `Connector_PinHeader_2.00mm`, `Connector_PinHeader_1.27mm`, `Connector_PinSocket_1.27mm` | 160: headers upright, sockets upright | data sheets of two makers each |
+| `Connector_PinHeader_1.00mm`, `_1.27mm`, `_2.00mm`, `_2.54mm` | 834: headers upright, angled, and for the surface; 2.00 mm is complete | data sheets of GCT, Adam Tech, Harwin, Würth, Connfly, TE |
+| `Connector_PinSocket_2.54mm`, `_1.27mm` | 120: sockets upright, 1 to 40 rows | data sheets of two makers each |
 | `Connector_JST` | 375: XH, PH, EH, ZH, VH, XA, ZE, PHD, PUD, GH, SH | the sheet of each series |
 | `Connector_Molex` | 300: PicoBlade, Micro-Fit, KK 396, SPOX, DuraClik and others | drawings of Molex |
 | `Connector_IDC` | 70: box headers, with and without levers | data sheets of three makers |
@@ -16,11 +16,13 @@
 | `TestPoint` | 45: pads, holes, bent wires | plain geometry |
 | `Resistor_SMD`, `Capacitor_SMD` | 99: 01005 to 2512 and 01005 to 2225, also for soldering by hand; MELF; electrolytic 4 to 10 mm | data sheets of two makers each |
 | `Capacitor_Tantalum_SMD` | 24: cases A to E, S to Y, also for soldering by hand | data sheets of two makers |
-| `Capacitor_THT`, `Resistor_THT`, `Diode_THT` | 367: parts with wires, lying and standing | data sheets, JEDEC DO-204 |
+| `Capacitor_THT`, `Resistor_THT`, `Diode_THT` | 439: parts with wires, lying and standing, bridge rectifiers, shunts | data sheets, JEDEC DO-204 |
 | `Package_TO_SOT_THT` | 90: TO-220, TO-220F, TO-247, TO-126, TO-251, TO-262, TO-92, TO-3, metal cans | data sheets, MIL-HDBK-6100 |
 | `LED_THT` | 74: LEDs with legs, upright and lying | data sheets |
-| `Crystal` | 1: HC-49 of low height | data sheets |
-| `Inductor_SMD` | 14: inductors and ferrite beads 0402 to 1812, also for soldering by hand | data sheets of two makers |
+| `Crystal` | 75: for the surface, in round cans, HC-49 to HC-52 | data sheets of Micro Crystal, Seiko Epson, Abracon and others |
+| `Button_Switch_SMD` | 56: DIP switches | data sheets of CTS, Omron, Nidec Copal |
+| `Mounting_Wuerth` | 190: steel spacers | drawings of Würth |
+| `Inductor_SMD` | 484: power inductors of 13 makers, inductors and ferrite beads 0402 to 1812 | data sheets of the makers |
 | `Inductor_THT` | 98: inductors with wires, ring cores, chokes for the mains | data sheets of five makers |
 | `Varistor` | 95: discs of 5 to 20 mm | data sheet of EPCOS |
 | `Jumper`, `Panelization` | 56: jumpers to solder, holes to break boards apart | plain geometry |
@@ -29,8 +31,8 @@
 | `Diode_SMD` | 10: SMA, SMB, SMC, SMF, SOD-123, SOD-323, SOD-523, SOD-923, MELF, MiniMELF | data sheets of two makers each |
 | `Package_TO_SOT_SMD` | 19: SOT-23, TSOT-23, SC-70, SOT-89, SOT-223, TO-252, TO-263 | data sheets of two makers each, JEDEC |
 | `Package_BGA` | 69: pitch of 0.4 to 1 mm | NXP AN10778, IPC-7351 |
-| `Package_DIP` | 174: 4 to 64 leads, also ceramic, in sockets, and bent for the surface | JEDEC MS-001, MS-011, data sheets |
-| `Package_SO` | 164: SOIC, SO, TSSOP, MSOP, QSOP, SSOP, TSOP, also with metal below | JEDEC MS-012, MS-013, MO-153, MO-187, MO-137, MO-150, MO-118, data sheets |
+| `Package_DIP` | 216: 4 to 64 leads, also ceramic, in sockets, and bent for the surface | JEDEC MS-001, MS-011, data sheets |
+| `Package_SO` | 186: SOIC, SO, SOP, SOJ, TSSOP, MSOP, QSOP, SSOP, TSOP, also with metal below | JEDEC MS-012, MS-013, MO-153, MO-187, MO-137, MO-150, MO-118, JEITA, data sheets |
 | `Package_QFP` | 43: LQFP and TQFP | JEDEC MS-026 |
 | `Package_DFN_QFN`, `Package_SON` | 461: contacts under two or four edges, with metal below, with and without vias | JEDEC MO-220, MO-229 |
 
