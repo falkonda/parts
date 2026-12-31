@@ -109,17 +109,8 @@
 		(layer "F.Fab")
 	)
 	(fp_line
-		(start -2.2 -2.07)
-		(end -1.7 -1.37)
-		(stroke
-			(width 0.1)
-			(type solid)
-		)
-		(layer "F.Fab")
-	)
-	(fp_line
-		(start -1.7 -1.37)
-		(end -1.2 -2.07)
+		(start -1.5 -1.445)
+		(end -0.875 -2.07)
 		(stroke
 			(width 0.1)
 			(type solid)
