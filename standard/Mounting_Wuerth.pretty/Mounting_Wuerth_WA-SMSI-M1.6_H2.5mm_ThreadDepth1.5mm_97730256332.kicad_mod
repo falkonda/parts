@@ -1,0 +1,149 @@
+(footprint "Mounting_Wuerth_WA-SMSI-M1.6_H2.5mm_ThreadDepth1.5mm_97730256332"
+	(version 20240108)
+	(generator "ecad")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "Steel spacer, 2.5 mm high, thread inside, soldered to the surface, Würth 97730256332")
+	(tags "spacer standoff mounting")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -2.95 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Mounting_Wuerth_WA-SMSI-M1.6_H2.5mm_ThreadDepth1.5mm_97730256332"
+		(at 0 2.95 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_circle
+		(center 0 0)
+		(end 1.65 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.Fab")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 2.18 0)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.SilkS")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 2.25 0)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill none)
+		(layer "F.CrtYd")
+	)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 1 1)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+	)
+	(pad "1" smd custom
+		(at 1.25 0)
+		(size 1.5 1.5)
+		(layers "F.Cu" "F.Mask")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_circle
+				(center -1.25 0)
+				(end 0 0)
+				(width 1.5)
+				(fill no)
+			)
+		)
+	)
+	(pad "" smd custom
+		(at 0 1.225)
+		(size 0.675 0.675)
+		(layers "F.Paste")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 1.818653 -0.675) (xy 1.749939 -0.484924) (xy 1.661423 -0.303223) (xy 1.554106 -0.131952) (xy 1.429203 0.02695)
+					(xy 1.288127 0.171685) (xy 1.132475 0.300615) (xy 0.964008 0.412281) (xy 0.784632 0.50542) (xy 0.596377 0.578977)
+					(xy 0.401374 0.632121) (xy 0.201829 0.66425) (xy 0 0.675) (xy -0.201829 0.66425) (xy -0.401374 0.632121)
+					(xy -0.596377 0.578977) (xy -0.784632 0.50542) (xy -0.964008 0.412281) (xy -1.132475 0.300615)
+					(xy -1.288127 0.171685) (xy -1.429203 0.02695) (xy -1.554106 -0.131952) (xy -1.661423 -0.303223)
+					(xy -1.749939 -0.484924) (xy -1.818653 -0.675)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+	)
+	(pad "" smd custom
+		(at 0 -1.225)
+		(size 0.675 0.675)
+		(layers "F.Paste")
+		(options
+			(clearance outline)
+			(anchor circle)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -1.818653 0.675) (xy -1.749939 0.484924) (xy -1.661423 0.303223) (xy -1.554106 0.131952) (xy -1.429203 -0.02695)
+					(xy -1.288127 -0.171685) (xy -1.132475 -0.300615) (xy -0.964008 -0.412281) (xy -0.784632 -0.50542)
+					(xy -0.596377 -0.578977) (xy -0.401374 -0.632121) (xy -0.201829 -0.66425) (xy 0 -0.675) (xy 0.201829 -0.66425)
+					(xy 0.401374 -0.632121) (xy 0.596377 -0.578977) (xy 0.784632 -0.50542) (xy 0.964008 -0.412281)
+					(xy 1.132475 -0.300615) (xy 1.288127 -0.171685) (xy 1.429203 -0.02695) (xy 1.554106 0.131952) (xy 1.661423 0.303223)
+					(xy 1.749939 0.484924) (xy 1.818653 0.675)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+	)
+	(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M1.6_H2.5mm_ThreadDepth1.5mm_97730256332.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

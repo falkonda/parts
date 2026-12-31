@@ -1,0 +1,268 @@
+(footprint "SW_DIP_SPSTx09_Slide_6.7x24.42mm_W6.73mm_P2.54mm_LowProfile_JPin"
+	(version 20240108)
+	(generator "ecad")
+	(generator_version "8.0")
+	(layer "F.Cu")
+	(descr "DIP switch for the surface, 9 x on and off, low, legs bent inwards, body 6.7 x 24.42 mm")
+	(tags "DIP switch slide SPST")
+	(attr smd)
+	(property "Reference" "REF**"
+		(at 0 -13.16 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SW_DIP_SPSTx09_Slide_6.7x24.42mm_W6.73mm_P2.54mm_LowProfile_JPin"
+		(at 0 13.16 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -2.35 -12.21)
+		(end 3.35 -12.21)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 3.35 -12.21)
+		(end 3.35 12.21)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 3.35 12.21)
+		(end -3.35 12.21)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.35 12.21)
+		(end -3.35 -11.21)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.35 -11.21)
+		(end -2.35 -12.21)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -4.695 -12.46)
+		(end 4.695 -12.46)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 4.695 -12.46)
+		(end 4.695 12.46)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 4.695 12.46)
+		(end -4.695 12.46)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -4.695 12.46)
+		(end -4.695 -12.46)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -3.35 -12.32)
+		(end 3.35 -12.32)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_line
+		(start -3.35 12.32)
+		(end 3.35 12.32)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(fp_poly
+		(pts
+			(xy -4.645 -10.16) (xy -4.985 -10.4) (xy -4.985 -9.92)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill solid)
+		(layer "F.SilkS")
+	)
+	(pad "1" smd roundrect
+		(at -3.365 -10.16)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "18" smd roundrect
+		(at 3.365 -10.16)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "2" smd roundrect
+		(at -3.365 -7.62)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "17" smd roundrect
+		(at 3.365 -7.62)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "3" smd roundrect
+		(at -3.365 -5.08)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "16" smd roundrect
+		(at 3.365 -5.08)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "4" smd roundrect
+		(at -3.365 -2.54)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "15" smd roundrect
+		(at 3.365 -2.54)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "5" smd roundrect
+		(at -3.365 0)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "14" smd roundrect
+		(at 3.365 0)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "6" smd roundrect
+		(at -3.365 2.54)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "13" smd roundrect
+		(at 3.365 2.54)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "7" smd roundrect
+		(at -3.365 5.08)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "12" smd roundrect
+		(at 3.365 5.08)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "8" smd roundrect
+		(at -3.365 7.62)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "11" smd roundrect
+		(at 3.365 7.62)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "9" smd roundrect
+		(at -3.365 10.16)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(pad "10" smd roundrect
+		(at 3.365 10.16)
+		(size 2.16 1.13)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.221239)
+	)
+	(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_DIP_SPSTx09_Slide_6.7x24.42mm_W6.73mm_P2.54mm_LowProfile_JPin.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
