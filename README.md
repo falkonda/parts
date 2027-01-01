@@ -49,7 +49,7 @@ Maker_Name.pretty/FOOTPRINT.kicad_mod
 Maker_Name.3dshapes/PACKAGE.step
 ```
 
-The folder [standard](standard) is apart from these: screw holes, fiducials, pin headers, test points,
+The folder [standard](standard) is apart from these. It has all the symbols of Falkonda, and footprints for screw holes, pin headers, test points,
 resistors, capacitors, inductors, fuses, LEDs, diodes, transistor packages, DIP, SO, QFP, QFN and DFN chips, whose sizes come from standards.
 
 The folder [bodies](bodies) has the scripts that draw a detailed 3D model for each of them.

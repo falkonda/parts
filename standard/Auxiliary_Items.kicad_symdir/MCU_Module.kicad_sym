@@ -1,0 +1,203 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "MCU_Module"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(property "Reference" "A"
+			(at 0.381 4.318 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MCU_Module"
+			(at 0.381 -3.302 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Module with a processor that is plugged in"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "FPGA board mechanical"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "MCU_Module_0_1"
+			(polyline
+				(pts
+					(xy -6.303 -0.963) (xy -3.63 3.048) (xy 7.065 3.048) (xy 4.392 -0.963) (xy -6.303 -0.963)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -6.303 -0.963) (xy 4.392 -0.963) (xy 4.392 -1.43) (xy -6.303 -1.43) (xy -6.303 -0.963)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.392 -0.963) (xy 7.065 3.048) (xy 7.065 2.58) (xy 4.392 -1.43) (xy 4.392 -0.963)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.627 0.374) (xy -1.958 1.377) (xy 0.047 1.377) (xy -0.622 0.374) (xy -2.627 0.374)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.627 0.374) (xy -0.622 0.374) (xy -0.622 -0.027) (xy -2.627 -0.027) (xy -2.627 0.374)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.622 0.374) (xy 0.047 1.377) (xy 0.047 0.976) (xy -0.622 -0.027) (xy -0.622 0.374)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.384 0.508) (xy 2.587 2.313) (xy 4.926 2.313) (xy 3.723 0.508) (xy 1.384 0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.384 0.508) (xy 3.723 0.508) (xy 3.723 0.107) (xy 1.384 0.107) (xy 1.384 0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.723 0.508) (xy 4.926 2.313) (xy 4.926 1.912) (xy 3.723 0.107) (xy 3.723 0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.969 -1.43) (xy -5.301 -1.43) (xy -5.301 -2.032) (xy -5.969 -2.032) (xy -5.969 -1.43)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.389 -1.43) (xy 4.057 -1.43) (xy 4.057 -2.032) (xy 3.389 -2.032) (xy 3.389 -1.43)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "MCU_Module_1_1")
+	)
+)

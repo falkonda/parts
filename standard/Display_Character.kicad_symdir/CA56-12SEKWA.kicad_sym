@@ -1,0 +1,935 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "CA56-12SEKWA"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 11.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "CA56-12SEKWA"
+			(at 0 -13.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Display_7Segment:CA56-12SEKWA"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 digits of 7 segments and a point, orange, 14.2mm high, common anode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "seven segment display LED 7-segment"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "*CA56*12SEKWA*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "CA56-12SEKWA_0_1"
+			(rectangle
+				(start -25.4 10.16)
+				(end 25.4 -12.7)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -14.943 6.77) (xy -14.475 7.199) (xy -11.693 7.199) (xy -11.303 6.77) (xy -11.771 6.341) (xy -14.553 6.341)
+					(xy -14.943 6.77)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -11.186 6.64) (xy -10.796 6.211) (xy -11.069 3.559) (xy -11.537 3.13) (xy -11.927 3.559) (xy -11.654 6.211)
+					(xy -11.186 6.64)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -11.563 2.87) (xy -11.173 2.441) (xy -11.446 -0.211) (xy -11.914 -0.64) (xy -12.304 -0.211)
+					(xy -12.031 2.441) (xy -11.563 2.87)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -15.697 -0.77) (xy -15.229 -0.341) (xy -12.447 -0.341) (xy -12.057 -0.77) (xy -12.525 -1.199)
+					(xy -15.307 -1.199) (xy -15.697 -0.77)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -15.463 2.87) (xy -15.073 2.441) (xy -15.346 -0.211) (xy -15.814 -0.64) (xy -16.204 -0.211)
+					(xy -15.931 2.441) (xy -15.463 2.87)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -15.086 6.64) (xy -14.696 6.211) (xy -14.969 3.559) (xy -15.437 3.13) (xy -15.827 3.559) (xy -15.554 6.211)
+					(xy -15.086 6.64)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -15.32 3) (xy -14.852 3.429) (xy -12.07 3.429) (xy -11.68 3) (xy -12.148 2.571) (xy -14.93 2.571)
+					(xy -15.32 3)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(text "a"
+				(at -13.11 8.2 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "b"
+				(at -10.38 5.08 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "c"
+				(at -10.705 1.05 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "d"
+				(at -13.89 -2.2 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "e"
+				(at -16.62 1.05 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "f"
+				(at -16.295 5.08 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "g"
+				(at -13.435 4.17 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(circle
+				(center -10.8 -0.9)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.943 6.77) (xy -5.475 7.199) (xy -2.693 7.199) (xy -2.303 6.77) (xy -2.771 6.341) (xy -5.553 6.341)
+					(xy -5.943 6.77)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.186 6.64) (xy -1.796 6.211) (xy -2.069 3.559) (xy -2.537 3.13) (xy -2.927 3.559) (xy -2.654 6.211)
+					(xy -2.186 6.64)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.563 2.87) (xy -2.173 2.441) (xy -2.446 -0.211) (xy -2.914 -0.64) (xy -3.304 -0.211) (xy -3.031 2.441)
+					(xy -2.563 2.87)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -6.697 -0.77) (xy -6.229 -0.341) (xy -3.447 -0.341) (xy -3.057 -0.77) (xy -3.525 -1.199) (xy -6.307 -1.199)
+					(xy -6.697 -0.77)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -6.463 2.87) (xy -6.073 2.441) (xy -6.346 -0.211) (xy -6.814 -0.64) (xy -7.204 -0.211) (xy -6.931 2.441)
+					(xy -6.463 2.87)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -6.086 6.64) (xy -5.696 6.211) (xy -5.969 3.559) (xy -6.437 3.13) (xy -6.827 3.559) (xy -6.554 6.211)
+					(xy -6.086 6.64)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -6.32 3) (xy -5.852 3.429) (xy -3.07 3.429) (xy -2.68 3) (xy -3.148 2.571) (xy -5.93 2.571)
+					(xy -6.32 3)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(text "a"
+				(at -4.11 8.2 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "b"
+				(at -1.38 5.08 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "c"
+				(at -1.705 1.05 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "d"
+				(at -4.89 -2.2 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "e"
+				(at -7.62 1.05 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "f"
+				(at -7.295 5.08 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "g"
+				(at -4.435 4.17 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(circle
+				(center -1.77 -0.9)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.057 6.77) (xy 3.525 7.199) (xy 6.307 7.199) (xy 6.697 6.77) (xy 6.229 6.341) (xy 3.447 6.341)
+					(xy 3.057 6.77)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 6.814 6.64) (xy 7.204 6.211) (xy 6.931 3.559) (xy 6.463 3.13) (xy 6.073 3.559) (xy 6.346 6.211)
+					(xy 6.814 6.64)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 6.437 2.87) (xy 6.827 2.441) (xy 6.554 -0.211) (xy 6.086 -0.64) (xy 5.696 -0.211) (xy 5.969 2.441)
+					(xy 6.437 2.87)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.303 -0.77) (xy 2.771 -0.341) (xy 5.553 -0.341) (xy 5.943 -0.77) (xy 5.475 -1.199) (xy 2.693 -1.199)
+					(xy 2.303 -0.77)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.537 2.87) (xy 2.927 2.441) (xy 2.654 -0.211) (xy 2.186 -0.64) (xy 1.796 -0.211) (xy 2.069 2.441)
+					(xy 2.537 2.87)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.914 6.64) (xy 3.304 6.211) (xy 3.031 3.559) (xy 2.563 3.13) (xy 2.173 3.559) (xy 2.446 6.211)
+					(xy 2.914 6.64)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.68 3) (xy 3.148 3.429) (xy 5.93 3.429) (xy 6.32 3) (xy 5.852 2.571) (xy 3.07 2.571) (xy 2.68 3)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(text "a"
+				(at 4.89 8.2 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "b"
+				(at 7.62 5.08 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "c"
+				(at 7.295 1.05 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "d"
+				(at 4.11 -2.2 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "e"
+				(at 1.38 1.05 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "f"
+				(at 1.705 5.08 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "g"
+				(at 4.565 4.17 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(circle
+				(center 7.23 -0.9)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 12.057 6.77) (xy 12.525 7.199) (xy 15.307 7.199) (xy 15.697 6.77) (xy 15.229 6.341) (xy 12.447 6.341)
+					(xy 12.057 6.77)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 15.814 6.64) (xy 16.204 6.211) (xy 15.931 3.559) (xy 15.463 3.13) (xy 15.073 3.559) (xy 15.346 6.211)
+					(xy 15.814 6.64)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 15.437 2.87) (xy 15.827 2.441) (xy 15.554 -0.211) (xy 15.086 -0.64) (xy 14.696 -0.211) (xy 14.969 2.441)
+					(xy 15.437 2.87)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 11.303 -0.77) (xy 11.771 -0.341) (xy 14.553 -0.341) (xy 14.943 -0.77) (xy 14.475 -1.199) (xy 11.693 -1.199)
+					(xy 11.303 -0.77)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 11.537 2.87) (xy 11.927 2.441) (xy 11.654 -0.211) (xy 11.186 -0.64) (xy 10.796 -0.211) (xy 11.069 2.441)
+					(xy 11.537 2.87)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 11.914 6.64) (xy 12.304 6.211) (xy 12.031 3.559) (xy 11.563 3.13) (xy 11.173 3.559) (xy 11.446 6.211)
+					(xy 11.914 6.64)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 11.68 3) (xy 12.148 3.429) (xy 14.93 3.429) (xy 15.32 3) (xy 14.852 2.571) (xy 12.07 2.571)
+					(xy 11.68 3)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(text "a"
+				(at 13.89 8.2 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "b"
+				(at 16.62 5.08 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "c"
+				(at 16.295 1.05 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "d"
+				(at 13.11 -2.2 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "e"
+				(at 10.38 1.05 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "f"
+				(at 10.705 5.08 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(text "g"
+				(at 13.565 4.17 0)
+				(effects
+					(font
+						(size 1.04 1.04)
+					)
+				)
+			)
+			(circle
+				(center 16.2 -0.9)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "CA56-12SEKWA_1_1"
+			(pin input line
+				(at -27.94 -2.54 0)
+				(length 2.54)
+				(name "e"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -27.94 0 0)
+				(length 2.54)
+				(name "d"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -27.94 -10.16 0)
+				(length 2.54)
+				(name "DPX"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -27.94 2.54 0)
+				(length 2.54)
+				(name "c"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -27.94 -7.62 0)
+				(length 2.54)
+				(name "g"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 27.94 -10.16 180)
+				(length 2.54)
+				(name "CA4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -27.94 5.08 0)
+				(length 2.54)
+				(name "b"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 27.94 -7.62 180)
+				(length 2.54)
+				(name "CA3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 27.94 -5.08 180)
+				(length 2.54)
+				(name "CA2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -27.94 -5.08 0)
+				(length 2.54)
+				(name "f"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -27.94 7.62 0)
+				(length 2.54)
+				(name "a"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 27.94 -2.54 180)
+				(length 2.54)
+				(name "CA1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+)

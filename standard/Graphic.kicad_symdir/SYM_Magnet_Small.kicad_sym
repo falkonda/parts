@@ -1,0 +1,138 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "SYM_Magnet_Small"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(property "Reference" "#SYM"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "SYM_Magnet_Small"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mark: magnetic field, small"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "warning picture symbol"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SYM_Magnet_Small_0_1"
+			(polyline
+				(pts
+					(xy -2.54 -1.882) (xy 2.54 -1.882) (xy 0 2.517) (xy -2.54 -1.882)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -1.882) (xy 2.54 -1.882) (xy 0 2.517) (xy -2.54 -1.882)
+				)
+				(stroke
+					(width 0.381)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.914 -0.663) (xy -0.891 -0.866) (xy -0.824 -1.06) (xy -0.715 -1.233) (xy -0.57 -1.378) (xy -0.397 -1.487)
+					(xy -0.203 -1.554) (xy 0 -1.577) (xy 0.203 -1.554) (xy 0.397 -1.487) (xy 0.57 -1.378) (xy 0.715 -1.233)
+					(xy 0.824 -1.06) (xy 0.891 -0.866) (xy 0.914 -0.663) (xy 0.914 -0.053) (xy 0.356 -0.053) (xy 0.356 -0.663)
+					(xy 0.338 -0.773) (xy 0.288 -0.872) (xy 0.209 -0.951) (xy 0.11 -1.001) (xy 0 -1.019) (xy -0.11 -1.001)
+					(xy -0.209 -0.951) (xy -0.288 -0.872) (xy -0.338 -0.773) (xy -0.356 -0.663) (xy -0.356 -0.053)
+					(xy -0.914 -0.053) (xy -0.914 -0.663)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.914 -0.053) (xy -0.356 -0.053) (xy -0.356 0.302) (xy -0.914 0.302) (xy -0.914 -0.053)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.356 -0.053) (xy 0.914 -0.053) (xy 0.914 0.302) (xy 0.356 0.302) (xy 0.356 -0.053)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SYM_Magnet_Small_1_1")
+	)
+)

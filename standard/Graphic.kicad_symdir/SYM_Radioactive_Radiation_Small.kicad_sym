@@ -1,0 +1,153 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "SYM_Radioactive_Radiation_Small"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(property "Reference" "#SYM"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "SYM_Radioactive_Radiation_Small"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mark: radioactive, small"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "radiation warning picture symbol"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SYM_Radioactive_Radiation_Small_0_1"
+			(polyline
+				(pts
+					(xy -2.54 -1.882) (xy 2.54 -1.882) (xy 0 2.517) (xy -2.54 -1.882)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -1.882) (xy 2.54 -1.882) (xy 0 2.517) (xy -2.54 -1.882)
+				)
+				(stroke
+					(width 0.381)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 -0.409) (xy 0.22 -0.282) (xy 0.127 -0.189) (xy 0 -0.155) (xy -0.127 -0.189) (xy -0.22 -0.282)
+					(xy -0.254 -0.409) (xy -0.22 -0.536) (xy -0.127 -0.629) (xy 0 -0.663) (xy 0.127 -0.629) (xy 0.22 -0.536)
+					(xy 0.254 -0.409)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.584 0.603) (xy 0.447 0.67) (xy 0.302 0.72) (xy 0.153 0.749) (xy 0 0.759) (xy -0.153 0.749)
+					(xy -0.302 0.72) (xy -0.447 0.67) (xy -0.584 0.603) (xy -0.19 -0.079) (xy -0.099 -0.041) (xy 0 -0.028)
+					(xy 0.099 -0.041) (xy 0.191 -0.079) (xy 0.584 0.603)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.168 -0.409) (xy -1.158 -0.562) (xy -1.129 -0.711) (xy -1.079 -0.856) (xy -1.012 -0.993)
+					(xy -0.927 -1.12) (xy -0.826 -1.235) (xy -0.711 -1.336) (xy -0.584 -1.421) (xy -0.191 -0.739) (xy -0.269 -0.678)
+					(xy -0.33 -0.6) (xy -0.368 -0.508) (xy -0.381 -0.409) (xy -1.168 -0.409)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.584 -1.421) (xy 0.711 -1.336) (xy 0.826 -1.235) (xy 0.927 -1.12) (xy 1.012 -0.993) (xy 1.079 -0.856)
+					(xy 1.129 -0.711) (xy 1.158 -0.562) (xy 1.168 -0.409) (xy 0.381 -0.409) (xy 0.368 -0.508) (xy 0.33 -0.6)
+					(xy 0.269 -0.678) (xy 0.191 -0.739) (xy 0.584 -1.421)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "SYM_Radioactive_Radiation_Small_1_1")
+	)
+)

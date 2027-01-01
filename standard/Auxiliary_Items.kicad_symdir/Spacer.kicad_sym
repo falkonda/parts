@@ -1,0 +1,117 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "Spacer"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(property "Reference" "H"
+			(at 0 2.464 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Spacer"
+			(at 0 -6.682 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Round spacer"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "standoff mechanical"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Spacer_0_1"
+			(polyline
+				(pts
+					(xy -2.36 -4.233) (xy -2.279 -4.538) (xy -2.043 -4.823) (xy -1.668 -5.067) (xy -1.18 -5.254) (xy -0.611 -5.372)
+					(xy 0 -5.412) (xy 0.611 -5.372) (xy 1.18 -5.254) (xy 1.668 -5.067) (xy 2.043 -4.823) (xy 2.279 -4.538)
+					(xy 2.36 -4.233) (xy 2.36 0.015) (xy 2.279 0.32) (xy 2.043 0.604) (xy 1.668 0.849) (xy 1.18 1.036)
+					(xy 0.611 1.154) (xy 0 1.194) (xy -0.611 1.154) (xy -1.18 1.036) (xy -1.668 0.849) (xy -2.043 0.604)
+					(xy -2.279 0.32) (xy -2.36 0.015) (xy -2.36 -4.233)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.36 0.015) (xy -2.33 -0.17) (xy -2.244 -0.35) (xy -2.102 -0.521) (xy -1.909 -0.679) (xy -1.668 -0.82)
+					(xy -1.387 -0.94) (xy -1.071 -1.037) (xy -0.729 -1.107) (xy -0.369 -1.151) (xy 0 -1.165) (xy 0.369 -1.151)
+					(xy 0.729 -1.107) (xy 1.071 -1.037) (xy 1.387 -0.94) (xy 1.668 -0.82) (xy 1.909 -0.679) (xy 2.102 -0.521)
+					(xy 2.244 -0.35) (xy 2.33 -0.17) (xy 2.36 0.015)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.557 0.015) (xy 1.481 0.255) (xy 1.26 0.472) (xy 0.915 0.644) (xy 0.481 0.755) (xy 0 0.793)
+					(xy -0.481 0.755) (xy -0.915 0.644) (xy -1.26 0.472) (xy -1.481 0.255) (xy -1.557 0.015) (xy -1.481 -0.226)
+					(xy -1.26 -0.443) (xy -0.915 -0.615) (xy -0.481 -0.726) (xy 0 -0.764) (xy 0.481 -0.726) (xy 0.915 -0.615)
+					(xy 1.26 -0.443) (xy 1.481 -0.226) (xy 1.557 0.015)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Spacer_1_1")
+	)
+)

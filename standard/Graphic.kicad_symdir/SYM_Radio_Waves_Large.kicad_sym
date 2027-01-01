@@ -1,0 +1,195 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "SYM_Radio_Waves_Large"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(property "Reference" "#SYM"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "SYM_Radio_Waves_Large"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mark: radio waves, large"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "RF warning picture symbol"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SYM_Radio_Waves_Large_0_1"
+			(polyline
+				(pts
+					(xy -5.08 -5.034) (xy 5.08 -5.034) (xy 0 3.764) (xy -5.08 -5.034)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 -5.034) (xy 5.08 -5.034) (xy 0 3.764) (xy -5.08 -5.034)
+				)
+				(stroke
+					(width 0.381)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.559 -1.275) (xy 0.484 -0.996) (xy 0.279 -0.791) (xy 0 -0.716) (xy -0.279 -0.791) (xy -0.484 -0.996)
+					(xy -0.559 -1.275) (xy -0.484 -1.555) (xy -0.279 -1.759) (xy 0 -1.834) (xy 0.279 -1.759) (xy 0.484 -1.555)
+					(xy 0.559 -1.275)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.254 -1.885) (xy 0.254 -1.885) (xy 1.016 -4.425) (xy -1.016 -4.425) (xy -0.254 -1.885)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(arc
+				(start -0.813 -0.666)
+				(mid -1.016 -1.275)
+				(end -0.813 -1.885)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -1.219 -0.361)
+				(mid -1.524 -1.275)
+				(end -1.219 -2.19)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start -1.626 -0.056)
+				(mid -2.032 -1.275)
+				(end -1.626 -2.494)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0.813 -0.666)
+				(mid 1.016 -1.275)
+				(end 0.813 -1.885)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 1.219 -0.361)
+				(mid 1.524 -1.275)
+				(end 1.219 -2.19)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 1.626 -0.056)
+				(mid 2.032 -1.275)
+				(end 1.626 -2.494)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SYM_Radio_Waves_Large_1_1")
+	)
+)

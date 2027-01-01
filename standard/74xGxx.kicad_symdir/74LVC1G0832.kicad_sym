@@ -1,0 +1,243 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "74LVC1G0832"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 6.35 8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74LVC1G0832"
+			(at 6.35 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Gate: two inputs ANDed, then OR with a third"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "74LVC AND-OR gate logic"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SOT* SG-*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "74LVC1G0832_0_1"
+			(polyline
+				(pts
+					(xy -10.16 7.62) (xy -7.62 7.62) (xy -6.629 7.522) (xy -5.676 7.233) (xy -4.798 6.764) (xy -4.028 6.132)
+					(xy -3.396 5.362) (xy -2.927 4.484) (xy -2.638 3.531) (xy -2.54 2.54) (xy -2.638 1.549) (xy -2.927 0.596)
+					(xy -3.396 -0.282) (xy -4.028 -1.052) (xy -4.798 -1.684) (xy -5.676 -2.153) (xy -6.629 -2.442)
+					(xy -7.62 -2.54) (xy -10.16 -2.54) (xy -10.16 7.62)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.889 -5.08) (xy 1.345 -4.309) (xy 1.725 -3.497) (xy 2.024 -2.652) (xy 2.239 -1.782) (xy 2.369 -0.895)
+					(xy 2.413 0) (xy 2.369 0.895) (xy 2.239 1.782) (xy 2.024 2.652) (xy 1.725 3.497) (xy 1.345 4.309)
+					(xy 0.889 5.08) (xy 5.377 5.08) (xy 6.308 4.975) (xy 7.222 4.768) (xy 8.108 4.463) (xy 8.956 4.062)
+					(xy 9.754 3.571) (xy 10.493 2.995) (xy 11.165 2.342) (xy 11.762 1.619) (xy 12.275 0.835) (xy 12.7 0)
+					(xy 12.275 -0.835) (xy 11.762 -1.619) (xy 11.165 -2.342) (xy 10.493 -2.995) (xy 9.754 -3.571) (xy 8.956 -4.062)
+					(xy 8.108 -4.463) (xy 7.222 -4.768) (xy 6.308 -4.975) (xy 5.377 -5.08) (xy 0.889 -5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 2.54) (xy 2.032 2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -10.16 -5.08) (xy 0 -5.08) (xy 0 -2.54) (xy 2.032 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "74LVC1G0832_1_1"
+			(pin input line
+				(at -17.78 5.08 0)
+				(length 7.62)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 5.08 -10.16 90)
+				(length 5.08)
+				(name "GND"
+					(effects
+						(font
+							(size 1.016 1.016)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -17.78 0 0)
+				(length 7.62)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 20.32 0 180)
+				(length 7.62)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 5.08 10.16 270)
+				(length 5.08)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.016 1.016)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -17.78 -5.08 0)
+				(length 7.62)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+)

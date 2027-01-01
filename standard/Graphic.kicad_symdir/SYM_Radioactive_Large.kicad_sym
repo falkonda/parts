@@ -1,0 +1,153 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "SYM_Radioactive_Large"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(property "Reference" "#SYM"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "SYM_Radioactive_Large"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mark: radioactive, large"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "radiation warning picture symbol"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SYM_Radioactive_Large_0_1"
+			(polyline
+				(pts
+					(xy -2.667 -3.002) (xy 7.493 -3.002) (xy 2.413 5.796) (xy -2.667 -3.002)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.667 -3.002) (xy 7.493 -3.002) (xy 2.413 5.796) (xy -2.667 -3.002)
+				)
+				(stroke
+					(width 0.381)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 -0.056) (xy 2.853 0.198) (xy 2.667 0.384) (xy 2.413 0.452) (xy 2.159 0.384) (xy 1.973 0.198)
+					(xy 1.905 -0.056) (xy 1.973 -0.31) (xy 2.159 -0.496) (xy 2.413 -0.564) (xy 2.667 -0.496) (xy 2.853 -0.31)
+					(xy 2.921 -0.056)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.581 1.968) (xy 3.307 2.103) (xy 3.018 2.201) (xy 2.718 2.261) (xy 2.413 2.281) (xy 2.108 2.261)
+					(xy 1.808 2.201) (xy 1.519 2.103) (xy 1.245 1.968) (xy 2.032 0.604) (xy 2.216 0.68) (xy 2.413 0.706)
+					(xy 2.61 0.68) (xy 2.794 0.604) (xy 3.581 1.968)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.076 -0.056) (xy 0.096 -0.361) (xy 0.156 -0.661) (xy 0.254 -0.95) (xy 0.389 -1.224) (xy 0.559 -1.479)
+					(xy 0.761 -1.708) (xy 0.99 -1.91) (xy 1.245 -2.08) (xy 2.032 -0.716) (xy 1.874 -0.595) (xy 1.753 -0.437)
+					(xy 1.677 -0.253) (xy 1.651 -0.056) (xy 0.076 -0.056)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.581 -2.08) (xy 3.836 -1.91) (xy 4.065 -1.708) (xy 4.267 -1.479) (xy 4.437 -1.224) (xy 4.572 -0.95)
+					(xy 4.67 -0.661) (xy 4.73 -0.361) (xy 4.75 -0.056) (xy 3.175 -0.056) (xy 3.149 -0.253) (xy 3.073 -0.437)
+					(xy 2.952 -0.595) (xy 2.794 -0.716) (xy 3.581 -2.08)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "SYM_Radioactive_Large_1_1")
+	)
+)

@@ -1,0 +1,860 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "DL1416"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 1.27 11.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "DL1416"
+			(at 1.27 -11.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Display:DL1416"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "4 letters of 16 segments and a point, LEDs, keeps what it shows, 4.1mm high"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "alphanumeric intelligent display LED sixteen segment"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "DL1416*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "DL1416_0_1"
+			(rectangle
+				(start -12.7 10.16)
+				(end 12.7 -10.16)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.155 1.45) (xy -3.975 1.615) (xy -2.905 1.615) (xy -2.755 1.45) (xy -2.935 1.285) (xy -4.005 1.285)
+					(xy -4.155 1.45)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.71 1.4) (xy -2.56 1.235) (xy -2.665 0.215) (xy -2.845 0.05) (xy -2.995 0.215) (xy -2.89 1.235)
+					(xy -2.71 1.4)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.855 -0.05) (xy -2.705 -0.215) (xy -2.81 -1.235) (xy -2.99 -1.4) (xy -3.14 -1.235) (xy -3.035 -0.215)
+					(xy -2.855 -0.05)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.445 -1.45) (xy -4.265 -1.285) (xy -3.195 -1.285) (xy -3.045 -1.45) (xy -3.225 -1.615) (xy -4.295 -1.615)
+					(xy -4.445 -1.45)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.355 -0.05) (xy -4.205 -0.215) (xy -4.31 -1.235) (xy -4.49 -1.4) (xy -4.64 -1.235) (xy -4.535 -0.215)
+					(xy -4.355 -0.05)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.21 1.4) (xy -4.06 1.235) (xy -4.165 0.215) (xy -4.345 0.05) (xy -4.495 0.215) (xy -4.39 1.235)
+					(xy -4.21 1.4)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.3 0) (xy -4.12 0.165) (xy -3.05 0.165) (xy -2.9 0) (xy -3.08 -0.165) (xy -4.15 -0.165) (xy -4.3 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center -2.55 -1.5)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.755 1.45) (xy -1.575 1.615) (xy -0.505 1.615) (xy -0.355 1.45) (xy -0.535 1.285) (xy -1.605 1.285)
+					(xy -1.755 1.45)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.31 1.4) (xy -0.16 1.235) (xy -0.265 0.215) (xy -0.445 0.05) (xy -0.595 0.215) (xy -0.49 1.235)
+					(xy -0.31 1.4)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.455 -0.05) (xy -0.305 -0.215) (xy -0.41 -1.235) (xy -0.59 -1.4) (xy -0.74 -1.235) (xy -0.635 -0.215)
+					(xy -0.455 -0.05)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.045 -1.45) (xy -1.865 -1.285) (xy -0.795 -1.285) (xy -0.645 -1.45) (xy -0.825 -1.615) (xy -1.895 -1.615)
+					(xy -2.045 -1.45)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.955 -0.05) (xy -1.805 -0.215) (xy -1.91 -1.235) (xy -2.09 -1.4) (xy -2.24 -1.235) (xy -2.135 -0.215)
+					(xy -1.955 -0.05)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.81 1.4) (xy -1.66 1.235) (xy -1.765 0.215) (xy -1.945 0.05) (xy -2.095 0.215) (xy -1.99 1.235)
+					(xy -1.81 1.4)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.9 0) (xy -1.72 0.165) (xy -0.65 0.165) (xy -0.5 0) (xy -0.68 -0.165) (xy -1.75 -0.165) (xy -1.9 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center -0.15 -1.5)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.645 1.45) (xy 0.825 1.615) (xy 1.895 1.615) (xy 2.045 1.45) (xy 1.865 1.285) (xy 0.795 1.285)
+					(xy 0.645 1.45)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.09 1.4) (xy 2.24 1.235) (xy 2.135 0.215) (xy 1.955 0.05) (xy 1.805 0.215) (xy 1.91 1.235)
+					(xy 2.09 1.4)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.945 -0.05) (xy 2.095 -0.215) (xy 1.99 -1.235) (xy 1.81 -1.4) (xy 1.66 -1.235) (xy 1.765 -0.215)
+					(xy 1.945 -0.05)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.355 -1.45) (xy 0.535 -1.285) (xy 1.605 -1.285) (xy 1.755 -1.45) (xy 1.575 -1.615) (xy 0.505 -1.615)
+					(xy 0.355 -1.45)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.445 -0.05) (xy 0.595 -0.215) (xy 0.49 -1.235) (xy 0.31 -1.4) (xy 0.16 -1.235) (xy 0.265 -0.215)
+					(xy 0.445 -0.05)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.59 1.4) (xy 0.74 1.235) (xy 0.635 0.215) (xy 0.455 0.05) (xy 0.305 0.215) (xy 0.41 1.235)
+					(xy 0.59 1.4)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.5 0) (xy 0.68 0.165) (xy 1.75 0.165) (xy 1.9 0) (xy 1.72 -0.165) (xy 0.65 -0.165) (xy 0.5 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.25 -1.5)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.045 1.45) (xy 3.225 1.615) (xy 4.295 1.615) (xy 4.445 1.45) (xy 4.265 1.285) (xy 3.195 1.285)
+					(xy 3.045 1.45)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.49 1.4) (xy 4.64 1.235) (xy 4.535 0.215) (xy 4.355 0.05) (xy 4.205 0.215) (xy 4.31 1.235)
+					(xy 4.49 1.4)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.345 -0.05) (xy 4.495 -0.215) (xy 4.39 -1.235) (xy 4.21 -1.4) (xy 4.06 -1.235) (xy 4.165 -0.215)
+					(xy 4.345 -0.05)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.755 -1.45) (xy 2.935 -1.285) (xy 4.005 -1.285) (xy 4.155 -1.45) (xy 3.975 -1.615) (xy 2.905 -1.615)
+					(xy 2.755 -1.45)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.845 -0.05) (xy 2.995 -0.215) (xy 2.89 -1.235) (xy 2.71 -1.4) (xy 2.56 -1.235) (xy 2.665 -0.215)
+					(xy 2.845 -0.05)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.99 1.4) (xy 3.14 1.235) (xy 3.035 0.215) (xy 2.855 0.05) (xy 2.705 0.215) (xy 2.81 1.235)
+					(xy 2.99 1.4)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.9 0) (xy 3.08 0.165) (xy 4.15 0.165) (xy 4.3 0) (xy 4.12 -0.165) (xy 3.05 -0.165) (xy 2.9 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 4.65 -1.5)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "DL1416_1_1"
+			(pin input line
+				(at -15.24 -5.08 0)
+				(length 2.54)
+				(name "D5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -2.54 0)
+				(length 2.54)
+				(name "D4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 7.62 0)
+				(length 2.54)
+				(name "D0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 5.08 0)
+				(length 2.54)
+				(name "D1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 2.54 0)
+				(length 2.54)
+				(name "D2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 0 0)
+				(length 2.54)
+				(name "D3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 15.24 7.62 180)
+				(length 2.54)
+				(name "~{CE}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 15.24 5.08 180)
+				(length 2.54)
+				(name "~{WR}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 15.24 2.54 180)
+				(length 2.54)
+				(name "~{CU}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 15.24 -5.08 180)
+				(length 2.54)
+				(name "A0"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 15.24 -7.62 180)
+				(length 2.54)
+				(name "A1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 2.54 -10.16 90)
+				(length 2.54)
+				(hide yes)
+				(name "Unused"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 3.81 -10.16 90)
+				(length 2.54)
+				(hide yes)
+				(name "Unused"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 5.08 -10.16 90)
+				(length 2.54)
+				(hide yes)
+				(name "Unused"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 6.35 -10.16 90)
+				(length 2.54)
+				(hide yes)
+				(name "Unused"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 7.62 -10.16 90)
+				(length 2.54)
+				(hide yes)
+				(name "Unused"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 8.89 -10.16 90)
+				(length 2.54)
+				(hide yes)
+				(name "Unused"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "17"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 12.7 270)
+				(length 2.54)
+				(name "V+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "18"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -12.7 90)
+				(length 2.54)
+				(name "V-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "19"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -7.62 0)
+				(length 2.54)
+				(name "D6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "20"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+)

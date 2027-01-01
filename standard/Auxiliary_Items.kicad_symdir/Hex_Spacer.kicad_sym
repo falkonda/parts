@@ -1,0 +1,135 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "Hex_Spacer"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(property "Reference" "H"
+			(at 0.036 2.277 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Hex_Spacer"
+			(at 0.036 -6.479 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Spacer with six sides and a thread"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "standoff mechanical"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Hex_Spacer_0_1"
+			(polyline
+				(pts
+					(xy -2.295 0.074) (xy -2.295 -4.277) (xy -1.145 -5.209) (xy 1.217 -5.209) (xy 2.367 -4.277) (xy 2.367 0.074)
+					(xy 1.217 1.007) (xy -1.145 1.007) (xy -2.295 0.074)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.295 0.074) (xy -1.145 -0.858) (xy 1.217 -0.858) (xy 2.367 0.074)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.145 -0.858) (xy -1.145 -5.209)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.217 -0.858) (xy 1.217 -5.209)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.155 0.074) (xy 1.1 0.228) (xy 0.941 0.367) (xy 0.694 0.477) (xy 0.382 0.547) (xy 0.036 0.572)
+					(xy -0.31 0.547) (xy -0.621 0.477) (xy -0.869 0.367) (xy -1.028 0.228) (xy -1.083 0.074) (xy -1.028 -0.079)
+					(xy -0.869 -0.218) (xy -0.621 -0.328) (xy -0.31 -0.399) (xy 0.036 -0.423) (xy 0.382 -0.399) (xy 0.694 -0.328)
+					(xy 0.941 -0.218) (xy 1.1 -0.079) (xy 1.155 0.074)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Hex_Spacer_1_1")
+	)
+)

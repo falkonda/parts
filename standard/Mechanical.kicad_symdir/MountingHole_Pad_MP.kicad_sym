@@ -1,0 +1,131 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "MountingHole_Pad_MP"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(property "Reference" "H"
+			(at 0 3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_Pad_MP"
+			(at 1.27 -1.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Hole for a screw, connected, its pad is called MP"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "mounting ground mechanical"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "MountingHole*Pad*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "MountingHole_Pad_MP_0_1"
+			(circle
+				(center 0 1.27)
+				(radius 1.27)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.227 1.599) (xy 1.1 1.905) (xy 0.898 2.168) (xy 0.635 2.37) (xy 0.329 2.497)
+					(xy 0 2.54) (xy -0.329 2.497) (xy -0.635 2.37) (xy -0.898 2.168) (xy -1.1 1.905) (xy -1.227 1.599)
+					(xy -1.27 1.27) (xy -1.227 0.941) (xy -1.1 0.635) (xy -0.898 0.372) (xy -0.635 0.17) (xy -0.329 0.043)
+					(xy 0 0) (xy 0.329 0.043) (xy 0.635 0.17) (xy 0.898 0.372) (xy 1.1 0.635) (xy 1.227 0.941) (xy 1.27 1.27)
+					(xy 1.27 1.27) (xy 0.483 1.27) (xy 0.483 1.27) (xy 0.459 1.121) (xy 0.39 0.986) (xy 0.284 0.88)
+					(xy 0.149 0.811) (xy 0 0.787) (xy -0.149 0.811) (xy -0.284 0.88) (xy -0.39 0.986) (xy -0.459 1.121)
+					(xy -0.483 1.27) (xy -0.459 1.419) (xy -0.39 1.554) (xy -0.284 1.66) (xy -0.149 1.729) (xy 0 1.753)
+					(xy 0.149 1.729) (xy 0.284 1.66) (xy 0.39 1.554) (xy 0.459 1.419) (xy 0.483 1.27) (xy 1.27 1.27)
+					(xy 1.27 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "MountingHole_Pad_MP_1_1"
+			(pin input line
+				(at 0 -2.54 90)
+				(length 2.54)
+				(name "MP"
+					(effects
+						(font
+							(size 0.508 0.508)
+						)
+					)
+				)
+				(number "MP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+)
