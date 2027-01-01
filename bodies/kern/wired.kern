@@ -148,7 +148,10 @@ def dipped(name,p,w,t,h,wd,stuff,lift=1.2,polar=False,inner=0,dy=0):
  e=w/2
  if inner==0: inner=p
  if abs(w-t)<0.1:
-  body=poly([0,0],[0.45*e,0.0],[0.8*e,0.12*h],arc([0.97*e,0.3*h],[e,0.52*h]),arc([0.72*e,0.86*h],[0,h])).revolve()
+  # A round head, and below it sides that come together towards the wires.
+  z=h-e
+  low=e-0.8*h*(1-cos(22))-(z-0.3*h)*tan(22)
+  body=poly([0,0],[low-0.14*e,0],arc([low-0.02*e,0.025*h],[low+0.08*h*tan(22),0.08*h]),[e-0.8*h*(1-cos(22)),z-0.8*h*sin(22)],arc([e-0.8*h*(1-cos(11)),z-0.8*h*sin(11)],[e,z]),arc([0.7071*e,z+0.7071*e],[0.03*e,h]),[0,h]).revolve()
  else:
   body=cylinder(e,t,axis=Y,center=True).scale([1,1,h/w]).at(0,0,h/2)
   body.fillet(0.36*t)

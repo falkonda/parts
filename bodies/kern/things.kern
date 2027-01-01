@@ -9,7 +9,7 @@ def relay(name,pins,x0,y0,x1,y1,h,b,c,stuff="black_plastic"):
  d=y1-y0
  x=(x0+x1)/2
  y=(y0+y1)/2
- cover=loft(rect(w,d,r=0.5),rect(w-0.3,d-0.3,r=0.5).at(z=h-0.35))
+ cover=rect(w,d,r=0.5).extrude(h-0.35)
  cover.fillet(0.3,top)
  cover-=rect(w-1.6,d-1.6).extrude(0.8)
  # A hole to let the air out after soldering, and the seam of the mould.
