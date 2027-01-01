@@ -1,0 +1,116 @@
+from gull import mould
+# Chips with balls below them. A ball is drawn as it looks once soldered: a bit flatter, standing on its pad.
+# spots: [nx,ny,px,py,x0,y0] of the grid, from the back left, and `missing` places, counted along the rows from 0. b: ball.
+
+def places(spots,missing):
+ out=[]
+ for r in range(spots[1]):
+  for c in range(spots[0]):
+   if not (r*spots[0]+c) in missing: out+=[[spots[4]+c*spots[2],spots[5]-r*spots[3]]]
+ return out
+
+def balls(b,at):
+ h=0.72*b
+ one=sphere(b/2).at(z=h/2)&box([-b,-b,0],[b,b,h+0.005])
+ paint(one,"solder",at=at)
+ return h
+
+def laminate(w,d,z,t):
+ # Glass and resin between two green masks. The cut shows the layers.
+ paint(box([-w/2,-d/2,z],[w/2,d/2,z+t]),"fr4")
+ m=0.02
+ paint([box([-w/2,-d/2,z-m],[w/2,d/2,z]),box([-w/2,-d/2,z+t],[w/2,d/2,z+t+m])],"green_mask")
+ return z+t+m
+
+def dimple(body,x,y,z,r):
+ paint(cylinder(r,0.005).at(x,y,z-0.05),"polished_epoxy")
+ return body-cylinder(r,1).at(x,y,z-0.05)
+
+def first(w,d,z,e):
+ # The corner of ball A1 on the laminate: a small triangle of gold.
+ paint(poly([-w/2+0.25*e,d/2-0.25*e],[-w/2+0.25*e,d/2-e],[-w/2+e,d/2-0.25*e]).extrude(0.012).at(z=z),"gold")
+
+def sawn(name,w,d,a,b,spots,missing=[]):
+ # Moulded many at once and sawn apart: epoxy and laminate end in one plane.
+ model(name)
+ z=balls(b,places(spots,missing))
+ top_of=laminate(w,d,z+0.02,min(0.26,0.3*(a-z)))
+ body=box([-w/2,-d/2,top_of],[w/2,d/2,a])
+ k=min(w,d)
+ r=max(0.12,min(0.5,0.05*k))
+ body=dimple(body,-w/2+2.2*r,d/2-2.2*r,a,r)
+ paint(body,"sawn_epoxy")
+
+def cap(x,y):
+ return poly([-x+2.0,y],[x-1.2,y],[x,y-1.2],[x,-y+1.2],[x-1.2,-y],[-x+1.2,-y],[-x,-y+1.2],[-x,y-2.0])
+
+def moulded(name,w,d,a,b,spots,missing=[]):
+ # One by one in the mould: the epoxy is smaller than the laminate, and its sides lean.
+ model(name)
+ z=balls(b,places(spots,missing))
+ t=laminate(w,d,z+0.02,0.52)
+ e=0.055*w+0.35
+ k=(a-t)*tan(30)
+ body=loft(cap(w/2-e,d/2-e),cap(w/2-e-k,d/2-e-k).at(z=a-t)).at(z=t)
+ body.fillet(0.12,top)
+ body=dimple(body,-w/2+e+k+2.0,d/2-e-k-2.0,a,0.6)
+ paint(body,"epoxy")
+ first(w,d,t,0.9*e)
+
+def lidded(name,w,d,a,b,spots,missing=[]):
+ # The chip lies face down under a lid of nickel plated copper.
+ model(name)
+ z=balls(b,places(spots,missing))
+ t=laminate(w,d,z+0.02,1.1)
+ e=0.6
+ rim=rect(w-2*e,d-2*e,r=0.8).extrude(0.55).at(z=t+0.1)
+ rim.fillet(0.1,top)
+ paint(rect(w-2*e-0.5,d-2*e-0.5).extrude(0.1).at(z=t),"grey_resin")
+ s=0.13*w
+ up=rect(w-2*e-2*s,d-2*e-2*s,r=1.2).extrude(a-t-0.1).at(z=t+0.1)
+ up.fillet(0.25,top)
+ lid=rim+up
+ paint(lid,"satin_nickel")
+ first(w,d,t,1.1)
+ paint(cylinder(0.45,0.01).at(-w/2+e+1.3,d/2-e-1.3,t+0.65),"ink")
+
+def bare(name,w,d,a,b,spots,missing=[]):
+ # The same without a lid: the back of the chip shines, with resin around it and capacitors beside.
+ model(name)
+ z=balls(b,places(spots,missing))
+ t=laminate(w,d,z+0.02,0.95)
+ s=0.43*w
+ l=0.47*d
+ k=0.55
+ h=a-t
+ resin=loft(rect(s+2*k+0.5,l+2*k+0.5,r=0.5),rect(s+0.1,l+0.1,r=0.1).at(z=0.6*h)).at(z=t)
+ paint(resin,"grey_resin")
+ chip=box([-s/2,-l/2,t],[s/2,l/2,a])
+ paint(chip-resin,"silicon")
+ at=[]
+ n=int((s-1)/2.2)
+ for i in range(n):
+  x=(i-(n-1)/2)*2.2
+  at+=[[x,l/2+2.3,90],[x,-l/2-2.3,90]]
+ n=int((l-3)/3)
+ for i in range(n):
+  y=(i-(n-1)/2)*3
+  at+=[[s/2+2.4,y,0],[-s/2-2.4,y,0]]
+ middle=box([-0.3,-0.25,0.02],[0.3,0.25,0.5])
+ end=box([0.24,-0.26,0],[0.5,0.26,0.52])
+ end.fillet(0.04)
+ paint(middle.at(z=t),"ceramic",at=at)
+ paint([end.at(z=t),end.mirror(X).at(z=t)],"tin",at=at)
+ first(w,d,t,1.1)
+
+def wafer(name,w,d,a,b,spots,missing=[]):
+ # As large as the chip itself: silicon, a dark film on its back, a thin layer of resin towards the balls.
+ model(name)
+ z=balls(b,places(spots,missing))
+ paint(box([-w/2+0.01,-d/2+0.01,z],[w/2-0.01,d/2-0.01,z+0.02]),"polyimide")
+ body=box([-w/2,-d/2,z+0.02],[w/2,d/2,a-0.025])
+ body.fillet(0.012,Z)
+ paint(body,"silicon")
+ paint(box([-w/2,-d/2,a-0.025],[w/2,d/2,a]),"back_film")
+ r=max(0.05,min(0.12,0.05*w))
+ paint(cylinder(r,0.002).at(-w/2+2*r,d/2-2*r,a),"laser")

@@ -718,6 +718,52 @@ fn thing(library: &str, f: &Footprint) -> Option<String> {
     }
 }
 
+/// Chips with balls: how they are built and how high they are, by their letters (JEDEC: L up to 1.7, T 1.2, V 1.0, W 0.8, U 0.65, X 0.5 mm).
+fn grid(library: &str, f: &Footprint) -> Option<String> {
+    let name = model_name(&f.name);
+    let word = |w: &str| name.contains(w);
+    if word("LFCSP") { return nolead(library, &Footprint { name: f.name.replace("LFCSP-VQ", "VQFN").replace("LFCSP-WD", "WDFN").replace("LFCSP", "WQFN"), pads: f.pads.clone(), size: f.size, fab: f.fab }).map(|l| l.replacen(&l.split('"').nth(1).unwrap().to_owned(), &format!("{library}/{name}"), 1)); }
+    let [[x0, y0], [x1, y1]] = f.fab;
+    let (w, d) = (x1 - x0, y1 - y0);
+    let steps = |v: Vec<f64>| -> Vec<f64> { let mut v = v; v.sort_by(f64::total_cmp); v.dedup_by(|a, b| (*a - *b).abs() < 0.02); v };
+    let (xs, ys) = (steps(f.pads.iter().map(|p| p.x).collect()), steps(f.pads.iter().map(|p| p.y).collect()));
+    let least = |v: &[f64]| v.windows(2).map(|w| w[1] - w[0]).fold(9.0, f64::min);
+    let (px, py) = (least(&xs), least(&ys));
+    let (nx, ny) = (((xs[xs.len() - 1] - xs[0]) / px).round() as usize + 1, ((ys[ys.len() - 1] - ys[0]) / py).round() as usize + 1);
+    let there: BTreeSet<usize> = f.pads.iter().map(|p| ((ys[ys.len() - 1] - p.y) / py).round() as usize * nx + ((p.x - xs[0]) / px).round() as usize).collect();
+    let missing: Vec<usize> = (0..nx * ny).filter(|i| !there.contains(i)).collect();
+    if there.len() != f.pads.len() { eprintln!("{name}: {} of {} balls are on the grid", there.len(), f.pads.len()); }
+    // From the pad to the ball: about a fourth larger.
+    let pitch = px.hypot(0.0).min(py).max(if missing.len() * 3 > nx * ny { 0.35 } else { 0.0 });
+    let ball = nearest(&[(0.35, 0.22), (0.4, 0.25), (0.5, 0.3), (0.65, 0.35), (0.75, 0.4), (0.8, 0.45), (1.0, 0.55), (1.27, 0.7)], if word("Stagger") { 0.4 } else { pitch });
+    let bare_silicon = ["WLP", "WLCSP", "DSBGA", "PicoStar", "3.396", "4.496"].iter().any(|k| word(k));
+    let (kind, a) = if bare_silicon { ("wafer", if word("PicoStar") { 0.4 } else if ball < 0.24 { 0.5 } else if ball < 0.3 { 0.55 } else { 0.62 }) }
+        else if ["_FFG", "_FFV", "_FHG", "_FLG", "_RB", "_RF", "_RS", "FCG", "FCVG", "FCPBGA"].iter().any(|k| word(k)) { ("lidded", if ball > 0.5 { 3.1 } else { 2.75 }) }
+        else if (word("_FBG") && !word("_FBGA")) || word("_SBG") || word("FB-BGA") { ("bare", if word("SBG") { 2.3 } else { 2.5 }) }
+        else if word("Analog_BGA-28") { ("sawn", 2.22) } else if word("Analog_BGA-49") { ("sawn", 2.42) } else if word("Analog_BGA-77") { ("sawn", 5.01) } else if word("Analog") { ("sawn", 3.42) }
+        else if word("_FGG") || (pitch > 0.95 && w > 18.9) { ("moulded", 2.25) }
+        else if word("LFBGA") || word("_CSG") || word("_CLG") || word("_FTG") { ("sawn", 1.45) }
+        else if word("UFBGA") || word("XFBGA") { ("sawn", if word("XFBGA") { 0.5f64 } else { 0.6 }.max(ball * 0.72 + 0.28)) }
+        else if word("VFBGA") || word("csBGA") || word("UCBGA") || word("ucBGA") || word("CPGA") || pitch < 0.55 { ("sawn", 0.95) }
+        else if pitch > 0.95 && w > 10.0 { ("sawn", 1.5) } else { ("sawn", 1.13) };
+    let gaps = if missing.is_empty() { String::new() } else { format!(",missing={missing:?}").replace(", ", ",") };
+    Some(format!("{kind}(\"{library}/{name}\",{},[{nx},{ny},{}]{gaps})\n", join(&[w, d, a, ball]), join(&[px, py, xs[0], ys[ys.len() - 1]])))
+}
+
+/// Chips with leads at four sides bent below them, and their sockets.
+fn leaded(library: &str, f: &Footprint) -> Option<String> {
+    let name = model_name(&f.name);
+    let count = f.pads.iter().filter(|p| !p.number.is_empty()).count();
+    let (nx, ny, w, d) = match count { 20 => (5, 5, 9.04, 9.04), 28 => (7, 7, 11.58, 11.58), 32 => (7, 9, 11.51, 14.05), 44 => (11, 11, 16.66, 16.66), 52 => (13, 13, 19.2, 19.2), 68 => (17, 17, 24.33, 24.33), 84 => (21, 21, 29.41, 29.41), _ => return None };
+    if !name.contains("Socket") { return Some(format!("plcc(\"{library}/{name}\",{nx},{ny},{})\n", join(&[w, d]))); }
+    let [[x0, y0], [x1, y1]] = f.fab;
+    if name.contains("SMD") { return Some(format!("socket(\"{library}/{name}\",{nx},{ny},{})\n", join(&[w, d, x1 - x0, y1 - y0, 5.1]))); }
+    // Contact 1 is at 0, 0 there.
+    let (x, y) = ((x0 + x1) / 2.0, (y0 + y1) / 2.0);
+    let pins: Vec<String> = f.pads.iter().map(|p| format!("[{}]", join(&[p.x - x, p.y - y]))).collect();
+    Some(format!("socket(\"{library}/{name}\",{nx},{ny},{},pins=[{}],x0={},y0={})\n", join(&[w, d, x1 - x0, y1 - y0, 8.6]), pins.join(","), short(x), short(y)))
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [standard, kern] = &args[..] else { return Err("lists STANDARD KERN".into()) };
@@ -727,7 +773,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     const PINS: &str = "from header import header, header_lying, header_smd, socket, socket_lying, socket_smd\n";
     const CHIP: &str = "from chip import resistor, capacitor, led, moulded\nfrom can import can\n";
     const THINGS: &str = "from things import relay, converter, buzzer, trimmer, slider, cell_clip, cell_ring, smd_box\n";
-    let libraries: &[(&str, &str, Maker)] = &[("Package_SO", "from gull import gull\nfrom jay import jay\n", gull), ("Package_QFP", GULL, gull),
+    let libraries: &[(&str, &str, Maker)] = &[("Package_BGA", "from bga import sawn, moulded, lidded, bare, wafer\n", grid), ("Package_CSP", "from bga import sawn, moulded, lidded, bare, wafer\nfrom nolead import nolead\n", grid), ("Package_LCC", "from lcc import plcc, socket\n", leaded),
+        ("Package_SO", "from gull import gull\nfrom jay import jay\n", gull), ("Package_QFP", GULL, gull),
         ("Package_DFN_QFN", FLAT, nolead), ("Package_SON", FLAT, nolead), ("Resistor_SMD", CHIP, chip), ("Capacitor_SMD", CHIP, chip),
         ("Capacitor_Tantalum_SMD", CHIP, chip), ("Inductor_SMD", "from chip import capacitor\nfrom coil import pressed, drum, shielded, air, wound\n", coil), ("LED_SMD", CHIP, chip), ("Diode_SMD", CHIP, chip), ("Fuse", CHIP, chip), ("Package_DIP", "from dip import dip, dip_socket, cerdip\n", dual),
         ("Package_TO_SOT_THT", "from power import power, bean, metal_can, to3\n", through),
