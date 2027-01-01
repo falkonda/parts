@@ -1,0 +1,64 @@
+from gull import gull
+from flat import flat, sot89
+from tab import tab
+from nolead import nolead
+# Small packages for transistors, one line each: sizes by JEDEC TO-236, MO-178, MO-193, MO-203, TO-261, TO-243, TO-252, TO-263 and the makers' sheets.
+L="Package_TO_SOT_SMD/"
+
+def small(name,n,gaps=[],p=0.95):
+ b=0.4
+ if p<0.9: b=0.3
+ gull(L+name,0,n,p,1.6,2.9,2.8,1.2,0.07,b,0.15,0.45,gaps=gaps,dot=p<0.9)
+def thin(name,n,gaps=[],p=0.95):
+ b=0.4
+ if p<0.9: b=0.3
+ gull(L+name,0,n,p,1.6,2.9,2.8,0.9,0.05,b,0.13,0.4,gaps=gaps,dot=p<0.9)
+def tiny(name,n,b,gaps=[],p=0.65):
+ gull(L+name,0,n,p,1.25,2.0,2.1,0.95,0.05,b,0.13,0.3,gaps=gaps,dot=False)
+
+gull(L+"SOT-23",0,3,0.95,1.3,2.9,2.4,1.05,0.05,0.42,0.13,0.35,gaps=[2,4,6],dot=False)
+small("SOT-23-3",3,[2,4,6])
+small("SOT-23-5",3,[5])
+small("SOT-23-6",3)
+small("SOT-23-8",4,[],0.65)
+thin("TSOT-23",3,[2,4,6])
+thin("TSOT-23-5",3,[5])
+thin("TSOT-23-6",3)
+thin("TSOT-23-8",4,[],0.65)
+thin("Texas_DDF0008A_SOT-8_1.6x2.9mm_P0.65mm",4,[],0.65)
+gull(L+"SC-74-6_1.55x2.9mm_P0.95mm",0,3,0.95,1.55,2.9,2.75,1.05,0.05,0.37,0.15,0.4,dot=False)
+gull(L+"SC-74A-5_1.55x2.9mm_P0.95mm",0,3,0.95,1.55,2.9,2.75,1.05,0.05,0.37,0.15,0.4,gaps=[5],dot=False)
+gull(L+"SOT-143",0,2,1.9,1.3,2.9,2.4,1.0,0.05,0.43,0.13,0.35,gaps=[1],dot=False,more=[[0.83,0,0.75,0]])
+gull(L+"SOT-143R",2,0,1.9,2.9,1.3,4.0,1.0,0.05,0.43,0.13,0.35,gaps=[4],dot=False,more=[[0.83,-0.75,0.8,270]])
+tiny("SOT-323_SC-70",3,0.3,[2,4,6])
+tiny("SOT-353_SC-70-5",3,0.22,[5])
+tiny("SOT-363_SC-70-6",3,0.22)
+tiny("Texas_R-PDSO-G5_DCK-5",3,0.22,[5])
+tiny("SC-70-8",4,0.2,[],0.5)
+gull(L+"SOT-523",0,3,0.5,0.8,1.6,1.6,0.75,0.05,0.22,0.12,0.25,gaps=[2,4,6],dot=False)
+flat(L+"SOT-563",0,3,0.5,1.2,1.6,1.6,0.57,0.22,0.13)
+flat(L+"Diodes_SOT-553",0,3,0.5,1.2,1.6,1.6,0.57,0.22,0.13,gaps=[5],dot=False)
+flat(L+"SOT-665",0,3,0.5,1.2,1.6,1.6,0.57,0.22,0.13,gaps=[5],dot=False)
+flat(L+"SOT-666",0,3,0.5,1.2,1.6,1.6,0.57,0.22,0.13)
+flat(L+"SOT-963",0,3,0.35,0.8,1.0,1.0,0.48,0.15,0.1)
+nolead(L+"SOT-883",0,2,0.45,0.6,1.0,0.48,0.15,0.25,gaps=[3,4])
+paint(box([0.05,-0.25,0],[0.302,0.25,0.1]),"tin")
+sot89(L+"SOT-89-3")
+def sot223(name,gaps):
+ gull(L+name,0,3,2.3,3.5,6.5,7.0,1.65,0.06,0.7,0.28,0.95,gaps=gaps,dot=False,more=[[3.0,0,0,180]])
+sot223("SOT-223",[4,5,6])
+sot223("SOT-223-3_TabPin2",[4,5,6])
+
+def dpak(name,ys,cut):
+ tab(L+name,ys,cut,-2.9,3.2,6.6,2.3,-5.7,1.5,0.76,0.5,4.3,5.33,0.5,1.0)
+def d2pak(name,ys,cut,b):
+ tab(L+name,ys,cut,-4.2,4.85,10.2,4.45,-9.05,2.3,b,0.45,6.15,8.5,1.27,2.5)
+dpak("TO-252-2",[2.286,-2.286],[0])
+dpak("TO-252-3_TabPin2",[2.286,0,-2.286],[])
+dpak("TO-252-3_TabPin4",[2.286,0,-2.286],[])
+d2pak("TO-263-2",[2.54,-2.54],[0],0.81)
+d2pak("TO-263-3_TabPin2",[2.54,0,-2.54],[],0.81)
+d2pak("TO-263-3_TabPin4",[2.54,0,-2.54],[],0.81)
+d2pak("TO-263-6",[3.81,2.54,1.27,-1.27,-2.54,-3.81],[0],0.6)
+d2pak("TO-263-7_TabPin4",[3.81,2.54,1.27,0,-1.27,-2.54,-3.81],[],0.6)
+d2pak("TO-263-7_TabPin8",[3.81,2.54,1.27,0,-1.27,-2.54,-3.81],[],0.6)

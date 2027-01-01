@@ -1,5 +1,25 @@
 from gull import gull
-gull("Package_SO/SOIC-8_3.9x4.9mm_P1.27mm",0,4,1.27,3.9,4.9,6.0,1.6,0.15,0.41,0.2,0.66,0.3)
-gull("Package_SO/TSSOP-16-1EP_4.4x5mm_P0.65mm_EP3x3mm",0,8,0.65,4.4,5,6.4,1.1,0.1,0.24,0.13,0.6,0,3,3)
-gull("Package_QFP/LQFP-144_20x20mm_P0.5mm",36,36,0.5,20,20,22,1.5,0.1,0.22,0.14,0.6)
-gull("Package_QFP/PQFP-80_14x20mm_P0.8mm",16,24,0.8,14,20,17.2,2.95,0.25,0.37,0.16,0.88)
+from flat import flat, sot89
+from tab import tab
+from can import can
+from melf import melf
+from array import array
+from chip import moulded
+gull("Package_TO_SOT_SMD/SOT-23",0,3,0.95,1.3,2.9,2.4,1.05,0.05,0.42,0.13,0.35,gaps=[2,4,6],dot=False)
+gull("Package_TO_SOT_SMD/SOT-23-5",0,3,0.95,1.6,2.9,2.8,1.2,0.07,0.4,0.15,0.45,gaps=[5])
+gull("Package_TO_SOT_SMD/SOT-143",0,2,1.9,1.3,2.9,2.4,1.0,0.05,0.43,0.13,0.35,gaps=[1],dot=False,more=[[0.83,0,0.75,0]])
+gull("Package_TO_SOT_SMD/SOT-223",0,3,2.3,3.5,6.5,7.0,1.65,0.06,0.7,0.28,0.95,gaps=[4,5,6],dot=False,more=[[3.0,0,0,180]])
+gull("Diode_SMD/D_SOD-123",0,1,1,2.7,1.55,3.65,1.15,0.05,0.55,0.12,0.4,dot=False,band=0.4)
+flat("Package_TO_SOT_SMD/SOT-563",0,3,0.5,1.2,1.6,1.6,0.55,0.22,0.13)
+flat("Diode_SMD/D_SMF",0,1,1,2.7,1.8,3.7,0.98,1.0,0.17,band=0.4,dot=False)
+sot89("Package_TO_SOT_SMD/SOT-89-3")
+tab("Package_TO_SOT_SMD/TO-252-2",[2.286,-2.286],[0],-2.9,3.2,6.6,2.3,-5.7,1.5,0.76,0.5,4.3,5.33,0.5,1.0)
+tab("Package_TO_SOT_SMD/TO-263-2",[2.54,-2.54],[0],-4.2,4.85,10.2,4.45,-9.05,2.3,0.81,0.45,6.15,8.5,1.27,2.5)
+can("Capacitor_SMD/CP_Elec_6.3x5.4",6.3,5.4)
+can("Capacitor_SMD/C_Elec_8x6.2",8,6.2,False)
+melf("Resistor_SMD/R_MELF_MMB-0207",5.8,2.2,1.0,"green_glaze")
+melf("Diode_SMD/D_MELF",5.0,2.5,0.5,"glass",0.4)
+array("Resistor_SMD/R_Array_Convex_4x0603",4,0.8,1.6,3.2,0.5,0.45,0.3)
+array("Resistor_SMD/R_Array_Concave_4x0603",4,0.8,1.6,3.2,0.5,0.4,0.3,False)
+moulded("Diode_SMD/D_SMA",5.1,2.6,2.2,1.1,1.45,t=0.2,stuff="epoxy",notch=False,band=0.5)
+moulded("Diode_SMD/D_SMC",7.9,5.9,2.3,1.1,3.0,t=0.2,stuff="epoxy",notch=False,band=0.8)

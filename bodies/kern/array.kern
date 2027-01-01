@@ -1,0 +1,23 @@
+from places import around
+# Several resistors in one chip. n: how many, w: across, d: along. convex: contacts stand out between notches, else each is a notch.
+
+def array(name,n,pitch,w,d,h,b,l,convex=True):
+ model(name)
+ core=box([-w/2+0.015,-d/2,0.015],[w/2-0.015,d/2,h-0.04])
+ at=around(0,n,pitch,w,d,[])
+ if convex:
+  notch=[box([-w/2-1,(i-n/2+0.5)*pitch-(pitch-b)/2,-1],[-w/2+0.1,(i-n/2+0.5)*pitch+(pitch-b)/2,h]) for i in range(n-1)]
+  core-=notch+[k.mirror(X) for k in notch]
+  one=(rect([-w/2,0],[-w/2+l,h-0.025],r=0.03)-rect([-w/2+0.015,0.015],[0,h-0.04])).on(XZ).extrude(b,center=True)
+ else:
+  r=0.3*b
+  hole=cylinder(r,3*h,center=True)
+  core-=[hole.at(p*w/2,((n-1)/2-i)*pitch,0) for i in range(n) for p in [-1,1]]
+  one=(rect([-w/2,0],[-w/2+l,h-0.025],r=0.02)-rect([-w/2+0.14,0.015],[0,h-0.04])).on(XZ).extrude(b,center=True)-hole.at(-w/2,0,0)
+  one-=box([-w/2-0.1,-b,0.015],[-w/2+0.14,-r-0.03,h-0.04])
+  one-=box([-w/2-0.1,r+0.03,0.015],[-w/2+0.14,b,h-0.04])
+ paint(core,"alumina")
+ paint(one,"tin",at=at)
+ glass=rect(w-2*l+0.06,d-0.06,r=0.04).extrude(0.035).at(z=h-0.04)
+ glass.fillet(0.018,top)
+ paint(glass,"glaze")

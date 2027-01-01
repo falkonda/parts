@@ -3,6 +3,7 @@ from places import around
 # nx: legs along the front, and the same along the back. ny: along the left and the right side. gaps: missing ones.
 # w,d: body across and along. span: over the toes, left to right. a: height, a1: gap below the body.
 # b: width of a leg, c: its thickness, foot: length of the foot. h: bevel along the side of pin 1.
+# more: legs of another width, [width,x,y,turn]. band: width of the printed line of a diode.
 # ew,ed: metal area below, tw,td: the same on top, 0 if there is none. ends: whether bars of copper come out at the front and back.
 
 def leg(w,span,mid,b,c,foot):
@@ -35,7 +36,7 @@ def mould(w,d,z0,z1,mid,h,corner):
  seam=rect(w+0.02,d+0.02).chamfer(corner).extrude(0.016).at(z=mid-0.008)
  return up+down+seam
 
-def gull(name,nx,ny,pitch,w,d,span,a,a1,b,c,foot,h=0,ew=0,ed=0,gaps=[],ends=True,tw=0,td=0):
+def gull(name,nx,ny,pitch,w,d,span,a,a1,b,c,foot,h=0,ew=0,ed=0,gaps=[],ends=True,tw=0,td=0,dot=True,band=0,more=[]):
  model(name)
  mid=a1+(a-a1)*0.5
  t=(a-mid)*tan(7)
@@ -50,10 +51,15 @@ def gull(name,nx,ny,pitch,w,d,span,a,a1,b,c,foot,h=0,ew=0,ed=0,gaps=[],ends=True
  # Remains of the bar that held the legs in the mould.
  if span-w>1.5: rest+=box([-w/2-0.12,-b/2-0.025,mid-0.35*c],[-w/2-0.05,b/2+0.025,mid+0.35*c])
  all=around(nx,ny,pitch,w,d,gaps)
+ for m in more:
+  # Legs of another width.
+  other=leg(w,span,mid,m[0],c,foot)
+  paint(other-blade,"tin",at=[[m[1],m[2],m[3]]])
+  paint(other&blade,"copper",at=[[m[1],m[2],m[3]]])
  paint(rest,"tin",at=all)
  paint(toe,"copper",at=all)
  # Ends of the bars that carried the chip, cut off at both ends of the body.
- if ends and nx==0:
+ if ends and nx==0 and d>2.5:
   e=min(0.3,0.1*w)
   paint(box([-e,-0.03,-c/2],[e,0.03,c/2]).at([[0,d/2+0.01,mid],[0,-d/2-0.01,mid]]),"copper")
  # The dot of pin 1 and the mark of the pin that pushed the body out, both smooth like the mould.
@@ -62,8 +68,11 @@ def gull(name,nx,ny,pitch,w,d,span,a,a1,b,c,foot,h=0,ew=0,ed=0,gaps=[],ends=True
  x=-w/2+t+side
  y=d/2-t-side
  dip=min(0.08,0.1*a)
- body-=cylinder(r,0.2).at(x,y,a-dip)
- paint(cylinder(r,0.01).at(x,y,a-dip),"polished_epoxy")
+ if dot:
+  body-=cylinder(r,0.2).at(x,y,a-dip)
+  paint(cylinder(r,0.01).at(x,y,a-dip),"polished_epoxy")
+ # Printed at the cathode of a diode.
+ if band>0: paint(box([-w/2+t+0.1*w,-d/2+t+0.02,a],[-w/2+t+0.1*w+band,d/2-t-0.02,a+0.005]),"ink")
  if ew>0:
   area=rect(ew,ed,r=0.05).extrude(0.1+a1)
   body-=box([-ew/2,-ed/2,0],[ew/2,ed/2,a1+0.1])

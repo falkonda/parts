@@ -1,0 +1,16 @@
+from gull import gull
+from flat import flat
+from melf import melf
+from chip import moulded
+# Diodes, one line each: sizes by DO-214, DO-219, SOD-123 and the makers' sheets. The line marks the cathode, at the left.
+L="Diode_SMD/"
+moulded(L+"D_SMA",5.1,2.6,2.2,1.1,1.45,t=0.2,stuff="epoxy",notch=False,band=0.5)
+moulded(L+"D_SMB",5.4,3.6,2.3,1.1,2.0,t=0.2,stuff="epoxy",notch=False,band=0.6)
+moulded(L+"D_SMC",7.9,5.9,2.3,1.1,3.0,t=0.2,stuff="epoxy",notch=False,band=0.8)
+flat(L+"D_SMF",0,1,1,2.7,1.8,3.7,0.98,1.0,0.17,band=0.4,dot=False)
+gull(L+"D_SOD-123",0,1,1,2.7,1.55,3.65,1.15,0.05,0.55,0.12,0.4,dot=False,band=0.4)
+gull(L+"D_SOD-323",0,1,1,1.7,1.25,2.5,0.95,0.03,0.3,0.11,0.3,dot=False,band=0.25)
+flat(L+"D_SOD-523",0,1,1,1.2,0.8,1.6,0.6,0.3,0.12,band=0.18,dot=False)
+flat(L+"D_SOD-923",0,1,1,0.8,0.6,1.0,0.38,0.2,0.1,band=0.12,dot=False)
+melf(L+"D_MELF",5.0,2.5,0.5,"glass",0.4)
+melf(L+"D_MiniMELF",3.5,1.45,0.4,"glass",0.3)

@@ -9,7 +9,12 @@ use std::path::Path;
 struct Pad { number: String, x: f64, y: f64, w: f64, h: f64 }
 
 #[derive(Debug)]
-struct Footprint { name: String, pads: Vec<Pad> }
+struct Footprint {
+    name: String,
+    pads: Vec<Pad>,
+    /// Of the body, as the description has it: `4 x 4 mm`.
+    size: Option<[f64; 2]>,
+}
 
 /// The numbers after `word` up to the next bracket.
 fn numbers(text: &str, word: &str) -> Vec<f64> {
@@ -26,7 +31,12 @@ fn read(path: &Path) -> Option<Footprint> {
         let (w, h) = if turned { (size.get(1)?, size.first()?) } else { (size.first()?, size.get(1)?) };
         Some(Pad { number: p.split('"').next()?.to_owned(), x: *at.first()?, y: -*at.get(1)?, w: *w, h: *h })
     }).collect();
-    Some(Footprint { name: path.file_stem()?.to_str()?.to_owned(), pads })
+    let about = text.split("(descr \"").nth(1).and_then(|t| t.split('"').next()).unwrap_or("");
+    let size = about.split(", ").find_map(|p| {
+        let (x, y) = p.strip_suffix(" mm")?.split_once(" x ")?;
+        Some([x.parse().ok()?, y.parse().ok()?])
+    });
+    Some(Footprint { name: path.file_stem()?.to_str()?.to_owned(), pads, size })
 }
 
 /// `EP3x4.2mm` with the word `_EP`.
@@ -48,9 +58,13 @@ fn pitch(name: &str) -> Option<f64> {
     name.split('_').find_map(|p| p.strip_prefix('P')?.strip_suffix("mm")?.parse().ok())
 }
 
-/// What the model is called: holes and the opening in the paint are not part of it, if the metal below is as large as it says.
+/// What the model is called: holes below it and larger pads change nothing about a part. Falkonda does the same (`find.rs` of `ecad-space`).
 fn model_name(name: &str) -> String {
-    name.split("_ThermalVias").next().unwrap_or(name).to_owned()
+    let mut name = name;
+    for end in ["_ThermalVias", "_Pad", "_HandSold", "_Handsold"] {
+        name = name.split(end).next().unwrap_or(name);
+    }
+    name.to_owned()
 }
 
 #[derive(Debug)]
@@ -183,11 +197,124 @@ fn gull(library: &str, f: &Footprint) -> Option<String> {
     Some(line + ")\n")
 }
 
+fn nolead(library: &str, f: &Footprint) -> Option<String> {
+    let name = model_name(&f.name);
+    let (p, [w, d]) = (pitch(&name)?, body(&name)?);
+    let [x, y] = size(&name, "_EP").unwrap_or([0.0; 2]);
+    let r = rows(f, p, true)?;
+    let word = name.split(['_', '-']).find(|w| ["QFN", "DFN", "SON", "FPN", "MLF", "MLPQ"].iter().any(|k| w.ends_with(k)))?;
+    let a = match word {
+        "VQFN" | "MLPQ" | "VDFN" | "VSON" => 0.9,
+        "WQFN" | "WDFN" | "WSON" | "TQFN" | "TDFN" | "WFDFPN" => 0.75,
+        "UQFN" | "UDFN" | "USON" | "HUSON" | "UFDFPN" | "UFQFPN" => 0.55,
+        "HXQFN" => 0.48,
+        _ => 0.85,
+    };
+    let b = nearest(&[(0.4, 0.2), (0.5, 0.25), (0.65, 0.3), (0.8, 0.35)], p);
+    // Contacts keep away from the metal in the middle.
+    let usual: f64 = nearest(&[(0.4, 0.4), (0.5, 0.4), (0.65, 0.45), (0.8, 0.5)], p);
+    let free = if r.nx > 0 { ((w - x) / 2.0).min((d - y) / 2.0) } else { (w - x) / 2.0 } - 0.2;
+    let l = if x > 0.0 { usual.min(free).max(0.2) } else { usual };
+    let mut line = format!("nolead(\"{library}/{name}\",{},{},{}", r.nx, r.ny, join(&[p, w, d, a, b, l, x, y]));
+    if r.nx + r.ny == 0 { return None; }
+    if !r.gaps.is_empty() { line += &format!(",gaps={:?}", r.gaps).replace(", ", ","); }
+    Some(line + ")\n")
+}
+
+/// Length and width by the metric code, such as `_1608Metric`.
+fn metric(name: &str) -> Option<[f64; 2]> {
+    let code = name.split('_').find_map(|p| p.strip_suffix("Metric"))?;
+    let n: f64 = code.parse().ok()?;
+    let (l, w) = ((n / 100.0).floor() / 10.0, (n % 100.0) / 10.0);
+    // The 52 of 3652 and so on is the way from contact to contact.
+    Some(if code == "3652" { [w, l] } else { [l, w] })
+}
+
+fn chip(library: &str, f: &Footprint) -> Option<String> {
+    let name = model_name(&f.name);
+    let full = format!("{library}/{name}");
+    let first = name.split('_').next()?;
+    if first == "CP" && name.contains("EIA") {
+        // Length, width and height, as in 7343-31.
+        let code = name.strip_prefix("CP_EIA-")?.split('_').next()?;
+        let (size, high) = code.split_once('-')?;
+        let n: f64 = size.parse().ok()?;
+        let (l, w) = ((n / 100.0).floor() / 10.0, (n % 100.0) / 10.0);
+        let h: f64 = high.parse::<f64>().ok()? / if high.len() == 3 { 100.0 } else { 10.0 };
+        let (wide, pad) = nearest(&[(2.0, (0.9, 0.5)), (3.2, (1.2, 0.8)), (3.5, (2.2, 0.8)), (6.0, (2.2, 1.3)), (7.3, (2.4, 1.3))], l);
+        let wide = if w > 5.0 { 4.1 } else { wide };
+        return Some(format!("moulded(\"{full}\",{},{})\n", join(&[l, w, 0.96 * h, pad, wide]), if l > 5.0 { "0.4" } else { "0" }));
+    }
+    if name.contains("_Elec_") {
+        let (d, h) = name.rsplit('_').next()?.split_once('x')?;
+        return Some(format!("can(\"{full}\",{d},{h}{})\n", if first == "C" { ",False" } else { "" }));
+    }
+    let [l, w] = metric(&name)?;
+    Some(match first {
+        "R" | "Fuse" => {
+            let (h, upper, lower) = nearest(&[(0.4, (0.13, 0.1, 0.1)), (0.6, (0.23, 0.12, 0.15)), (1.0, (0.35, 0.2, 0.25)), (1.6, (0.45, 0.3, 0.3)), (2.0, (0.5, 0.4, 0.4)),
+                (2.5, (0.55, 0.5, 0.5)), (3.2, (0.55, 0.5, 0.5)), (4.5, (0.6, 0.5, 0.5)), (5.0, (0.6, 0.6, 0.6)), (6.3, (0.6, 0.6, 0.6)), (7.1, (0.6, 0.6, 1.2))], l);
+            format!("resistor(\"{full}\",{}{})\n", join(&[l, w, h, upper, lower]), if first == "Fuse" { ",\"green_glaze\"" } else { "" })
+        }
+        "LED" => {
+            let (h, band): (f64, f64) = nearest(&[(1.0, (0.45, 0.22)), (1.6, (0.6, 0.3)), (2.0, (0.8, 0.4)), (3.2, (1.1, 0.5))], l);
+            format!("led(\"{full}\",{})\n", join(&[l, w, h, band]))
+        }
+        "C" | "L" | "D" => {
+            let (h, band): (f64, f64) = nearest(&[(0.4, (0.2, 0.1)), (0.6, (0.3, 0.15)), (1.0, (0.5, 0.25)), (1.3, (1.0, 0.25)), (1.6, (0.8, 0.35)), (2.0, (1.25, 0.5)), (3.2, (1.6, 0.5)),
+                (4.5, (1.7, 0.6)), (5.2, (1.1, 0.8)), (5.7, (2.0, 0.65)), (8.0, (1.2, 1.2))], l);
+            let stuff = match first { "C" => "ceramic", "L" => "ferrite", _ => "epoxy" };
+            let h = if first == "D" { h.min(0.5 * w).min(1.2) } else { h.min(w) };
+            format!("capacitor(\"{full}\",{},\"{stuff}\")\n", join(&[l, w, h, band]))
+        }
+        _ => return None,
+    })
+}
+
+/// Heights that the name does not say, in millimetres.
+const COILS: &[(&str, f64)] = &[("NR-20", 1.2), ("NR-24", 1.2), ("NR-30", 1.5), ("NR-40", 1.8), ("NR-50", 2.0), ("NR-60", 2.8), ("NR-80", 4.0), ("NR-10050", 5.0),
+    ("MD-16", 1.0), ("MD-20", 1.2), ("MD-30", 1.5), ("MD-40", 1.8), ("MD-50", 2.0), ("XAL1010", 10.0), ("XAL1510", 10.0), ("XAL1580", 8.0), ("IHLP-1212", 2.0), ("IHLP-1616", 2.0),
+    ("IHLP-2020", 3.0), ("IHLP-2525", 3.0), ("IHLP-3232", 4.0), ("IHLP-4040", 4.0), ("IHLP-5050", 5.0), ("IHLP-6767", 7.0), ("IHSM-3825", 4.45), ("IHSM", 6.35),
+    ("MSS1583", 8.3), ("SRR1208", 8.0), ("WE-PD-Typ", 4.5), ("WE-PD2", 5.4), ("WE-PDF", 6.4), ("PA4340", 3.0), ("PA4341", 5.0), ("MWSA1204", 4.0), ("MWSA1205", 5.0),
+    ("MWSA1206", 6.0), ("2213", 13.0), ("DLG-0302", 2.0), ("DLG-0403", 3.2), ("DLG-0504", 4.5), ("DLG-0703", 3.5), ("DLG-0705", 5.0), ("DLG-1004", 4.0), ("DLG-1005", 5.4),
+    ("1515SQ", 3.3), ("2222SQ", 5.3), ("2929SQ", 6.9), ("XHMI-6060", 6.0), ("XHMI-8080", 8.0)];
+
+fn coil(library: &str, f: &Footprint) -> Option<String> {
+    let name = model_name(&f.name);
+    if name.contains("Metric") && !name.contains("Coilcraft") { return chip(library, f); }
+    let [w, d] = f.size?;
+    let has = |words: &[&str]| words.iter().any(|k| name.contains(k));
+    let h = COILS.iter().find(|c| name.contains(c.0)).map(|c| c.1).or_else(|| {
+        // The last digits of the longest number are the height in tenths, or in hundredths for very flat ones.
+        let number = name.split(|c: char| !c.is_ascii_digit()).filter(|n| n.len() >= 4).max_by_key(|n| n.len())?;
+        let last: f64 = number[number.len() - 2..].parse().ok()?;
+        Some(if number.len() == 4 && last < 9.0 { last } else if number.len() == 6 && last >= 40.0 { last / 100.0 } else { last / 10.0 })
+    });
+    let low = name.contains("LowProfile");
+    let h = if has(&["0604HQ"]) { 1.1 } else if has(&["1008HQ"]) { if low { 1.3 } else { 2.0 } } else { h? };
+    let pad = f.pads.iter().find(|p| p.number == "1")?;
+    let (x1, b) = (-(pad.x.abs() - pad.w / 2.0).max(0.1) - 0.05, (pad.h - 0.1).min(d - 0.1));
+    let full = format!("{library}/{name}");
+    let sizes = join(&[w, d, h, x1, b]);
+    let maker = if has(&["SQ-"]) { "air" }
+        else if has(&["0604HQ", "1008HQ"]) { "wound" }
+        else if has(&["DLG", "PD2"]) { return Some(format!("drum(\"{full}\",{sizes},\"enamel\")\n")) }
+        else if has(&["SLF", "SRR", "SRU", "MSS", "WE-PD", "VLF", "LPS"]) { "shielded" }
+        else if has(&["_NR-", "SWPA", "ANR", "CKCS", "SRN", "_MD-", "FNR", "SMNR", "BWVS", "ASPI-3", "ASPI-4"]) { "drum" }
+        else { "pressed" };
+    Some(format!("{maker}(\"{full}\",{sizes})\n"))
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [standard, kern] = &args[..] else { return Err("lists STANDARD KERN".into()) };
     type Maker = fn(&str, &Footprint) -> Option<String>;
-    let libraries: &[(&str, &str, Maker)] = &[("Package_SO", "from gull import gull\nfrom jay import jay\n", gull), ("Package_QFP", "from gull import gull\n", gull)];
+    const GULL: &str = "from gull import gull\n";
+    const FLAT: &str = "from nolead import nolead\n";
+    const CHIP: &str = "from chip import resistor, capacitor, led, moulded\nfrom can import can\n";
+    let libraries: &[(&str, &str, Maker)] = &[("Package_SO", "from gull import gull\nfrom jay import jay\n", gull), ("Package_QFP", GULL, gull),
+        ("Package_DFN_QFN", FLAT, nolead), ("Package_SON", FLAT, nolead), ("Resistor_SMD", CHIP, chip), ("Capacitor_SMD", CHIP, chip),
+        ("Capacitor_Tantalum_SMD", CHIP, chip), ("Inductor_SMD", "from chip import capacitor\nfrom coil import pressed, drum, shielded, air, wound\n", coil), ("LED_SMD", CHIP, chip), ("Diode_SMD", CHIP, chip), ("Fuse", CHIP, chip)];
     for (library, head, make) in libraries {
         let mut files: Vec<_> = std::fs::read_dir(Path::new(standard).join(format!("{library}.pretty")))?.flatten().map(|f| f.path()).collect();
         files.sort();

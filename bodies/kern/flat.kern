@@ -1,0 +1,38 @@
+from places import around
+from gull import mould
+# Small parts whose metal comes straight out at the bottom: SOT-563, SOT-963, SOD-923, SMF, SOT-89.
+# span: over the ends of the metal. b, c: its width and thickness. more: others, [width,x,y,turn].
+
+def strip(span,w,b,c):
+ s=box([-span/2,-b/2,0],[-w/2+0.1,b/2,c])
+ s.fillet(0.2*c,X,convex)
+ return s
+
+def flat(name,nx,ny,pitch,w,d,span,a,b,c,gaps=[],band=0,dot=True,more=[]):
+ model(name)
+ out=(span-w)/2
+ one=strip(span,w,b,c)
+ end=box([-span,-1,-1],[-span/2+0.008,1,1])
+ paint(one-end,"tin",at=around(nx,ny,pitch,w,d,gaps))
+ paint(one&end,"copper",at=around(nx,ny,pitch,w,d,gaps))
+ for m in more: paint(strip(span,w,m[0],c),"tin",at=[[m[1],m[2],m[3]]])
+ t=tan(8)*(a-c)
+ up=loft(rect(w,d),rect(w-2*t,d-2*t).at(z=a-c)).at(z=c)
+ up.fillet(min(0.04,0.1*a),top)
+ body=box([-w/2,-d/2,0.01],[w/2,d/2,c])+up
+ if dot:
+  r=0.06*min(w,d)
+  body-=cylinder(r,0.2).at(-w/2+t+2.2*r,d/2-t-2.2*r,a-0.03)
+ if band>0: paint(box([-w/2+t+0.08*w,-d/2+t+0.03,a],[-w/2+t+0.08*w+band,d/2-t-0.03,a+0.004]),"ink")
+ paint(body,"epoxy")
+
+def sot89(name):
+ model(name)
+ a=1.5
+ c=0.4
+ # The middle leg and the metal under the chip are one piece; its other end comes out as a tab.
+ middle=poly([-2.05,-0.24],[-1.05,-0.24],[-0.75,-0.8],[1.3,-0.8],[1.3,-0.86],[1.85,-0.5],[1.85,0.5],[1.3,0.86],[1.3,0.8],[-0.75,0.8],[-1.05,0.24],[-2.05,0.24]).extrude(c)
+ paint(middle,"tin")
+ paint([box([-2.05,y-0.21,0],[-0.9,y+0.21,c]) for y in [1.5,-1.5]],"tin")
+ body=mould(2.5,4.5,0.02,a,0.5,0,0.05).at(0.1,0,0)
+ paint(body,"epoxy")

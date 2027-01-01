@@ -1,0 +1,36 @@
+# Electrolytic capacitors in a can on a plastic plate. Plus is at the left. r: bend of the can's rim.
+
+def can(name,d,h,polar=True):
+ model(name)
+ s=d+0.3
+ p=0.16*d**0.5
+ base=0.25
+ k=0.16*s
+ # Two corners are cut at the plus; the plate rises around the can.
+ outline=poly([-s/2+k,-s/2],[s/2,-s/2],[s/2,s/2],[-s/2+k,s/2],[-s/2,s/2-k],[-s/2,-s/2+k])
+ if not polar: outline=rect(s,s,r=0.2)
+ plate=outline.extrude(p+0.3).at(z=0.05)
+ plate-=cylinder(d/2+0.03,5).at(z=p+0.05)
+ plate-=box([-0.45*s/2,-s,p+0.05],[0.45*s/2,s,5])
+ plate-=box([-s,-0.45*s/2,p+0.05],[s,0.45*s/2,5])
+ b=0.16*d**0.5+0.3
+ plate-=box([-s,-b/2-0.05,-1],[s,b/2+0.05,0.2])
+ paint(plate,"black_plastic")
+ # Flat wires that come through the plate and are bent outwards.
+ wire=box([0.12*d,-b/2,0],[s/2+0.35,b/2,0.18])
+ wire.fillet(0.05,X,convex)
+ paint([wire,wire.mirror(X)],"tin")
+ # The can is pressed in around its rubber, which leaves a groove.
+ z=p+0.05
+ r=min(0.09*d,0.7)
+ g=min(0.2*h,1.3)
+ n=0.045*d
+ q=r*(1-sin(45))
+ shape=poly([0,z],[d/2-0.02,z],[d/2,z+0.02],[d/2,z+g-n],arc([d/2-n,z+g],[d/2,z+g+n]),[d/2,h-r],arc([d/2-q,h-q],[d/2-r,h]),[0,h])
+ body=shape.revolve()
+ paint(body,"aluminium")
+ if polar:
+  # Black print over the side of the minus.
+  x=0.27*d
+  print=(cylinder(d/2-r,0.006)&box([x,-d,-1],[d,d,1])).at(z=h)
+  paint(print,"black_plastic")

@@ -1,0 +1,16 @@
+# Round parts that lie on the board between two caps: MELF. l: length, d: thickness, cap: length of a cap. stuff: what is between.
+
+def melf(name,l,d,cap,stuff,band=0.0):
+ model(name)
+ one=cylinder(d/2,cap).rotate(Y,90).at(-l/2,0,d/2)
+ one.fillet(0.06*d,left)
+ paint([one,one.mirror(X)],"tin")
+ e=0.47*d
+ body=cylinder(e,l-2*cap+0.04).rotate(Y,90).at(-l/2+cap-0.02,0,d/2)
+ paint(body,stuff)
+ if stuff=="glass":
+  # The chip is pressed between two studs.
+  stud=cylinder(0.3*d,l/2-cap+0.02-0.06).rotate(Y,90).at(-l/2+cap-0.02,0,d/2)
+  paint([stud,stud.mirror(X)],"copper")
+  paint(box([-0.06,-0.2*d,0.3*d],[0.06,0.2*d,0.7*d]),"grey_ceramic")
+ if band>0: paint((cylinder(e+0.008,band)-cylinder(e-0.01,band*3,center=True)).rotate(Y,90).at(-l/2+cap+0.15,0,d/2),"black_plastic")
