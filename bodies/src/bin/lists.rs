@@ -260,6 +260,7 @@ fn metric(name: &str) -> Option<[f64; 2]> {
 }
 
 fn chip(library: &str, f: &Footprint) -> Option<String> {
+    if f.name.contains("Shunt") { return None; }
     let name = model_name(&f.name);
     let full = format!("{library}/{name}");
     let first = name.split('_').next()?;
@@ -977,6 +978,22 @@ fn more(library: &str, f: &Footprint) -> Option<String> {
     if has("USB_A") { return Some(format!("usb_a({path})\n")); }
     if has("USB_B") { return Some(format!("usb_b({path},[{}],{},{})\n", join(&[x0, y0, x1, y1]), points(f.pads.iter().map(|p| [p.x, p.y, if p.number == "SH" { 1.0 } else { 0.0 }]), 3), if has("Vertical") { "True" } else { "False" })); }
     if has("USB_Micro") { return Some(format!("micro_b({path})\n")); }
+    if has("SolderWire-") {
+        let (bare, over) = (between(&name, "_D", "mm")?, between(&name, "_OD", "mm")?);
+        let mut ys: Vec<f64> = f.pads.iter().map(|p| p.y).collect();
+        ys.sort_by(f64::total_cmp);
+        ys.dedup_by(|a, b| (*a - *b).abs() < 0.1);
+        let mut xs: Vec<f64> = contacts.iter().map(|c| c.x).collect();
+        xs.sort_by(f64::total_cmp);
+        xs.dedup_by(|a, b| (*a - *b).abs() < 0.1);
+        let run = if ys.len() > 1 { ys[1] - ys[0] } else { 0.0 };
+        return Some(format!("wires({path},[{}],{},{})\n", join(&xs), join(&[bare, over, run]), ys.len() - 1));
+    }
+    if library == "Connector_Wire" { return None; }
+    if library == "TestPoint" {
+        // The wire is a little thinner than its holes.
+        return has("Bridge").then(|| format!("bridge({path},{})\n", join(&[contacts.iter().map(|c| c.x).fold(0.0, f64::max), (value(&name, "Drill").unwrap_or(1.0) * 0.8)])));
+    }
     // Spacers: the height is in the name, as is the thread.
     let h = value(&name, "_H")?;
     let d = x1 - x0;
@@ -1013,6 +1030,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("Connector_Dsub", "from dsub import dsub_up, dsub_lying\n", more),
         ("Connector_FFC-FPC", "from flex import slide, flap\n", more),
         ("Connector_USB", "from usb_c import usb_c\nfrom usb import usb_a, usb_b, micro_b\n", more),
+        ("Connector_Wire", "from wire import wires\n", more), ("TestPoint", "from wire import bridge\n", more),
         ("Mounting_Wuerth", "from spacer import spacer, bolt\n", more),
         ("Connector_Phoenix_MC", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_MC_HighVoltage", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_MSTB", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_GMSTB", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_SPT", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("TerminalBlock_Phoenix", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), 
         ("Connector_JST", "from cable import upright, lying\n", cable), ("Connector_Molex", "from cable import upright, lying\n", cable),

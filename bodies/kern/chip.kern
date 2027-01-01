@@ -79,8 +79,8 @@ def moulded(name,l,w,h,pad,wide,bevel=0.0,t=0.12,stuff="yellow_epoxy",notch=True
  # The band of the plus, printed.
  b=0.14*l
  if band>0: b=band
- paint(box([-e+bevel+0.05,-w/2+(h-mid)*k+0.06,h],[-e+bevel+0.05+b,w/2-(h-mid)*k-0.06,h+0.006]),"ink")
- leg=path([-l/2+t+0.25,0,mid],[-l/2+t/2,0,mid],[-l/2+t/2,0,t/2],[-l/2+pad,0,t/2],r=0.1)
+ if band>=0: paint(box([-e+bevel+0.05,-w/2+(h-mid)*k+0.06,h],[-e+bevel+0.05+b,w/2-(h-mid)*k-0.06,h+0.006]),"ink")
+ leg=path([-l/2+t+0.25,0,mid],[-l/2+t/2,0,mid],[-l/2+t/2,0,t/2],[-l/2+pad,0,t/2],r=max(0.1,0.75*t))
  leg=leg.extrude([0,wide,0]).thicken(t,center=True).at(0,-wide/2,0)
  # A notch in the metal, where the solder rises and can be seen.
  if notch: leg-=box([-l/2-1,-0.16*wide,0.3*mid],[-l/2+t,0.16*wide,0.75*mid])

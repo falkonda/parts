@@ -40,6 +40,7 @@ pub const MATERIALS: &[Material] = &[
     m("orange_plastic", [0.850, 0.420, 0.100], false, 0.50),
     m("yellow_epoxy", [0.880, 0.640, 0.180], false, 0.40),
     m("phosphor", [0.930, 0.830, 0.250], false, 0.40),
+    m("wire_yellow", [0.880, 0.690, 0.060], false, 0.42),
     m("red_plastic", [0.580, 0.070, 0.060], false, 0.42),
     m("sleeve", [0.070, 0.075, 0.095], false, 0.30),
     m("silver_paint", [0.760, 0.765, 0.770], false, 0.45),
