@@ -64,6 +64,8 @@ pub const MATERIALS: &[Material] = &[
     m("nylon", [0.870, 0.850, 0.780], false, 0.42),
     m("phoenix_green", [0.130, 0.480, 0.230], false, 0.45),
     m("zinc", [0.700, 0.705, 0.715], true, 0.30),
+    m("beige_plastic", [0.800, 0.740, 0.620], false, 0.45),
+    m("satin_tin", [0.760, 0.755, 0.740], true, 0.34),
     m("rubber", [0.100, 0.100, 0.100], false, 0.90),
     Material { name: "glass", color: [0.880, 0.920, 0.920], metal: false, roughness: 0.08, opacity: 0.25 },
     Material { name: "amber_glass", color: [0.800, 0.420, 0.180], metal: false, roughness: 0.08, opacity: 0.55 },

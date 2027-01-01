@@ -2,8 +2,10 @@
 # Sizes of the shell, feet, pegs and tails: drawing of GCT USB4105, revision B. Tongue and contacts: USB-C specification.
 
 
-def usb4105(name):
+def usb_c(name,ends,ns,tails_at,dy=0,pegged=True,flat=0):
+ # ends: [y,b] of the feet, flat: how far they reach out on the surface, ns: contacts of the tongue, tails_at: [x,b].
  model(name)
+ at=[[0,dy]]
  f=-3.675
  w=8.94
  h=3.16
@@ -24,13 +26,15 @@ def usb4105(name):
  shell-=seam.extrude(0.6).at(z=-0.1)
  # Feet, cut out of its sides and bent straight down.
  feet=[]
- for p in [[-1.075,0.8],[3.105,1.1]]:
-  y=p[0]
+ for p in ends:
+  y=p[0]-dy
   b=p[1]
   for s in [-1,1]:
    shell-=box([s*3.1,y-b/2-0.15,-1],[s*6,y+b/2+0.15,h/2-0.02])
    foot=poly([-b/2,h/2-0.02],[-b/2,-0.6],[-b/2+0.2,-0.95],[b/2-0.2,-0.95],[b/2,-0.6],[b/2,h/2-0.02]).on(YZ).extrude(t).at(s*(w/2-t/2)-t/2,y,0)
-   foot.fillet(0.04,X,z=[-1,0])
+   if flat>0:
+    foot=path([s*(w/2-t/2),0,h/2-0.02],[s*(w/2-t/2),0,t/2],[s*flat,0,t/2],r=0.3).extrude([0,b,0]).thicken(t,center=True).at(0,y-b/2,0)
+   else: foot.fillet(0.04,X,z=[-1,0])
    feet+=[foot]
  # Windows in which the plastic snaps.
  holes=box(1.25,0.8,1).at([[-1.75,1.9,h-0.6],[1.75,1.9,h-0.6]])
@@ -57,11 +61,12 @@ def usb4105(name):
  for q in notch: q.fillet(0.12,Z)
  plate-=notch
  tongue-=box(1.0,0.72,2).at([[-3.355,-1.95,0.5],[3.355,-1.95,0.5]])
- plastic=tongue+step+block+pegs
+ plastic=tongue+step+block
+ if pegged: plastic+=pegs
  plastic-=plate
  # Contacts, those for power and ground longer.
  all=[]
- for n in [1,4,5,6,7,8,9,12]:
+ for n in ns:
   x=(n-6.5)*0.5
   y0=f+1.35
   if n in [4,5,6,7,8,9]: y0+=0.35
@@ -71,19 +76,15 @@ def usb4105(name):
   all+=[up,up.mirror(Z,at=[0,0,m])]
  plastic-=all
  # Tails behind: out of the block, down, and flat on the board.
- xs=[-1.75,-1.25,-0.75,-0.25,0.25,0.75,1.25,1.75]
- for s in [-1,1]:
-  for c in [2.4,3.2]: xs+=[s*c-0.125,s*c+0.125]
  c=0.15
- tail=path([0.0,2.8,0.55],[0.0,3.17,0.55],[0.0,3.22,c/2],[0.0,3.675,c/2],r=0.13).extrude([0.2,0,0]).thicken(c,center=True).at(-0.1,0,0)
+ tail=path([0.0,2.8,0.55],[0.0,3.17,0.55],[0.0,3.22,c/2],[0.0,3.675,c/2],r=0.13).extrude([1,0,0]).thicken(c,center=True).at(-0.5,0,0)
  tail.fillet(0.03,X,back)
- tails=tail.at([[x,0,0] for x in xs])
+ tails=[(tail&box([-q[1]/2,0,-1],[q[1]/2,9,9])).at(q[0],0,0) for q in tails_at]
  plastic-=tails
- paint(shell,"nickel")
- paint(feet,"nickel")
- paint(plastic,"black_plastic")
- paint(plate,"steel")
- paint(all,"gold")
- paint(tails,"gold")
+ paint(shell,"nickel",at=at)
+ paint(feet,"nickel",at=at)
+ paint(plastic,"black_plastic",at=at)
+ paint(plate,"steel",at=at)
+ paint(all,"gold",at=at)
+ paint(tails,"gold",at=at)
 
-usb4105("Connector_USB/USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")

@@ -772,6 +772,7 @@ fn leaded(library: &str, f: &Footprint) -> Option<String> {
 struct Header { word: &'static str, style: &'static str, pin: f64, up: f64, flat: f64, colour: &'static str, wall: f64 }
 const fn header(word: &'static str, style: &'static str, [pin, up, flat, wall]: [f64; 4], colour: &'static str) -> Header { Header { word, style, pin, up, flat, colour, wall } }
 const HEADERS: &[Header] = &[
+    header("-SV-L", "bridge", [0.2, 5.1, 4.4, 0.3], "black_plastic"), header("-SH-L", "bridge", [0.2, 5.1, 4.4, 0.3], "black_plastic"), header("_T1M", "lock", [0.2, 4.9, 3.85, 0.35], "black_plastic"), header("_LTMM", "lock", [0.5, 4.6, 7.0, 0.9], "black_plastic"), header("DF11", "lock", [0.5, 5.4, 5.0, 0.7], "nylon"),
     header("JST_XH", "xh", [0.64, 7.0, 6.1, 0.85], "nylon"), header("JST_EH", "eh", [0.64, 6.0, 4.1, 0.6], "nylon"),
     header("JST_PHD", "lock", [0.5, 7.4, 6.5, 0.6], "nylon"), header("JST_PH", "ph", [0.5, 6.0, 4.8, 0.6], "nylon"),
     header("JST_PUD", "bridge", [0.5, 10.3, 8.3, 0.8], "nylon"), header("JST_GH", "lock", [0.25, 4.05, 4.25, 0.4], "nylon"),
@@ -859,6 +860,136 @@ fn phoenix(library: &str, f: &Footprint) -> Option<String> {
     Some(format!("{word}({path},{n},{},{area},{}{})\n", join(&[p, s]), join(&[h, t, e, tail]), if flange { ",flange=True" } else { "" }))
 }
 
+/// The number right behind a word of the name.
+fn value(name: &str, word: &str) -> Option<f64> {
+    let rest = name.split_once(word)?.1;
+    let end = rest.find(|c: char| !c.is_ascii_digit() && c != '.').unwrap_or(rest.len());
+    rest[..end].trim_end_matches('.').parse().ok()
+}
+
+fn points(v: impl Iterator<Item = [f64; 3]>, n: usize) -> String { format!("[{}]", v.map(|q| format!("[{}]", join(&q[..n]))).collect::<Vec<_>>().join(",")) }
+
+/// Columns of a grid of `n` that have no contact, as their x.
+fn gaps(xs: &[f64], n: usize, p: f64) -> String {
+    let all = (0..n).map(|i| (i as f64 - (n as f64 - 1.0) / 2.0) * p);
+    let left: Vec<f64> = all.filter(|x| !xs.iter().any(|y| (x - y).abs() < 0.1)).collect();
+    if left.is_empty() { String::new() } else { format!(",gaps=[{}]", join(&left)) }
+}
+
+/// Connectors from board to board.
+fn boards(library: &str, f: &Footprint) -> Option<String> {
+    let name = model_name(&f.name);
+    let has = |w: &str| name.contains(w);
+    let path = format!("\"{library}/{name}\"");
+    if has("_Edge") { return None; }
+    let [[x0, y0], [x1, y1]] = f.fab;
+    let p = pitch(&name)?;
+    let contacts: Vec<&Pad> = f.pads.iter().filter(|p| p.number.parse::<u32>().is_ok()).collect();
+    let (cx, cy) = (span(contacts.iter().map(|p| p.x)), span(contacts.iter().map(|p| p.y)));
+    let n = ((cx[1] - cx[0]) / p).round() as usize + 1;
+    let tip = contacts.iter().map(|p| p.y.abs() + p.h / 2.0).fold(0.0, f64::max);
+    let all: Vec<f64> = { let mut v: Vec<f64> = contacts.iter().map(|c| c.x).collect(); v.sort_by(f64::total_cmp); v.dedup_by(|a, b| (*a - *b).abs() < 0.05); v };
+    let holes = points(f.holes.iter().copied(), 3);
+    if has("_HLE") {
+        let (mx, my) = ((cx[0] + cx[1]) / 2.0, (cy[0] + cy[1]) / 2.0);
+        let (kind, tip) = if has("DV-PE") { ("out", 3.81) } else if has("DV-TE") { ("in", 1.27) } else { ("smd", tip - 0.15) };
+        let word = if has("-LC") { "clips" } else { "pegs" };
+        return Some(format!("low_socket({path},{n},{},\"{kind}\",x0={},y0={},{word}={holes})\n", join(&[5.08, 3.76, tip]), short(mx), short(my)));
+    }
+    if has("HSEC8") {
+        let slot = if has("-03-X") { 2.5 } else { 1.72 };
+        let tabs = f.pads.iter().filter(|p| p.number.is_empty() && p.drilled && p.w > 2.0).map(|p| [p.x, p.y, 0.0]);
+        let row = cy[1];
+        let gap = gaps(&all, n, p);
+        // Where contacts are missing in the middle there is the key.
+        let key = if gap.is_empty() { String::new() } else { let g: Vec<f64> = gap[7..gap.len() - 1].split(',').filter_map(|v| v.parse().ok()).collect(); format!(",key=[{}]", short(g.iter().sum::<f64>() / g.len() as f64)) };
+        // With locks the body is as wide as without, and they stand beside it.
+        let wide = if has("-BL") { x1 - 3.33 } else { x1 };
+        return Some(format!("edge({path},{n},{}{gap}{key},holes={holes},tabs={}{})\n", join(&[wide, y1, slot, 7.9, row]), points(tabs, 2), if has("-BL") { ",locks=True" } else { "" }));
+    }
+    if has("_ER") { return Some(format!("rugged({path},{n},{},{holes},{})\n", join(&[x1, y1, if has("ERF8") { 5.9 } else { 5.6 }, tip - 0.1]), if has("ERF8") { "True" } else { "False" })); }
+    if has("FSI") {
+        let h = if has("-03-X") { 3.0 } else { 6.0 };
+        let (big, small): (Vec<[f64; 3]>, Vec<[f64; 3]>) = f.holes.iter().partition(|q| q[2] > 2.0);
+        return Some(format!("press({path},{n},{},pegs={},threads={}{})\n", join(&[x1, y1, h, tip - 0.1]), points(small.into_iter(), 3), points(big.into_iter(), 2), gaps(&all, n, p)));
+    }
+    if has("UMP") {
+        let tabs = f.pads.iter().filter(|p| p.number == "MP").map(|p| [p.x, p.y, 0.0]);
+        return Some(format!("power({path},{n},{},{},tabs={})\n", join(&[x1, y1, if has("UMPT") { 7.0 } else { 5.4 }, tip - 0.1]), if has("UMPT") { "True" } else { "False" }, points(tabs, 2)));
+    }
+    let _ = (x0, y0);
+    // The socket is a little lower than the boards are apart.
+    let apart = value(&name, "(").unwrap_or(1.5);
+    Some(format!("stack({path},{n},{})\n", join(&[x1, y1, apart - 0.08, tip - 0.08])))
+}
+
+/// Ribbon cables, D-sub, flat cables, USB, spacers.
+fn more(library: &str, f: &Footprint) -> Option<String> {
+    let name = model_name(&f.name);
+    let has = |w: &str| name.contains(w);
+    let path = format!("\"{library}/{name}\"");
+    let [[x0, y0], [x1, y1]] = f.fab;
+    let contacts: Vec<&Pad> = f.pads.iter().filter(|p| p.number.parse::<u32>().is_ok()).collect();
+    if has("IDC") {
+        let lever = if !has("Latch") { 0.0 } else { value(&name, "Latch").unwrap_or(5.0) };
+        return Some(format!("box_header({path},{},{}{})\n", contacts.len() / 2, short(lever), if has("-1MP") { ",bolts=True" } else { "" }));
+    }
+    if has("DSUB") {
+        let (flange, screws, pins, socket) = [(30.81, 24.99, 16.92, 16.33), (39.14, 33.32, 25.25, 24.66), (53.04, 47.04, 38.96, 38.38), (69.32, 63.5, 55.42, 54.84)].into_iter().find(|s| (s.0 - (x1 - x0)).abs() < 0.2)?;
+        let is_socket = has("Socket");
+        let m = (x0 + x1) / 2.0;
+        let rows = if has("-HD") { 3.0 } else { 2.0 };
+        let step = value(name.split("_P2.").nth(1)?, "x")?;
+        // In the plug the rows are 2.84 or 1.98 mm apart.
+        let face = if rows > 2.5 { 1.98 } else { 2.84 };
+        let at = points(contacts.iter().map(|c| { let row = (-c.y / step).round(); [c.x - m, ((rows - 1.0) / 2.0 - row) * face, 0.0] }), 2);
+        let feet = points(contacts.iter().map(|c| [c.x, c.y, 0.0]), 2);
+        let sizes = join(&[flange, screws, if is_socket { socket } else { pins }]);
+        let word = |b: bool| if b { "True" } else { "False" };
+        if has("Vertical") { return Some(format!("dsub_up({path},{},{sizes},{at},{feet},{},{})\n", join(&[m, -(rows - 1.0) / 2.0 * step]), word(is_socket), word(has("Mounting")))); }
+        let holes = points(f.pads.iter().filter(|p| p.number == "SH").map(|p| [p.x, p.y, 0.0]), 2);
+        return Some(format!("dsub_lying({path},{},{sizes},{at},{feet},{},{},holes={holes})\n", join(&[m, y0 + 6.0, y1]), word(is_socket), word(has("Housed"))));
+    }
+    if has("FH26") {
+        // The cable comes from the left there: turned by 270 degrees from the front.
+        let back = |x: f64, y: f64| (-y, x);
+        let side = |left: bool| points(contacts.iter().filter(|c| (c.x < 0.0) == left).map(|c| { let (x, y) = back(c.x, c.y); [x, y, 0.0] }), 2);
+        let metal: Vec<String> = f.pads.iter().filter(|p| p.number == "MP").map(|p| { let (x, y) = back(p.x, p.y); format!("[{}]", join(&[x, y, p.h, p.w])) }).collect();
+        return Some(format!("flap({path},[{}],1,270,{},{},0.2,[{}])\n", join(&[y0.min(-y1), x0, (-y0).max(y1), x1]), side(true), side(false), metal.join(",")));
+    }
+    if library.contains("FFC") {
+        let tip = contacts[0].y + contacts[0].h / 2.0 - 0.15;
+        let metal: Vec<String> = f.pads.iter().filter(|p| p.number == "MP").map(|p| format!("[{}]", join(&[p.x, p.y, p.w, p.h]))).collect();
+        let xs = join(&contacts.iter().map(|c| c.x).collect::<Vec<_>>());
+        let (h, b, cable, colour) = if has("1734839") { (2.0, 0.2, 0.3, "beige_plastic") } else { (2.6, 0.35, 0.3, "nylon") };
+        return Some(format!("slide({path},[{}],{},[{xs}],{},[{}],{},\"{colour}\",{})\n", join(&[x0, y0, x1, y1]), short(h), join(&[b, tip]), metal.join(","), short(cable), if has("84952") { "False" } else { "True" }));
+    }
+    if has("USB_C") {
+        let feet: Vec<&Pad> = f.pads.iter().filter(|p| p.number == "SH" && p.x > 0.0).collect();
+        let flat = if feet.iter().any(|p| !p.drilled) { feet.iter().map(|p| p.x + p.w / 2.0 - 0.2).fold(0.0, f64::max) } else { 0.0 };
+        let ends: Vec<String> = feet.iter().map(|p| format!("[{}]", join(&[p.y, if p.drilled { p.h - 1.0 } else { p.h - 0.4 }]))).collect();
+        let mut tails: Vec<[f64; 3]> = f.pads.iter().filter(|p| p.number.starts_with(['A', 'B'])).map(|p| [p.x, (p.w - 0.1).max(0.2), 0.0]).collect();
+        tails.sort_by(|a, b| a[0].total_cmp(&b[0]));
+        tails.dedup_by(|a, b| (a[0] - b[0]).abs() < 0.05);
+        let ns = if has("_6P") { "1,4,5,8,9,12" } else { "1,4,5,6,7,8,9,12" };
+        return Some(format!("usb_c({path},[{}],[{ns}],{},dy={},pegged={},flat={})\n", ends.join(","), points(tails.into_iter(), 2), short(y0 + 3.675), if f.holes.is_empty() { "False" } else { "True" }, short(flat)));
+    }
+    if has("USB_A") { return Some(format!("usb_a({path})\n")); }
+    if has("USB_B") { return Some(format!("usb_b({path},[{}],{},{})\n", join(&[x0, y0, x1, y1]), points(f.pads.iter().map(|p| [p.x, p.y, if p.number == "SH" { 1.0 } else { 0.0 }]), 3), if has("Vertical") { "True" } else { "False" })); }
+    if has("USB_Micro") { return Some(format!("micro_b({path})\n")); }
+    // Spacers: the height is in the name, as is the thread.
+    let h = value(&name, "_H")?;
+    let d = x1 - x0;
+    let hole = f.holes.first().map_or_else(|| f.pads.iter().filter(|p| p.drilled).map(|p| p.w).fold(0.0, f64::max), |q| q[2]);
+    let (thread, step) = if has("M1.6") { (1.6, 0.35) } else if has("M2.5") { (2.5, 0.45) } else if has("M2_") { (2.0, 0.4) } else if has("M4") { (4.0, 0.7) } else { (3.0, 0.5) };
+    if has("External") { return Some(format!("bolt({path},{},1,6)\n", join(&[d, h, thread, step]))); }
+    let through = has("WA-SMST") || has("3.2mm") || has("3.3mm");
+    let bore = if through { between(&name, "-", "mm").and(name.split('-').filter_map(|w| w.split("mm").next()?.parse::<f64>().ok()).next()).unwrap_or(3.3) } else { thread };
+    let deep = value(&name, "ThreadDepth").unwrap_or(0.0);
+    let (collar, pin) = if hole > 0.0 && hole < 1.05 { (0.0, hole) } else { (hole, 0.0) };
+    Some(format!("spacer({path},{},collar={},deep={},pin={},through={})\n", join(&[d, h, bore, step]), short(collar), short(deep), short(pin), if through { "True" } else { "False" }))
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [standard, kern] = &args[..] else { return Err("lists STANDARD KERN".into()) };
@@ -868,7 +999,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     const PINS: &str = "from header import header, header_lying, header_smd, socket, socket_lying, socket_smd\n";
     const CHIP: &str = "from chip import resistor, capacitor, led, moulded\nfrom can import can\n";
     const THINGS: &str = "from things import relay, converter, buzzer, trimmer, slider, cell_clip, cell_ring, smd_box\n";
-    let libraries: &[(&str, &str, Maker)] = &[("Connector_Phoenix_MC", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_MC_HighVoltage", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_MSTB", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_GMSTB", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_SPT", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("TerminalBlock_Phoenix", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), 
+    let libraries: &[(&str, &str, Maker)] = &[("Connector_Samtec_HLE_SMD", "from boards import low_socket, edge, rugged, press, power, stack\n", boards),
+        ("Connector_Samtec_HLE_THT", "from boards import low_socket, edge, rugged, press, power, stack\n", boards),
+        ("Connector_Samtec_HSEC8", "from boards import low_socket, edge, rugged, press, power, stack\n", boards),
+        ("Connector_Samtec_EdgeRate", "from boards import low_socket, edge, rugged, press, power, stack\n", boards),
+        ("Connector_Samtec_FSI", "from boards import low_socket, edge, rugged, press, power, stack\n", boards),
+        ("Connector_Samtec_MicroPower", "from boards import low_socket, edge, rugged, press, power, stack\n", boards),
+        ("Connector_Hirose_DF40", "from boards import low_socket, edge, rugged, press, power, stack\n", boards),
+        ("Connector_Samtec_MicroMate", "from cable import upright, lying\n", cable),
+        ("Connector_Samtec_LTMM", "from cable import upright, lying\n", cable),
+        ("Connector_Hirose", "from cable import upright, lying\n", cable),
+        ("Connector_IDC", "from ribbon import box_header\n", more),
+        ("Connector_Dsub", "from dsub import dsub_up, dsub_lying\n", more),
+        ("Connector_FFC-FPC", "from flex import slide, flap\n", more),
+        ("Connector_USB", "from usb_c import usb_c\nfrom usb import usb_a, usb_b, micro_b\n", more),
+        ("Mounting_Wuerth", "from spacer import spacer, bolt\n", more),
+        ("Connector_Phoenix_MC", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_MC_HighVoltage", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_MSTB", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_GMSTB", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_SPT", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("TerminalBlock_Phoenix", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), 
         ("Connector_JST", "from cable import upright, lying\n", cable), ("Connector_Molex", "from cable import upright, lying\n", cable),
         ("Package_BGA", "from bga import sawn, moulded, lidded, bare, wafer\n", grid), ("Package_CSP", "from bga import sawn, moulded, lidded, bare, wafer\nfrom nolead import nolead\n", grid), ("Package_LCC", "from lcc import plcc, socket\n", leaded),
         ("Package_SO", "from gull import gull\nfrom jay import jay\n", gull), ("Package_QFP", GULL, gull),
