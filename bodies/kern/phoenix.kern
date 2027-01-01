@@ -1,0 +1,148 @@
+from cable import put, straight, pegs
+# Headers for plugs with terminals (MC, MSTB, GMSTB), and terminals with screws or springs, all in the green of Phoenix Contact.
+# Contact 1 is at the origin, the others follow to the right every p.
+
+def brass_nut(r,l):
+ one=cylinder(r,l)-cylinder(0.5*r,3*l,center=True)
+ one.chamfer(0.12*r,top,inner)
+ return one
+
+def shell(n,p,x0,x1,v,l,t,e,flange,level):
+ # Seen along the plug: open at z=l, its key at y=0. e: from the outer contacts to the inside of the end. level: of the contacts.
+ a=-e
+ b=(n-1)*p+e
+ one=box([x0,0,0],[x1,v,l])
+ one.fillet(0.25,Z)
+ floor=0.22*l
+ one-=box([a,t,floor],[b,v-t,l+1])
+ # Above each contact the side is open for the key of the plug, with a narrow rib between two of them.
+ for i in range(n):
+  x=i*p
+  one-=box([x-0.3*p,-1,0.42*l],[x+0.3*p,t+0.1,l+1])
+  one-=box([x-0.13*p,v-t-0.1,0.55*l],[x+0.13*p,v-0.5*t,l+1])
+ one-=[box([x-0.06*p,-1,0.6*l],[x+0.06*p,0.35*t,l+1]) for x in [(i+0.5)*p for i in range(n-1)]]
+ if flange:
+  for x in [(x0+a)/2,(x1+b)/2]: one-=cylinder(0.24*v,0.6*l).at(x,0.5*v,0.5*l)
+ return one
+
+def nuts(n,p,x0,x1,v,l,e):
+ a=-e
+ b=(n-1)*p+e
+ return [brass_nut(0.24*v,0.48*l).at(x,0.5*v,0.5*l) for x in [(x0+a)/2,(x1+b)/2]]
+
+def plug_up(name,n,p,s,area,h,t,e,tail,flange=False):
+ model(name)
+ x0=area[0]
+ x1=area[2]
+ v=area[3]-area[1]
+ level=-area[1]
+ # The key is at the back.
+ one=shell(n,p,x0,x1,v,h,t,e,flange,level).mirror(Y).at(0,area[3],0)
+ paint(one,"phoenix_green")
+ if flange: paint([k.mirror(Y).at(0,area[3],0) for k in nuts(n,p,x0,x1,v,h,e)],"brass")
+ paint(straight(s,-tail,0.8*h),"tin",at=[[i*p,0] for i in range(n)])
+
+def plug_lying(name,n,p,s,area,h,t,e,tail,flange=False):
+ model(name)
+ x0=area[0]
+ x1=area[2]
+ end=-0.5*s-0.25
+ l=end-area[1]
+ level=0.44*h
+ one=shell(n,p,x0,x1,h,l,t,e,flange,level).mirror(Y).at(0,h,0).rotate(X,90).at(0,end,0)
+ # Behind the contacts a low wall, held by ribs between them.
+ k=min(0.18*p,0.8)
+ ribs=[box([max(x-k/2,x0),end-0.01,0],[min(x+k/2,x1),area[3],0.55*h]) for x in [(i-0.5)*p for i in range(n+1)]]
+ one+=ribs
+ paint(one,"phoenix_green")
+ if flange: paint([k.mirror(Y).at(0,h,0).rotate(X,90).at(0,end,0) for k in nuts(n,p,x0,x1,h,l,e)],"brass")
+ pin=path([0,0,-tail],[0,0,level],[0,area[1]+0.2*l,level],r=1.1*s).extrude([s,0,0]).thicken(s,center=True).at(-s/2,0,0)
+ paint(pin,"tin",at=[[i*p,0] for i in range(n)])
+
+def screw(r):
+ # Its head, seen from above, with a slot.
+ head=cylinder(r,1.2)
+ head.chamfer(0.15*r,top)
+ head-=box([-2*r,-0.14*r,0.8],[2*r,0.14*r,3])
+ return head
+
+def clamp(name,n,p,s,area,h,tail,wire):
+ # Terminals with screws: the wire goes into a cage of metal at the front, the screw presses on it from above.
+ model(name)
+ y0=area[1]
+ y1=area[3]
+ d=y1-y0
+ x0=area[0]
+ x1=area[2]
+ side=poly([y0,0.5],[y0+0.5,0],[y1,0],[y1,0.5*h],[y1-0.24*d,h],[y0+0.24*d,h],[y0,0.66*h])
+ g=0.02
+ ys=(y0+y1)/2
+ r=0.31*p
+ if r>1.95: r=1.95
+ deep=0.3*h
+ wh=0.34*h
+ ww=0.68*p
+ z0=0.1*h
+ # One position, with a groove to the next, as they are snapped together.
+ one=side.on(YZ).extrude(p-2*g).at(-p/2+g,0,0)
+ one.chamfer(0.03*p,left|right)
+ one-=cylinder(r,deep+1).at(0,ys,h-deep)
+ inner=box([-ww/2,y0-1,z0],[ww/2,y0+0.62*d,z0+wh])
+ one-=inner
+ lip=loft(rect(ww+0.5,wh+0.5),rect(ww,wh).at(z=0.35)).rotate(X,-90).at(0,y0-0.01,z0+wh/2)
+ one-=lip
+ places=[[i*p,0] for i in range(n)]
+ paint(one,"phoenix_green",at=places)
+ if n*p<x1-x0-0.1:
+  a=-p/2
+  b=(n-0.5)*p
+  ends=[]
+  if a-x0>0.1: ends+=[side.on(YZ).extrude(a-x0).at(x0,0,0)]
+  if x1-b>0.1: ends+=[side.on(YZ).extrude(x1-b).at(b,0,0)]
+  paint(ends,"phoenix_green")
+ paint(screw(r-0.12).at(0,ys,h-deep+0.05),"zinc",at=places)
+ cage=box([-ww/2+0.05,y0+0.9,z0+0.03],[ww/2-0.05,y0+0.6*d,z0+wh-0.03])-box([-ww/2+0.35,y0,z0+0.35],[ww/2-0.35,y0+0.5*d,z0+wh-0.33])
+ paint(cage,"zinc",at=places)
+ paint(straight(s,-tail,z0+0.3),"tin",at=places)
+
+def spring(name,n,p,area,h,pins,s,tail,up=False):
+ # Terminals with springs: a round hole for the wire, and a push button that lets it go.
+ model(name)
+ x0=area[0]
+ x1=area[2]
+ y0=area[1]
+ y1=area[3]
+ d=y1-y0
+ g=0.02
+ r=0.27*p
+ if r>2.4: r=2.4
+ places=[[i*p,0] for i in range(n)]
+ if up:
+  side=poly([y0,0.4],[y0+0.4,0],[y1,0],[y1,0.8*h],[y1-0.16*d,h],[y0,h])
+  one=side.on(YZ).extrude(p-2*g).at(-p/2+g,0,0)
+  hole=cylinder(r,0.7*h).at(0,y0+0.33*d,0.35*h)+loft(circle(r),circle(r+0.5).at(z=1.0)).at(0,y0+0.33*d,h-0.98)
+  push=box([-0.24*p,y0+0.6*d,0.5*h],[0.24*p,y0+0.78*d,h+1])
+  key=box([-0.24*p+0.05,y0+0.6*d+0.05,0.5*h],[0.24*p-0.05,y0+0.78*d-0.05,h-0.25])-box([-0.05*p,y0,h-0.7],[0.05*p,y1,h])
+ else:
+  side=poly([y0,0.4],[y0+0.4,0],[y1,0],[y1,0.72*h],[y1-0.22*d,h],[y0+0.12*d,h],[y0,0.86*h])
+  one=side.on(YZ).extrude(p-2*g).at(-p/2+g,0,0)
+  z=0.34*h
+  hole=(cylinder(r,0.6*d)+loft(circle(r),circle(r+0.5).at(z=-1.0)).at(z=1.0-0.02)).rotate(X,-90).at(0,y0,z)
+  push=box([-0.24*p,y0-1,0.62*h],[0.24*p,y0+0.4*d,0.79*h])
+  key=box([-0.24*p+0.05,y0+0.3,0.62*h+0.05],[0.24*p-0.05,y0+0.4*d,0.79*h-0.05])-box([-0.05*p,y0,0],[0.05*p,y0+0.7,h])
+ one.chamfer(0.02*p,left|right)
+ one-=[hole,push]
+ paint(one,"phoenix_green",at=places)
+ paint(key,"orange_plastic",at=places)
+ a=-p/2
+ b=(n-0.5)*p
+ ends=[]
+ if a-x0>0.1: ends+=[side.on(YZ).extrude(a-x0).at(x0,0,0)]
+ if x1-b>0.1: ends+=[side.on(YZ).extrude(x1-b).at(b,0,0)]
+ if len(ends)>0: paint(ends,"phoenix_green")
+ if up: leaf=box([-0.8*r,y0+0.33*d-0.15,0.35*h],[0.8*r,y0+0.33*d+0.15,0.62*h])
+ else: leaf=box([-0.8*r,y0+0.3*d,0.34*h-0.15],[0.8*r,y0+0.58*d,0.34*h+0.15])
+ paint(leaf,"copper",at=places)
+ pin=box([-0.5*s,-0.4*s,-tail],[0.5*s,0.4*s,0.4])
+ pin.chamfer(0.2*s,bottom)
+ paint(pin,"tin",at=pins)

@@ -1,0 +1,79 @@
+from gull import mould
+# Chips with leads bent below the body at all four sides, by JEDEC MO-047 and MO-052, and sockets for them.
+# Lead 1 is in the middle of the back. nx, ny: leads along the back and the sides, w, d: body.
+
+def lead(w,z0=0):
+ # At the left side of a body that ends at -w/2.
+ c=0.25
+ b=0.46
+ mid=2.75
+ x=-w/2-0.37
+ low=c/2
+ r=0.95
+ k=r*sin(45)
+ line=path([-w/2+0.05,0,mid],[x,0,mid],[x,0,low+r],arc([x+r-k,0,low+r-k],[x+r,0,low]),arc([x+r+r*sin(25),0,low+r-r*cos(25)],[x+r+r*sin(48),0,low+r-r*cos(48)]),r=0.3)
+ one=line.extrude([0,b,0]).thicken(c,center=True).at(0,-b/2,0)
+ wide=box([x-0.2,-0.37,1.5],[-w/2,0.37,mid+0.2])
+ upper=line.extrude([0,0.74,0]).thicken(c,center=True).at(0,-0.37,0)&wide
+ return (one+upper).at(z=z0)
+
+def corner(w,d,e):
+ # What is cut off at the back left, so that nobody puts it in the wrong way.
+ return poly([-w/2-1,d/2-e-1],[-w/2-1,d/2+1],[-w/2+e+1,d/2+1]).extrude(20).at(z=-5)
+
+def chip(nx,ny,w,d,z0=0,x0=0,y0=0):
+ places=[[0,((ny-1)/2-i)*1.27,t] for i in range(ny) for t in [0,180]]
+ k=(d-w)/2
+ along=[((nx-1)/2-i)*1.27 for i in range(nx)]
+ places+=[[x,-k,90] for x in along]+[[x,k,270] for x in along]
+ paint(lead(w,z0),"tin",at=[[p[0]+x0,p[1]+y0,p[2]] for p in places])
+ body=mould(w,d,0.75,4.4,2.75,0,0.12)-corner(w,d,1.14)
+ a=4.4
+ body-=cylinder(0.6,1).at(0,d/2-1.7,a-0.06)
+ paint(cylinder(0.6,0.01).at(x0,y0+d/2-1.7,a-0.06+z0),"polished_epoxy")
+ for s in [1,-1]:
+  q=0.28*w
+  if w>12:
+   body-=cylinder(0.9,1).at(s*q,-s*q,a-0.05)
+   paint(cylinder(0.9,0.01).at(x0+s*q,y0-s*q,a-0.05+z0),"polished_epoxy")
+ paint(body.at(x0,y0,z0),"epoxy")
+
+def plcc(name,nx,ny,w,d):
+ model(name)
+ chip(nx,ny,w,d)
+
+def socket(name,nx,ny,w,d,sw,sd,h,pins=[],x0=0,y0=0):
+ # A frame with the chip in it, its top level with that of the frame. pins: for holes in the board, else feet below.
+ model(name)
+ lift=h-4.3
+ chip(nx,ny,w,d,lift,x0,y0)
+ iw=w+1.6
+ id=d+1.6
+ frame=box([-sw/2,-sd/2,0.35],[sw/2,sd/2,h])
+ frame.fillet(0.4,Z)
+ frame-=box([-iw/2,-id/2,lift-0.35],[iw/2,id/2,h+1])
+ hole=min(0.5*w,w-5)
+ frame-=rect(hole,hole*d/w,r=0.5).extrude(9).at(z=-1)
+ frame-=corner(sw,sd,2.2)
+ # Two corners are open for the tool that pulls the chip out.
+ frame-=[box([iw/2-1.6,id/2-1.6,lift+0.1],[iw/2+1.0,id/2+1.0,h+1]),box([-iw/2-1.0,-id/2-1.0,lift+0.1],[-iw/2+1.6,-id/2+1.6,h+1])]
+ # A slot for each spring.
+ slot=box([-iw/2-0.85,-0.36,lift],[-iw/2+0.1,0.36,h+1])
+ along=[((nx-1)/2-i)*1.27 for i in range(nx)]
+ upright=[((ny-1)/2-i)*1.27 for i in range(ny)]
+ k=(d-w)/2
+ sides=[[0,y,0] for y in upright]+[[0,y,180] for y in upright]+[[x,-k,90] for x in along]+[[x,k,270] for x in along]
+ frame-=[slot.rotate(Z,p[2]).at(p[0],p[1],0) for p in sides]
+ # The arrow that points at contact 1.
+ frame-=poly([-0.7,id/2+1.1],[0.7,id/2+1.1],[0,id/2+1.9]).extrude(1).at(z=h-0.15)
+ paint(frame.at(x0,y0,0),"brown_plastic")
+ spring=path([-iw/2-0.55,0,lift+0.1],[-iw/2-0.55,0,h-0.5],[-iw/2+0.22,0,h-1.5],[-iw/2-0.1,0,h-2.6],r=0.25).extrude([0,0.5,0]).thicken(0.2,center=True).at(0,-0.25,0)
+ sides=[[p[0]+x0,p[1]+y0,p[2]] for p in sides]
+ paint(spring,"tin",at=sides)
+ if len(pins)>0:
+  one=box([-0.1,-0.25,-3.2],[0.1,0.25,0.4])
+  one.chamfer(0.08,bottom)
+  paint(one,"tin",at=[[p[0]+x0,p[1]+y0] for p in pins])
+ else:
+  foot=box([-w/2-0.4,-0.22,0],[-w/2+1.3,0.22,0.2])+box([-w/2+1.1,-0.22,0],[-w/2+1.3,0.22,0.5])
+  paint(foot,"tin",at=sides)

@@ -1,0 +1,87 @@
+# Resistors and capacitors without legs, lying along x.
+
+def resistor(name,l,w,h,upper,lower,over="glaze"):
+ # upper, lower: length of the metal above and below.
+ model(name)
+ t=0.018
+ core=box([-l/2+t,-w/2+0.012,t],[l/2-t,w/2-0.012,h-0.035])
+ # The plate was scored by a laser and broken: a rough step runs around its upper edge.
+ core-=(rect(l*2,w*2)-rect(l*2,w-0.05)).extrude(1).at(z=h-0.035-0.3*h)
+ core.fillet(0.012,Z)
+ # Metal wraps around the ends, soft at its rims.
+ wrap=rect([-l/2,0],[-l/2+max(upper,lower),h-0.02],r=0.04)-rect([-l/2+t,t],[0,h-0.035])
+ if upper<lower: wrap-=rect([-l/2+upper,h/2],[0,h])
+ if lower<upper: wrap-=rect([-l/2+lower,-1],[0,h/2])
+ cap=wrap.on(XZ).extrude(w,center=True)
+ # The plating also creeps around the sides.
+ cap+=box([-l/2,-w/2,0],[-l/2+0.09,w/2,h-0.02])-core
+ cap.fillet(0.015,Z,left)
+ paint(core,"alumina")
+ paint([cap,cap.mirror(X)],"tin")
+ # Two layers of glass over the resistor, printed as paste: flat with a round rim, and a little over the metal.
+ gx=l/2-upper+0.03
+ glass=rect([-gx,-w/2+0.03],[gx,w/2-0.03],r=0.05).extrude(0.042).at(z=h-0.035)
+ glass.fillet(0.022,top)
+ cut=glass-[cap,cap.mirror(X)]
+ paint(cut,over)
+
+def capacitor(name,l,w,h,band,stuff):
+ model(name)
+ t=0.02
+ # Tumbled before it was fired: all corners are round.
+ core=box([-l/2+t,-w/2+t,t],[l/2-t,w/2-t,h-t])
+ core.fillet(0.07*w)
+ # The ends were dipped into paste, then plated: thicker in the middle of each face, and longer there.
+ dip=box([-l/2,-w/2,0],[l/2,w/2,h])
+ dip.fillet(0.09*w)
+ r=2.2*w
+ ball=sphere(r).at(-l/2+band-r,0,h/2)
+ cap=(dip&ball)-core
+ paint(core,stuff)
+ paint([cap,cap.mirror(X)],"tin")
+
+def led(name,l,w,h,band):
+ # A light on a small board: contacts around its ends, clear plastic on top, the chip and its wire inside.
+ model(name)
+ p=0.3*h
+ board=box([-l/2+0.015,-w/2,0.015],[l/2-0.015,w/2,p])
+ end=(rect([-l/2,0],[-l/2+band,p+0.02],r=0.01)-rect([-l/2+0.018,0.018],[0,p])).on(XZ).extrude(w-0.02,center=True)
+ # Half a hole at each end, plated, as it was sawn through the middle of it.
+ hole=cylinder(0.2*w,3*h,center=True).at(-l/2,0,0)
+ end=(end+box([-l/2,-0.24*w,0.005],[-l/2+0.24*w,0.24*w,p]))-hole
+ board-=[end,end.mirror(X),hole,hole.mirror(X)]
+ paint(board,"fr4")
+ paint([end,end.mirror(X)],"gold")
+ x=l/2-band-0.02
+ lens=loft(rect(2*x,w-0.02).at(z=p+0.001),rect(2*x-0.2*h,w-0.02-0.1*h).at(z=h))
+ lens.fillet(0.03*h,top)
+ paint(lens,"clear_epoxy")
+ die=0.16*w
+ pad=box([-x+0.02,-0.2*w,p],[0.35*x,0.2*w,p+0.015])
+ paint(pad,"gold")
+ paint(box([-die,-die,p+0.015],[die,die,p+0.015+0.6*die]),"phosphor")
+ paint(box([0.6*x,-0.15*w,p],[x-0.02,0.15*w,p+0.015]),"gold")
+ paint(circle(0.012).sweep(path([0,0,p+0.5*die],spline([0.35*x,0,p+0.45*(h-p)],[0.78*x,0,p+0.01]))),"gold")
+
+def moulded(name,l,w,h,pad,wide,bevel=0.0,t=0.12,stuff="yellow_epoxy",notch=True,band=0.0,tilt=5):
+ # Tantalum capacitors and diodes: the metal comes out at the middle of each end and is bent down and below. l: over the metal, t: its thickness.
+ model(name)
+ z0=0.08
+ mid=0.5*h
+ k=tan(tilt)
+ up=loft(rect(l-2*t,w),rect(l-2*t-2*(h-mid)*k,w-2*(h-mid)*k).at(z=h-mid)).at(z=mid)
+ down=loft(rect(l-2*t,w),rect(l-2*t-2*(mid-z0)*k,w-2*(mid-z0)*k).at(z=mid-z0)).mirror(Z).at(z=mid)
+ up.fillet(0.05,top)
+ # A strip at the side of the plus is bevelled.
+ e=l/2-t-(h-mid)*k
+ if bevel>0: up-=poly([-e-0.3,h-bevel-0.3],[-e+bevel,h],[-e+bevel,h+1],[-e-0.3,h+1]).on(XZ).extrude(w*2,center=True)
+ paint(up+down,stuff)
+ # The band of the plus, printed.
+ b=0.14*l
+ if band>0: b=band
+ if band>=0: paint(box([-e+bevel+0.05,-w/2+(h-mid)*k+0.06,h],[-e+bevel+0.05+b,w/2-(h-mid)*k-0.06,h+0.006]),"ink")
+ leg=path([-l/2+t+0.25,0,mid],[-l/2+t/2,0,mid],[-l/2+t/2,0,t/2],[-l/2+pad,0,t/2],r=max(0.1,0.75*t))
+ leg=leg.extrude([0,wide,0]).thicken(t,center=True).at(0,-wide/2,0)
+ # A notch in the metal, where the solder rises and can be seen.
+ if notch: leg-=box([-l/2-1,-0.16*wide,0.3*mid],[-l/2+t,0.16*wide,0.75*mid])
+ paint([leg,leg.mirror(X)],"tin")

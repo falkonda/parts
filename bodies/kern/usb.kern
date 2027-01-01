@@ -1,0 +1,110 @@
+from cable import straight
+# Larger USB sockets: A and B, and Micro-B. Openings by the specification.
+
+def shell(w,h,t,r,l):
+ # A tube of steel, lying with its opening at y=0, its lower side at z=0.
+ tube=(rect(w,h,r=r)-rect(w-2*t,h-2*t,r=max(r-t,0.05))).extrude(l).at(z=0).rotate(X,-90).at(0,0,h/2)
+ tube.fillet(0.35*t,front)
+ return tube
+
+def springs(w,h,t,ys,xs,b,l,top_too=True):
+ # Tongues cut out of the shell that press on the plug: their gaps.
+ out=[]
+ for x in xs:
+  for z in [0,h]:
+   if z==0 or top_too: out+=[box([x-b/2-0.25,ys,z-t-0.1],[x+b/2+0.25,ys+l,z+t+0.1])-box([x-b/2,ys-1,z-t-1],[x+b/2,ys+l-0.25,z+t+1])]
+ return out
+
+def usb_a(name):
+ # Lying on the surface, two feet through the board.
+ model(name)
+ y0=-6.73
+ w=13.1
+ h=5.9
+ t=0.3
+ body=shell(w,h,t,0.5,13.0).at(0,y0,0.35)
+ body-=[q.at(0,0,0.35) for q in springs(w,h,t,y0+2.2,[-2.9,2.9],1.6,5.2)]
+ # The rim opens a bit, so that the plug finds its way.
+ rim=(loft(rect(w+0.9,h+0.7,r=0.6),rect(w,h,r=0.5).at(z=0.8))-loft(rect(w+0.3,h+0.1,r=0.4),rect(w-2*t,h-2*t,r=0.2).at(z=0.81)))
+ body+=rim.rotate(X,-90).at(0,y0,0.35+h/2)
+ paint(body,"nickel")
+ for s in [1,-1]: paint(box([s*6.45-0.15,2.55,-1.4],[s*6.45+0.15,4.55,3]),"nickel")
+ back=box([-w/2+t,4.2,0.4],[w/2-t,6.67,h])
+ tongue=box([-5.55,y0+1.5,3.95],[5.55,5,5.75])
+ tongue.chamfer(0.35,front,X)
+ paint(back+tongue,"white_plastic")
+ for x in [-3.5,-1.0,1.0,3.5]:
+  paint(box([x-0.5,y0+2.1,3.84],[x+0.5,4.3,3.97]),"gold")
+  foot=path([0,8.5,0.1],[0,6.9,0.1],[0,6.8,0.8],[0,6.3,0.8],r=0.2).extrude([0.9,0,0]).thicken(0.2,center=True).at(-0.45,0,0)
+  paint(foot,"gold",at=[[x,0]])
+
+def inside_b(l):
+ # The square socket, seen along the plug: opening at z=0, up is y. Its upper corners are cut.
+ outer=poly([-4.25,-3.9],[4.25,-3.9],[4.25,2.2],[2.6,3.9],[-2.6,3.9],[-4.25,2.2])
+ return outer
+
+def lay(s,x,m,z):
+ # Its opening looks to the right, its upper side is up.
+ return s.rotate(Z,-90).rotate(Y,-90).at(x,m,z)
+
+def usb_b(name,area,pins,up):
+ model(name)
+ w=12.04
+ h=10.9
+ l=16.2
+ t=0.35
+ if up: l=10.5
+ mould=box([-w/2+t,-h/2+t,0.15],[w/2-t,h/2-t,l-0.3])
+ mould-=inside_b(l).extrude(9.0).at(z=-0.5)
+ block=rect(5.6,3.2).extrude(7.6).at(z=1.2)
+ block.chamfer(0.4,bottom)
+ mould+=block
+ can=box([-w/2,-h/2,0],[w/2,h/2,l])-box([-w/2+t,-h/2+t,-1],[w/2-t,h/2-t,l-t])
+ can.fillet(0.3,Z,convex,outer)
+ contacts=[]
+ for x in [-1.25,1.25]:
+  for s in [1,-1]: contacts+=[box([x-0.45,s*1.62-0.09,1.9],[x+0.45,s*1.62+0.09,7.5])]
+ # Tongues at the sides.
+ for s in [1,-1]: can-=box([s*w/2-1,-1.3,3.0],[s*w/2+1,1.3,8.5])-box([s*w/2-2,-0.95,2],[s*w/2+2,0.95,8.15])
+ if up:
+  m=[(area[0]+area[2])/2,(area[1]+area[3])/2]
+  z=l
+  paint(can.rotate(X,180).at(m[0],m[1],z),"nickel")
+  paint(mould.rotate(X,180).at(m[0],m[1],z),"white_plastic")
+  paint([c.rotate(X,180).at(m[0],m[1],z) for c in contacts],"gold")
+ else:
+  # The opening looks to the right.
+  m=(area[1]+area[3])/2
+  paint(lay(can,area[2],m,h/2),"nickel")
+  paint(lay(mould,area[2],m,h/2),"white_plastic")
+  paint([lay(c,area[2],m,h/2) for c in contacts],"gold")
+ for q in pins:
+  if q[2]>0.5:
+   if up: paint(box([q[0]-0.15,q[1]-0.95,-2.0],[q[0]+0.15,q[1]+0.95,4]),"nickel")
+   else: paint(box([q[0]-0.95,q[1]-0.15,-2.0],[q[0]+0.95,q[1]+0.15,4]),"nickel")
+  else: paint(straight(0.55,-2.6,0.6),"gold",at=[[q[0],q[1]]])
+
+def micro_b(name):
+ model(name)
+ y0=-3.95
+ w=7.4
+ h=2.45
+ t=0.25
+ z=0.05
+ form=poly([-w/2,h],[w/2,h],[w/2,0.95],[w/2-0.95,0],[-w/2+0.95,0],[-w/2,0.95])
+ tube=(form.fillet(0.25)-form.offset(-t)).extrude(5.0).rotate(X,90).at(0,y0+5.0,z)
+ tube-=[box([x-0.55,y0+1.3,h-t-0.1],[x+0.55,y0+3.4,h+1])-box([x-0.35,y0+1,h-1],[x+0.35,y0+3.2,h+2]) for x in [-1.7,1.7]]
+ paint(tube,"nickel")
+ lip=(form.offset(0.35)-form.offset(0.08)).extrude(0.25).rotate(X,90).at(0,y0+0.25,z)
+ paint(lip,"nickel")
+ block=form.offset(-t).extrude(2.0).rotate(X,90).at(0,1.6,z)
+ tongue=box([-1.85,y0+0.9,1.25],[1.85,0.2,1.85])
+ tongue.chamfer(0.12,front,X)
+ paint(block+tongue,"black_plastic")
+ for x in [-1.3,-0.65,0,0.65,1.3]:
+  paint(box([x-0.17,y0+1.3,1.15],[x+0.17,0,1.27]),"gold")
+  paint(path([0,2.0,0.06],[0,1.75,0.06],[0,1.68,0.5],[0,1.3,0.5],r=0.1).extrude([0.24,0,0]).thicken(0.12,center=True).at(-0.12,0,0),"gold",at=[[x,0]])
+ for s in [1,-1]:
+  paint(box([s*3.55-0.13,-1.75,-0.9],[s*3.55+0.13,-0.65,1.4]),"nickel")
+  paint(box([s*2.32-0.45,0.55,0],[s*2.32+0.45,1.6,0.2]),"nickel")
+  paint(box([s*1.125-0.75,-2.0,0],[s*1.125+0.75,-0.5,0.12]),"nickel")

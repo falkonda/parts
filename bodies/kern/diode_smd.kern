@@ -1,0 +1,7 @@
+# Written by the tool `lists` from the footprints: change the tool, not this list.
+from chip import resistor, capacitor, led, moulded
+from can import can
+capacitor("Diode_SMD/D_0603_1608Metric",1.6,0.8,0.4,0.35,"epoxy")
+capacitor("Diode_SMD/D_0805_2012Metric",2,1.2,0.6,0.5,"epoxy")
+capacitor("Diode_SMD/D_2114_3652Metric",5.2,3.6,1.1,0.8,"epoxy")
+capacitor("Diode_SMD/D_3220_8050Metric",8,5,1.2,1.2,"epoxy")

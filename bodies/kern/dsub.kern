@@ -1,0 +1,91 @@
+# D-sub connectors by DIN 41652 and the sheets that the footprints go by. Drawn along the plug: the front of the flange is at z=0, its
+# wide row at the back, m: middle of the shell in x. rows: [x,y] of each contact in its face, feet: [x,y] in the board.
+
+def face(w,h,r):
+ # The shape that gives them their name: its sides lean by 10 degrees.
+ k=h*tan(10)
+ return poly([-w/2,h/2],[w/2,h/2],[w/2-k,-h/2],[-w/2+k,-h/2]).fillet(r)
+
+def front_of(flange,screws,shell,pins,socket,hex):
+ # Everything in front of the flange, and it: what goes together with the plug.
+ out=[]
+ h=8.36
+ if socket: h=7.9
+ t=0.5
+ plate=rect(flange,12.5,r=1.5).extrude(0.9).at(z=-0.9)
+ plate-=[cylinder(1.55,9,center=True).at(s*screws/2,0,0) for s in [1,-1]]
+ tube=face(shell,h,2.6).extrude(6.0).at(z=-0.05)-face(shell-2*t,h-2*t,2.1).extrude(9).at(z=-1)
+ tube.fillet(0.2,top,outer)
+ plate-=face(shell-2*t,h-2*t,2.1).extrude(9,center=True)
+ metal=plate+tube
+ # Dimples that hold on to the other shell.
+ if not socket:
+  k=int(shell/7)
+  for i in range(k):
+   x=(i-(k-1)/2)*5.5
+   metal+=[sphere(0.75).at(x,h/2-0.35,3.4),sphere(0.75).at(x,-h/2+0.35,3.4)]
+ out+=[[[metal],"nickel"]]
+ if socket:
+  block=face(shell-2*t-0.5,h-2*t-0.5,1.9).extrude(6.9).at(z=-1.0)
+  block-=[cylinder(0.62,9).at(q[0],q[1],1.5) for q in pins]
+  block-=[loft(circle(0.6),circle(0.95).at(z=0.36)).at(q[0],q[1],5.56) for q in pins]
+  out+=[[[block],"black_plastic"]]
+  ring=cylinder(0.61,3.6)-cylinder(0.48,9,center=True)
+  ring-=box([-0.06,-1,1],[0.06,1,9])
+  out+=[[[ring.at(q[0],q[1],1.45) for q in pins],"gold"]]
+ else:
+  out+=[[[face(shell-2*t,h-2*t,2.1).extrude(1.5).at(z=-1.0)],"black_plastic"]]
+  pin=cylinder(0.5,5.3)
+  pin.fillet(0.35,top)
+  out+=[[[pin.at(q[0],q[1],0.3) for q in pins],"gold"]]
+ if hex:
+  nut=poly([2.7,0],[1.35,2.34],[-1.35,2.34],[-2.7,0],[-1.35,-2.34],[1.35,-2.34]).extrude(4.8)-cylinder(1.25,9,center=True).at(z=4)
+  nut.chamfer(0.25,top)
+  out+=[[[nut.at(s*screws/2,0,0) for s in [1,-1]],"nickel"]]
+ return out
+
+def dsub_up(name,m,y,flange,screws,shell,pins,feet,socket,hex,high=6.3):
+ model(name)
+ for q in front_of(flange,screws,shell,pins,socket,hex):
+  if len(q)>0: paint(moved(q[0],m,y,high),q[1])
+ body=rect(shell+1.5,10.4,r=1).extrude(high-0.9-0.4).at(m,y,0.4)
+ body+=[box([m+s*(shell/2)-0.8,y-3.5,0],[m+s*(shell/2)+0.8,y+3.5,0.6]) for s in [1,-1]]
+ paint(body,"black_plastic")
+ if hex: paint([cylinder(2.4,high-0.9).at(m+s*screws/2,y,0)+cylinder(1.45,2.8).at(m+s*screws/2,y,-2.7) for s in [1,-1]],"nickel")
+ leg=cylinder(0.38,4.4).at(z=-3.2)
+ leg.chamfer(0.15,bottom)
+ paint(leg,"gold",at=feet)
+
+def moved(s,x,y,z):
+ return [q.at(x,y,z) for q in s]
+
+def laid(s,x,y,z):
+ return [q.rotate(X,90).at(x,y,z) for q in s]
+
+def dsub_lying(name,m,y,rear,flange,screws,shell,pins,feet,socket,hex,holes=[]):
+ # y: front of the flange, rear: end of the plastic behind the contacts.
+ model(name)
+ z=6.3
+ for q in front_of(flange,screws,shell,pins,socket,hex): paint(laid(q[0],m,y,z),q[1])
+ a=y+0.9
+ if len(holes)>0:
+  # A cap of plastic over all of it, feet of metal beside.
+  body=box([m-shell/2-1.2,a,0.3],[m+shell/2+1.2,rear,11.2])
+  body.chamfer(1.2,top,back)
+  body-=box([m-shell/2+0.6,a+4.5,-1],[m+shell/2-0.6,rear+1,4.5])
+  paint(body,"black_plastic")
+  ys=holes[0][1]
+  for q in holes:
+   arm=box([q[0]-2.9,a-0.02,0.02],[q[0]+2.9,ys+3.2,0.9])+box([q[0]-2.9,a-0.02,0.02],[q[0]+2.9,a+0.8,11.5])
+   arm+=poly([a,0.5],[ys+2.5,0.5],[a,9]).on(YZ).extrude(0.8).at(q[0]+2.1,0,0)
+   arm+=cylinder(1.45,2.6).at(q[0],q[1],-2.5)
+   arm-=box([q[0]-0.3,q[1]-3,-5],[q[0]+0.3,q[1]+3,-0.3])
+   paint(arm,"nickel")
+ else:
+  body=box([m-shell/2-0.8,a,1.2],[m+shell/2+0.8,a+4.2,11.3])
+  paint(body,"black_plastic")
+ for i in range(len(feet)):
+  f=feet[i]
+  q=pins[i]
+  one=path([0,f[1],-3.2],[0,f[1],z+q[1]],[0,a+1,z+q[1]],r=0.9).extrude([0.6,0,0]).thicken(0.45,center=True).at(-0.3,0,0)
+  paint(one,"gold",at=[[f[0],0]])

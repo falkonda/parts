@@ -1,0 +1,345 @@
+# Parts with wires: resistors, diodes, capacitors, coils. Pin 1 is at the origin, the other to the right.
+LOW=3.0
+
+def bent_wire(p,z,wd,x):
+ # From the hole at 0 up and along x to the body.
+ r=min(1.6*wd,z-0.05,0.9*x)
+ if r<0.55*wd: r=0.55*wd
+ return circle(wd/2).sweep(path([0,0,-LOW],[0,0,z],[x,0,z],r=r))
+
+def stripe(l,d):
+ # Arrows along the side that point to the minus.
+ one=poly([0.09*d,0],[0,0.05*d],[0,0.02*d],[-0.14*l,0.02*d],[-0.14*l,-0.02*d],[0,-0.02*d],[0,-0.05*d])
+ return [(one.extrude(d)&(cylinder(d/2+0.012,9*l,axis=X,center=True)-cylinder(d/2-0.05,9*l,axis=X,center=True))).at(x*l,0,0) for x in [-0.15,0.1,0.32]]
+
+def turned(s):
+ # A profile of [along x, radius] becomes a body around the x axis.
+ return s.rotate(Z,90).mirror(X).revolve().rotate(Y,90)
+
+def solid_of(kind,l,d,wd):
+ # The body along x, its middle at the origin: list of [body,material].
+ e=d/2
+ if kind=="film" or kind=="carbon":
+  cap=0.17*l+0.1*d
+  q=0.84*e
+  shape=poly([-l/2,0],[-l/2,0.7*e],[-l/2+0.12*l,e],[-l/2+cap,e],[-l/2+cap+0.2*e,q],[l/2-cap-0.2*e,q],[l/2-cap,e],[l/2-0.12*l,e],[l/2,0.7*e],[l/2,0])
+  body=turned(shape)
+  body.fillet(0.14*e,circle)
+  stuff="film_blue"
+  if kind=="carbon": stuff="tan_paint"
+  out=[[[body],stuff]]
+  b=0.085*l
+  # 10 kOhm, 1 %.
+  bands=[[-l/2+0.55*cap+0.1*l-0.05*l,"band_brown",e],[-0.17*l,"band_black",q],[-0.0*l,"band_black",q],[0.17*l,"band_red",q],[l/2-0.5*cap-0.05*l,"band_brown",e]]
+  if kind=="carbon": bands=[[-l/2+0.55*cap+0.05*l,"band_brown",e],[-0.15*l,"band_black",q],[0.04*l,"band_orange",q],[l/2-0.55*cap-0.05*l,"band_gold",e]]
+  for s in bands: out+=[[[(cylinder(s[2]+0.012,b,axis=X)-cylinder(s[2]-0.05,9*b,axis=X,center=True)).at(s[0]-b/2,0,0)],s[1]]]
+  return out
+ if kind=="diode" or kind=="moulded" or kind=="ceramic":
+  body=cylinder(e,l,axis=X,center=True)
+  body.chamfer(0.08*d)
+  stuff="epoxy"
+  if kind=="moulded": stuff="green_epoxy"
+  if kind=="ceramic":
+   stuff="ochre"
+   body=cylinder(e,l,axis=X,center=True)
+   body.fillet(0.3*d)
+  out=[[[body],stuff]]
+  if kind=="diode": out+=[[[(cylinder(e+0.01,0.13*l,axis=X)-cylinder(e-0.05,9*l,axis=X,center=True)).at(-l/2+0.14*l,0,0)],"silver_paint"]]
+  if kind=="moulded":
+   for s in [[-0.3,"band_brown"],[-0.12,"band_black"],[0.06,"band_red"],[0.28,"band_silver"]]: out+=[[[(cylinder(e+0.01,0.08*l,axis=X)-cylinder(e-0.05,9*l,axis=X,center=True)).at(s[0]*l-0.04*l,0,0)],s[1]]]
+  return out
+ if kind=="power":
+  # Wire on ceramic, under grey cement, without rings.
+  cap=0.12*l
+  body=turned(poly([-l/2,0],[-l/2,0.8*e],[-l/2+0.1*e,0.94*e],[-l/2+cap,e],[l/2-cap,e],[l/2-0.1*e,0.94*e],[l/2,0.8*e],[l/2,0]))
+  return [[[body],"green_epoxy"]]
+ if kind=="glass":
+  body=cylinder(e,l,axis=X,center=True)
+  body.fillet(0.35*d)
+  stud=cylinder(0.3*d,0.38*l,axis=X).at(-l/2+0.05*l,0,0)
+  inner=[stud,stud.mirror(X)]
+  body-=inner
+  return [[[body],"amber_glass"],[inner,"copper"],[[box([-0.06*l,-0.2*d,-0.2*d],[0.06*l,0.2*d,0.2*d])],"grey_ceramic"],[[(cylinder(e+0.01,0.12*l,axis=X)-cylinder(e-0.05,9*l,axis=X,center=True)).at(-l/2+0.16*l,0,0)],"band_black"]]
+ if kind=="sleeve":
+  body=cylinder(e,l,axis=X,center=True)
+  body.fillet(0.18*d)
+  for x in [-0.28*l,0.28*l]: body-=torus(e+0.25*d,0.27*d,axis=X).at(x,0,0)
+  return [[[body],"sleeve"]]
+ # An electrolytic capacitor: can with a groove at the plus, in a sleeve that leaves the ends free.
+ g=min(0.14*l,2.2)
+ k=min(0.05*d,0.6)
+ r=0.08*d
+ q=r*(1-sin(45))
+ can=turned(poly([-l/2+0.1,0],[-l/2+0.1,0.62*e],[-l/2,0.72*e],[-l/2,e-0.15-k],[-l/2+k,e-0.15],[-l/2+g-k,e-0.15],arc([-l/2+g,e-0.15-k],[-l/2+g+k,e-0.15]),[l/2-r,e-0.15],arc([l/2-q,e-0.15-q],[l/2,e-0.15-r]),[l/2,0]))
+ cover=turned(poly([-l/2+k,e-0.14],[-l/2+g-k,e-0.14],arc([-l/2+g,e-0.14-k],[-l/2+g+k,e-0.14]),[l/2-r,e-0.14],arc([l/2-q,e-0.14-q],[l/2+0.01,e-0.14-r]),[l/2+0.01,0.72*e],[l/2+0.15,0.72*e],[l/2+0.15,e-r],arc([l/2+0.15-q,e-q],[l/2+0.15-r,e]),[-l/2+g+k,e],arc([-l/2+g,e-k],[-l/2+g-k,e]),[-l/2+k,e]))
+ plug=cylinder(0.62*e,0.3,axis=X).at(-l/2-0.05,0,0)
+ return [[[can],"aluminium"],[[cover],"sleeve"],[[plug],"rubber"],[stripe(l,d),"silver_paint"]]
+
+def lying(name,p,l,d,wd,kind):
+ model(name)
+ z=d/2+0.05
+ for s in solid_of(kind,l,d,wd): paint([b.at(p/2,0,z) for b in s[0]],s[1])
+ one=bent_wire(p,z,wd,(p-l)/2+0.1)
+ paint([one,one.mirror(X).at(p,0,0)],"tin")
+
+# Standing on one end. down: whether pin 1 is the lower one.
+def standing(name,p,l,d,wd,kind,down=True):
+ model(name)
+ x=0
+ o=p
+ t=-90
+ if not down:
+  x=p
+  o=0
+  t=90
+ z=l/2+0.8
+ for s in solid_of(kind,l,d,wd): paint([b.rotate(Y,t).at(x,0,z) for b in s[0]],s[1])
+ top=z+l/2
+ r=min(0.45*p,1.6)
+ k=top+max(1.0,0.6*wd)+0.35*r
+ over=circle(wd/2).at(0,0,top-0.1).sweep(path([0,0,top-0.1],[0,0,k+0.6],[o-x,0,k+0.6],[o-x,0,-LOW],r=r))
+ paint([over.at(x,0,0),cylinder(wd/2,LOW+0.9).at(x,0,-LOW)],"tin")
+
+# A can on end, in a sleeve. legs: "wire" or "snap".
+def can_up(name,d,h,p,wd,polar=True,legs="wire"):
+ model(name)
+ e=d/2
+ x=p/2
+ k=min(0.05*d,0.6)
+ g=min(0.14*h,2.2)
+ r=min(0.09*d,1.5)
+ q=r*(1-sin(45))
+ z=0.1
+ t=0.12
+ # The rim around the rubber, the groove, and the round edge at the top.
+ can=poly([0,0.25],[0.72*e,0.25],[0.74*e,0],[e-t-k,0],[e-t,k],[e-t,g-k],arc([e-t-k,g],[e-t,g+k]),[e-t,h-r],arc([e-t-q,h-q],[e-t-r,h]),[0,h]).revolve()
+ # Cuts in the lid where it opens when the pressure rises.
+ if d>6:
+  for a in [0,60,120]: can-=box([-0.55*e,-0.012*d,h-0.12],[0.55*e,0.012*d,h+1]).rotate(Z,a)
+ elif d>4.5:
+  for a in [0,90]: can-=box([-0.55*e,-0.1,h-0.1],[0.55*e,0.1,h+1]).rotate(Z,a)
+ paint(can.at(x,0,z),"aluminium")
+ cover=poly([e-t-k-0.05,-0.02],[e-t-k,-0.02],[e-t,k-0.02],[e-t,g-k],arc([e-t-k,g],[e-t,g+k]),[e-t,h-r],arc([e-t-q,h-q],[e-t-r,h]),[0.74*e,h],[0.74*e,h+0.1],[e-r,h+0.1],arc([e-q,h+0.1-q],[e,h+0.1-r]),[e,g+k],arc([e-k,g],[e,g-k]),[e,k-0.04],[e-k,-0.06]).revolve()
+ paint(cover.at(x,0,z),"sleeve")
+ paint(cylinder(0.72*e,0.24).at(x,0,z+0.02),"rubber")
+ if polar:
+  # A light stripe with minus signs beside pin 2.
+  w=0.3*e
+  ring=poly([e+0.006,g+k+0.1],[e+0.006,h-r-0.02],[e-0.02,h-r-0.02],[e-0.02,g+k+0.1]).revolve()
+  band=ring&box([0,-w,0],[d,w,h])
+  n=max(2,floor((h-g-r)/(0.9*e)))
+  dz=(h-r-g-k)/n
+  marks=[box([0,-0.45*w,-0.09*w],[d,0.45*w,0.09*w]).at(0,0,g+k+(i+0.5)*dz) for i in range(n)]
+  minus=[m&(cylinder(e+0.012,h)-cylinder(e-0.01,h)) for m in marks]
+  paint(band.at(x,0,z),"silver_paint")
+  paint([m.at(x,0,z) for m in minus],"band_black")
+ if legs=="wire":
+  pin=cylinder(wd/2,LOW+0.5).at(z=-LOW)
+  paint(pin,"tin",at=[[0,0],[p,0]])
+ else:
+  # A blade with a spring that catches below the board.
+  blade=path([0,0,0.3],[0,0,-2.0],[0.55,0,-2.6],[-0.35,0,-4.0]).extrude([0,1.5,0]).thicken(0.8,center=True).at(0,-0.75,0)
+  paint(blade,"tin",at=[[0,0],[p,0,180]])
+
+# Tantalum and ceramic, dipped in resin that runs down the wires a little.
+def dipped(name,p,w,t,h,wd,stuff,lift=1.2,polar=False,inner=0,dy=0):
+ model(name)
+ x=p/2
+ e=w/2
+ if inner==0: inner=p
+ if abs(w-t)<0.1:
+  # A round head, and below it sides that come together towards the wires.
+  z=h-e
+  low=e-0.8*h*(1-cos(22))-(z-0.3*h)*tan(22)
+  body=poly([0,0],[low-0.14*e,0],arc([low-0.02*e,0.025*h],[low+0.08*h*tan(22),0.08*h]),[e-0.8*h*(1-cos(22)),z-0.8*h*sin(22)],arc([e-0.8*h*(1-cos(11)),z-0.8*h*sin(11)],[e,z]),arc([0.7071*e,z+0.7071*e],[0.03*e,h]),[0,h]).revolve()
+ else:
+  body=cylinder(e,t,axis=Y,center=True).scale([1,1,h/w]).at(0,0,h/2)
+  body.fillet(0.36*t)
+ drop=cone(wd/2+0.12,wd/2+0.45,0.3*h+lift*0.45).at(z=lift*0.4)
+ a=min(0.5*inner,0.62*e)
+ if p/2-a<0.75 and p/2<e: a=p/2
+ body=body.at(0,0,lift)+[drop.at(a,0,0),drop.at(-a,0,0)]
+ paint(body.at(x,dy/2,0),stuff)
+ wires=[]
+ for s in [-1,1]:
+  if p/2-a<0.15: wires+=[cylinder(wd/2,LOW+lift*0.5).at(x+s*a,0,-LOW)]
+  elif dy!=0:
+   y=(s+1)/2*dy
+   wires+=[circle(wd/2).at(x+s*a,dy/2,lift*0.5).sweep(path([x+s*a,dy/2,lift*0.5],[x+s*a,dy/2,lift*0.4-0.1],[x+s*p/2,y,-0.5*(p/2-a)-0.5],[x+s*p/2,y,-LOW],r=max(0.3,0.6*wd)))]
+  else: wires+=[circle(wd/2).at(x+s*a,0,lift*0.5).sweep(path([x+s*a,0,lift*0.5],[x+s*a,0,lift*0.4-0.1],[x+s*p/2,0,-0.5*(p/2-a)-0.5],[x+s*p/2,0,-LOW],r=max(0.3,0.6*wd)))]
+ paint(wires,"tin")
+ if polar:
+  plus=rect(0.3*e,0.08*e)+rect(0.08*e,0.3*e)
+  paint((plus.on(XZ).extrude(w,center=True)&box([-e,-w,-e],[e,0,e])).at(x-0.45*e,0,lift+0.55*h)&body.scale([1.008,1.008,1]).at(x,0,0),"band_black")
+
+# A film capacitor or something else in a box that was filled with resin from below. legs: [x,y].
+def boxed(name,legs,x0,y0,x1,y1,h,wd,stuff,corner=0.35,resin="grey_resin",dot=False):
+ model(name)
+ w=x1-x0
+ d=y1-y0
+ x=(x0+x1)/2
+ y=(y0+y1)/2
+ k=min(corner,0.14*min(w,d))
+ body=rect(w,d,r=k).extrude(h)
+ body.fillet(0.9*k,top)
+ body-=rect(w-0.16*min(w,d)-0.3,d-0.16*min(w,d)-0.3,r=0.5*k).extrude(0.9).at(z=-0.01)
+ # Open at the sides, so that air gets below it.
+ body-=box([-w,-0.3*d,-1],[w,0.3*d,0.35])
+ paint(body.at(x,y,0),stuff)
+ paint(rect(w-0.16*min(w,d)-0.32,d-0.16*min(w,d)-0.32,r=0.5*k).extrude(0.3).at(x,y,0.55),resin)
+ if dot: paint(cylinder(0.5,0.02).at(legs[0][0],y,h),"ink")
+ pin=cylinder(wd/2,LOW+0.7).at(z=-LOW)
+ paint(pin,"tin",at=legs)
+
+# Resistors side by side in a thin slab of resin.
+def slab(name,legs,w,t,h,stuff):
+ model(name)
+ n=len(legs)
+ x=(legs[0][0]+legs[n-1][0])/2
+ body=box([-w/2,-t/2,0],[w/2,t/2,h])
+ body.fillet(0.42*t)
+ foot=box([-0.55,-0.3*t,-0.6],[0.55,0.3*t,0.9])
+ foot.fillet(0.2,Z)
+ body+=[foot.at(l[0]-x,0,0) for l in legs]
+ paint(body.at(x,0,0.9),stuff)
+ # A dot over pin 1.
+ paint(cylinder(0.45,t+0.016,axis=Y,center=True).at(legs[0][0],0,0.9+0.3*h)-body.at(x,0,0.9),"ink")
+ pin=box([-0.25,-0.14,-LOW],[0.25,0.14,0.6])
+ paint(pin,"tin",at=legs)
+
+# A bridge of four diodes that stands on its legs, its front to the front. hole: for a screw.
+def bridge(name,legs,x0,y0,x1,y1,h,lift,wd,hole=0,flat=False):
+ model(name)
+ w=x1-x0
+ d=y1-y0
+ x=(x0+x1)/2
+ y=(y0+y1)/2
+ k=0.16*min(w,h)
+ if flat:
+  body=rect(w,d).chamfer(0.22*w,near(-w/2,d/2)).extrude(h)
+  body.chamfer(0.5,top)
+  if hole>0: body-=cylinder(hole/2,99,center=True)
+  body=body.at(x,y,lift)
+ else:
+  # The corner beside the plus is cut off.
+  body=poly([-w/2,0],[w/2,0],[w/2,h],[-w/2+k,h],[-w/2,h-k]).on(XZ).extrude(d,center=True)
+  if hole>0: body-=cylinder(hole/2,99,axis=Y,center=True).at(0,0,h-1.35*hole)
+  body.chamfer(0.3,front)
+  body=body.at(x,y,lift)
+ paint(body,"epoxy")
+ pin=cylinder(wd/2,LOW+lift+0.1).at(z=-LOW)
+ paint(pin,"tin",at=legs)
+
+# Lights. lens, rim: diameters, h: height, t: thickness of the rim. legs: [x,y]. look: "red", "clear", "black", "grey", "white".
+def lamp_solid(shape,a,b,h,t,flat):
+ if shape=="round":
+  e=a/2
+  side=poly([0,0],[e,0],[e,h-e],arc([e*sin(45),h-e+e*sin(45)],[0,h]))
+  if flat: side=poly([0,0],[e,0],[e,h-0.3],[e-0.3,h],[0,h])
+  body=side.revolve()
+  if b>a:
+   rim=(circle(b/2)&rect([-0.81*b/2,-b],[b,b])).extrude(t)
+   rim.fillet(0.12*t,top)
+   body+=rim
+ elif shape=="oval":
+  body=ellipse(a/2,b/2).extrude(h)
+  body.fillet(0.35*b,top)
+ else:
+  body=rect(a,b,r=0.15).extrude(h)
+  body.fillet(0.12,top)
+ return body
+
+def lamp(name,legs,xc,yc,shape,a,b,h,t,flat,look,lift=2.0,out=-1,zl=0):
+ model(name)
+ body=lamp_solid(shape,a,b,h,t,flat)
+ n=len(legs)
+ s=0.44
+ gap=1.27
+
+ if n==2: gap=min(2.54,a-0.45)
+ if n>2: gap=min(legs[1][0]-legs[0][0],(0.8*a-0.5)/(n-1))
+ xs=[(i-(n-1)/2)*gap for i in range(n)]
+ # Inside: a cup that holds the chip, posts beside it, and threads of gold.
+ m=0.52*h
+ if shape=="round" and h-a/2>2: m=min(h-a/2-0.6,0.62*h)
+ c=n//2-1
+ if n==3: c=1
+ if n>3: c=1
+ inner=[box([x-s/2,-s/2,-0.02],[x+s/2,s/2,m-0.2]) for x in xs]
+ cup=(cylinder(min(0.17*a,0.8),0.7)-cone(0.2,min(0.15*a,0.7),0.6).at(z=0.2)).at(xs[c],0,m-0.5)
+ inner+=[cup]
+ body-=inner
+ chip=box([-0.13,-0.13,0],[0.13,0.13,0.16]).at(xs[c],0,m-0.3)
+ body-=chip
+ pieces=[[[body],look],[inner,"silver"],[[chip],"phosphor"]]
+ if out<0:
+  for p in pieces: paint([q.at(xc,yc,lift) for q in p[0]],p[1])
+  ends=[]
+  for i in range(n):
+   x=xc+xs[i]
+   l=legs[i]
+   if abs(l[0]-x)+abs(l[1]-yc)<0.05: ends+=[box([l[0]-s/2,l[1]-s/2,-LOW],[l[0]+s/2,l[1]+s/2,lift])]
+   else: ends+=[rect(s,s).at(x,yc,lift).sweep(path([x,yc,lift],[x,yc,lift-0.5],[l[0],l[1],0.2],[l[0],l[1],-LOW],r=0.5))]
+  paint(ends,"tin")
+ else:
+  # Lying, its light to the front.
+  for p in pieces: paint([q.rotate(X,90).at(xc,-out,zl) for q in p[0]],p[1])
+  ends=[]
+  for i in range(n):
+   x=xc+xs[i]
+   l=legs[i]
+   bend=min(0.6,0.5*out)
+   if abs(l[0]-x)<0.05: way=path([x,-out,zl],[x,l[1],zl],[x,l[1],-LOW],r=bend)
+   else: way=path([x,-out,zl],[x,-out+0.3,zl],[l[0],l[1]-0.42,zl],[l[0],l[1],zl-0.42],[l[0],l[1],-LOW],r=0.3)
+   ends+=[rect(s,s).on(XZ).at(x,-out,zl).sweep(way)]
+  paint(ends,"tin")
+
+# Coils that stand. A core like a bobbin in a sleeve.
+def coil_up(name,d,h,p,wd):
+ model(name)
+ x=p/2
+ e=d/2
+ core=cylinder(0.9*e,h)
+ core.fillet(0.03*d)
+ core-=cylinder(0.08*d,h*3,center=True)
+ paint(core.at(x,0,0.3),"ferrite")
+ cover=(cylinder(e,h-0.14*h)-cylinder(0.9*e,h*3,center=True)).at(z=0.07*h)
+ cover+=(cylinder(e,0.02*h+0.1)-cylinder(0.8*e,h*3,center=True)).at(z=h)
+ cover+=(cylinder(e,0.07*h+0.05)-cylinder(0.9*e,h*3,center=True)).at(z=0.93*h)
+ cover.fillet(0.2,top,outer)
+ paint(cover.at(x,0,0.3),"sleeve")
+ paint(cylinder(wd/2,LOW+0.5).at(z=-LOW),"tin",at=[[0,0],[p,0]])
+
+# A ring core with one layer of wire. D: over all, t: height of the ring with its wire, wd: wire.
+def ring_body(D,t,wd,open):
+ R=D/2-wd
+ r=0.52*R
+ core=(circle(R)-circle(r)).extrude(t-2*wd).at(z=wd-t/2)
+ core.fillet(0.12*(R-r))
+ k=min(0.2*(R-r)+wd/2,0.45*(t-wd))
+ a=(R-r+wd+0.06)/2
+ b=(t-wd)/2
+ ring1=rect(2*a+wd,2*b+wd,r=k+wd/2)-rect(2*a-wd,2*b-wd,r=max(0.05,k-wd/2))
+ one=ring1.on(XZ).extrude(wd,center=True)
+ one.fillet(0.45*wd)
+ one=one.at((R+r)/2,0,0)
+ n=floor(2*pi*(r-wd/2)*(360-open)/360/(wd*1.03))
+ return [core,[one.rotate(Z,open/2+(i+0.5)*(360-open)/n) for i in range(n)]]
+
+def ring_lying(name,D,t,p,wd):
+ model(name)
+ s=ring_body(D,t,wd,40)
+ x=p/2
+ paint(s[0].at(x,0,t/2+0.3),"grey_paint")
+ paint([b.at(x,0,t/2+0.3) for b in s[1]],"enamel")
+ paint(cylinder(wd/2,LOW+t/2).at(z=-LOW),"tin",at=[[0,0],[p,0]])
+
+def ring_up(name,D,t,p,wd):
+ # The axis of the ring along y.
+ model(name)
+ s=ring_body(D,t,wd,40)
+ z=D/2+0.3
+ y=-p/2
+ paint(s[0].rotate(Z,-90).rotate(X,90).at(0,y,z),"grey_paint")
+ paint([b.rotate(Z,-90).rotate(X,90).at(0,y,z) for b in s[1]],"enamel")
+ paint(cylinder(wd/2,LOW+0.2*D).at(z=-LOW),"tin",at=[[0,0],[0,-p]])

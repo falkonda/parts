@@ -1,0 +1,125 @@
+# Pin headers and the sockets for them. p: pitch, s: thickness of a pin. cols, rows: how many. Pin 1 is at the origin, rows go to
+# the front. bw: width of the plastic, h: its height, up: length of a pin above it, low: below the board's upper side.
+# One position is written once and stands at every place, like on the bars that these are broken from.
+
+def grid(cols,rows,p,side):
+ return [[side*c*p,-r*p] for r in range(rows) for c in range(cols)]
+
+def line_up(rows,p,x=0):
+ return [[x,-r*p] for r in range(rows)]
+
+def straight(s,z0,z1):
+ one=box([-s/2,-s/2,z0],[s/2,s/2,z1])
+ one.chamfer(0.27*s,top)
+ one.chamfer(0.27*s,bottom)
+ return one
+
+def bar(bw,p,h):
+ k=0.1*p
+ if p>1.9: k=0.2*p
+ one=rect(bw,p).chamfer(k).extrude(h)
+ one.fillet(0.03*p,top)
+ return one
+
+def header(name,cols,rows,p,s,bw,h,up,low):
+ model(name)
+ x=(cols-1)*p/2
+ # Small feet keep the plastic off the solder.
+ one=bar(bw,p,h-0.1).at(z=0.1)+box([-bw/2,-0.15*p,0],[-bw/2+0.3*p,0.15*p,0.2])+box([bw/2-0.3*p,-0.15*p,0],[bw/2,0.15*p,0.2])
+ paint(one,"black_plastic",at=line_up(rows,p,x))
+ paint(straight(s,-low,h+up),"gold",at=grid(cols,rows,p,1))
+
+def bent(s,x0,x1,z,low,y=0):
+ # A pin from below the board up to z, and from there to x1.
+ one=path([x0,0,-low],[x0,0,z],[x1,0,z],r=1.1*s).extrude([0,s,0]).thicken(s,center=True).at(0,-s/2,0)
+ return one
+
+def header_lying(name,cols,rows,p,s,gap,deep,out,low):
+ # gap: from the last row to the plastic, deep: its depth, out: how far the pins stand out.
+ model(name)
+ last=(cols-1)*p
+ x0=last+gap
+ k=0.2*p
+ one=rect([0,-p/2],[deep,p/2]).chamfer(k).extrude(cols*p).at(x0,0,0)
+ paint(one,"black_plastic",at=line_up(rows,p))
+ for c in range(cols):
+  z=(cols-1-c)*p+p/2
+  pin=bent(s,c*p,x0+deep+out,z,low)
+  pin.chamfer(0.27*s,right)
+  paint(pin,"gold",at=line_up(rows,p))
+
+def header_smd(name,cols,rows,p,s,bw,h,up,toe,first):
+ # toe: end of a foot, from the middle. first: -1 if pin 1 points to the left.
+ model(name)
+ z0=1.3*s+0.15
+ y=(rows-1)*p/2
+ paint(bar(bw,p,h).at(z=z0),"black_plastic",at=[[0,y-r*p] for r in range(rows)])
+ x=(cols-1)*p/2
+ pin=path([-toe+x,0,s/2],[0,0,s/2],[0,0,z0+h+up],r=1.1*s).extrude([0,s,0]).thicken(s,center=True).at(0,-s/2,0)
+ pin.chamfer(0.27*s,top)
+ if cols==2:
+  paint(pin,"gold",at=[[-x,y-r*p,0] for r in range(rows)]+[[x,y-r*p,180] for r in range(rows)])
+ else:
+  paint(pin,"gold",at=[[0,y-r*p,90+90*first*(1-2*(r%2))] for r in range(rows)])
+
+def nest(cols,bw,p,s,h):
+ # One row of positions of a socket, with a funnel over each hole and the two leaves of the contact in it.
+ one=box([-bw/2,-p/2,0],[bw/2,p/2,h])
+ w=1.25*s
+ f=0.72*p
+ deep=min(0.8*h,6.5)
+ for c in range(cols):
+  x=(c-(cols-1)/2)*p
+  one-=box([x-w/2,-w/2,h-deep],[x+w/2,w/2,h+1])
+  one-=loft(rect(w,w),rect(f,f).at(z=0.5*(f-w)+0.02)).at(x,0,h-0.5*(f-w))
+ return one
+
+def leaves(s,p,h):
+ w=1.25*s
+ deep=min(0.8*h,6.5)
+ a=box([-w/2+0.01,-0.4*s,h-deep],[-0.36*s,0.4*s,h-0.55*(0.72*p-w)-0.15*s])
+ return [a,a.mirror(X)]
+
+def socket(name,cols,rows,p,s,bw,h,low,end,aside=0):
+ # end: from the last contact to the end of the plastic. Seen from above, the second row is at the left.
+ model(name)
+ x=-(cols-1)*p/2+aside
+ paint(nest(cols,bw,p,s,h),"black_plastic",at=line_up(rows,p,x))
+ e=end-p/2
+ if e>0.01: paint([box([x-bw/2,p/2,0],[x+bw/2,p/2+e,h]),box([x-bw/2,-(rows-1)*p-p/2-e,0],[x+bw/2,-(rows-1)*p-p/2,h])],"black_plastic")
+ places=grid(cols,rows,p,-1)
+ if aside==0: paint(leaves(s,p,h),"gold",at=places)
+ tail=box([-0.47*s,-0.2*s,-low],[0.47*s,0.2*s,0.1])
+ tail.chamfer(0.15*s,bottom,X)
+ paint(tail,"tin",at=places)
+
+def socket_lying(name,cols,rows,p,s,gap,deep,low):
+ model(name)
+ last=(cols-1)*p
+ one=nest(cols,cols*p,p,s,deep).rotate(Y,-90).at(-last-gap,0,cols*p/2)
+ paint(one,"black_plastic",at=line_up(rows,p))
+ for c in range(cols):
+  z=(cols-1-c)*p+p/2
+  a=leaves(s,p,deep)
+  paint([k.rotate(Y,-90).at(-last-gap,0,z) for k in a],"gold",at=line_up(rows,p))
+  # Flat wire, bent down behind the plastic.
+  t=0.4*s
+  leg=path([-c*p,0,-low],[-c*p,0,z],[-last-gap-0.1,0,z],r=1.5*t).extrude([0,0.94*s,0]).thicken(t,center=True).at(0,-0.47*s,0)
+  paint(leg,"tin",at=line_up(rows,p))
+
+def socket_smd(name,cols,rows,p,s,bw,h,toe,first,end):
+ # first: -1 if contact 1 points to the left.
+ model(name)
+ t=0.4*s
+ z0=t+0.1
+ y=(rows-1)*p/2
+ all=[[0,y-r*p] for r in range(rows)]
+ paint(nest(cols,bw,p,s,h).at(z=z0),"black_plastic",at=all)
+ e=end-p/2
+ if e>0.01: paint([box([-bw/2,y+p/2,z0],[bw/2,y+p/2+e,z0+h]),box([-bw/2,-y-p/2-e,z0],[bw/2,-y-p/2,z0+h])],"black_plastic")
+ x=(cols-1)*p/2
+ foot=path([-toe+x,0,t/2],[0,0,t/2],[0,0,z0+0.3],r=1.2*t).extrude([0,0.94*s,0]).thicken(t,center=True).at(0,-0.47*s,0)
+ places=[[0,y-r*p,90+90*first*(1-2*(r%2))] for r in range(rows)]
+ if cols==2: places=[[-x,y-r*p,0] for r in range(rows)]+[[x,y-r*p,180] for r in range(rows)]
+ paint(foot,"tin",at=places)
+ paint([k.at(z=z0) for k in leaves(s,p,h)],"gold",at=places)

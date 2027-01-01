@@ -1,0 +1,92 @@
+# Coils. x1: where the left contact ends on the inside, b: its width.
+
+def pressed(name,w,d,h,x1,b):
+ # Wire pressed into iron powder. The metal comes out at the middle of each end and is folded below.
+ model(name)
+ t=min(0.2,0.05*h+0.05)
+ body=box([-w/2+0.6*t,-d/2,0.4*t],[w/2-0.6*t,d/2,h])
+ body.fillet(0.05*min(w,d)**0.5,Z)
+ body.chamfer(0.02*min(w,d)**0.5+0.02,top)
+ mid=0.4*h
+ clip=path([-w/2+t/2,0,mid],[-w/2+t/2,0,t/2],[x1,0,t/2],r=0.9*t).extrude([0,b,0]).thicken(t,center=True).at(0,-b/2,0)
+ if b>1.5 and mid>3*t: clip-=box([-w/2-1,-0.1*b,t*1.6],[-w/2+t,0.1*b,mid*0.7])
+ paint(clip,"tin")
+ paint(clip.mirror(X),"tin")
+ paint(body,"iron_powder")
+ # A dot where the wire starts.
+ paint(cylinder(0.04*w,0.006).at(-0.36*w,0.34*d,h),"ink")
+
+def drum(name,w,d,h,x1,b,fill="grey_resin"):
+ # A spool of ferrite, wound, and closed with resin full of iron powder.
+ model(name)
+ f=0.22*h
+ r=0.16*w
+ e=0.03
+ top_=rect(w,d,r=r).extrude(f)
+ top_.fillet(0.1*f+0.03,top)
+ low=rect(w,d,r=r).extrude(f)
+ paint([top_.at(z=h-f),low.at(z=e)],"ferrite")
+ inner=rect(w-0.1*w,d-0.1*d,r=r).extrude(h-2*f+0.02).at(z=f+e-0.01)
+ if fill=="enamel":
+  # Nothing closes this one: the turns can be seen.
+  room_=h-2*f-e
+  n=max(3,round(room_/(0.05*w+0.1)))
+  t=room_/n
+  turn_=rect(w-0.1*w,d-0.1*d,r=r).extrude(t-0.004)-rect(0.6*w,0.6*d,r=r).extrude(9,center=True)
+  turn_.fillet(0.42*t,top)
+  turn_.fillet(0.42*t,bottom)
+  paint([turn_.at(z=f+e+i*t) for i in range(n)],fill)
+  inner=rect(0.8*w,0.8*d,r=r).extrude(room_).at(z=f+e)
+ paint(inner,fill)
+ one=(rect([-w/2,-b/2],[x1,b/2])&rect(w-0.02,d-0.02,r=r)).extrude(e+0.01)
+ paint([one,one.mirror(X)],"solder")
+
+def shielded(name,w,d,h,x1,b):
+ # A spool in a ring of ferrite. The gap between them is filled with glue at some places.
+ model(name)
+ c=0.17*w
+ ring=rect(w,d).chamfer(c).extrude(h-0.5).at(z=0.4)
+ hole=0.41*min(w,d)
+ ring-=cylinder(hole,h*3,center=True)
+ ring.fillet(0.15,top)
+ paint(ring,"ferrite")
+ spool=cylinder(hole-0.035*w,0.18*h).at(z=h-0.18*h)+cylinder(0.2*w,h-0.4).at(z=0.35)+cylinder(hole-0.035*w,0.15*h).at(z=0.35)
+ spool.fillet(0.12,top)
+ paint(spool,"ferrite")
+ paint(cylinder(hole-0.07*w,0.62*h).at(z=0.35+0.1*h)-cylinder(0.19*w,h),"enamel")
+ glue=cylinder(0.022*w,0.1).at(hole-0.016*w,0,h-0.16)
+ paint([glue.rotate(Z,k) for k in [45,135,225,315]],"white_plastic")
+ base=rect(w-0.3,d-0.3).chamfer(c).extrude(0.38).at(z=0.05)
+ paint(base,"black_plastic")
+ clip=box([-w/2-0.02,-b/2,0],[x1,b/2,0.12])+box([-w/2-0.06,-b/2,0],[-w/2+0.06,b/2,0.45*h])
+ paint([clip,clip.mirror(X)],"tin")
+
+def air(name,w,d,h,x1,b):
+ # A coil of square wire without a core. Its first and last turn are the contacts, tinned.
+ model(name)
+ t=0.085*w+0.1
+ n=max(2,round(w/(1.25*t)))
+ p=(w-t)/(n-1)
+ one=(rect(b,h,r=0.28*h)-rect(b-2*t,h-2*t,r=0.28*h-t)).on(YZ).extrude(t,center=True).at(0,0,h/2)
+ one.fillet(0.2*t)
+ tilt=0.35*p/b*57
+ paint([one.at(z=-h/2).rotate(Z,tilt).at(-w/2+t/2+i*p,0,h/2) for i in range(n) if i>0 and i<n-1],"enamel")
+ paint([one.at(-w/2+t/2,0,0),one.at(w/2-t/2,0,0)],"tin")
+
+def wound(name,w,d,h,x1,b):
+ # A bar of ceramic with thick ends, wound with one layer of wire. Clear plastic on top for the machine that places it.
+ model(name)
+ e=0.17*w
+ k=0.12*h
+ core=box([-w/2,-d/2,0.02],[w/2,d/2,0.85*h])-box([-w/2+e,-d,-1],[w/2-e,d,k+0.08*h])-box([-w/2+e,-d,0.85*h-k],[w/2-e,d,h])-box([-w/2+e,-d,-1],[w/2-e,-d/2+k,h])-box([-w/2+e,d/2-k,-1],[w/2-e,d,h])
+ paint(core,"alumina")
+ paint([box([-w/2-0.01,-d/2+0.02,0],[-w/2+e-0.02,d/2-0.02,0.25*h]),box([w/2-e+0.02,-d/2+0.02,0],[w/2+0.01,d/2-0.02,0.25*h])],"tin")
+ t=0.05*w
+ n=floor((w-2*e-0.02)/(1.15*t))
+ y=d-2*k
+ z0=k+0.08*h
+ z1=0.85*h-k
+ turn_=(rect(y+2*t,z1-z0+2*t,r=1.5*t)-rect(y,z1-z0,r=0.5*t)).on(YZ).extrude(t,center=True).at(0,0,(z0+z1)/2)
+ turn_.fillet(0.35*t)
+ paint([turn_.at((i-(n-1)/2)*1.15*t,0,0) for i in range(n)],"enamel")
+ paint(box([-w/2+0.04,-d/2+0.04,0.85*h],[w/2-0.04,d/2-0.04,h]),"clear_epoxy")

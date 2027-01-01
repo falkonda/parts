@@ -1,0 +1,28 @@
+from gull import mould
+# Power transistors that lie on a metal tab: TO-252, TO-263. The tab is at the right, the legs at the left.
+# x0,x1: ends of the body, d: its width. ys: places of the legs, cut: of those cut off short. tip: end of the legs.
+# end: end of the tab, tw: its width, tc: its thickness. c, b: thickness and width of a leg.
+
+def tab(name,ys,cut,x0,x1,d,a,tip,foot,b,c,end,tw,tc,mid):
+ model(name)
+ w=x1-x0
+ x=(x0+x1)/2
+ line=path([x0+0.05,0,mid],[x0-0.3*(x0-tip-foot)-0.2,0,mid],[tip+foot,0,c/2+0.03],[tip,0,c/2],r=min(0.9*c+0.1,0.6))
+ one=line.extrude([0,b,0]).thicken(c,center=True).at(0,-b/2,0)
+ # Wider near the body, where the bar between the legs was cut off.
+ one+=box([x0-0.9*b,-0.72*b,mid-c/2],[x0+0.05,0.72*b,mid+c/2])
+ paint(one,"tin",at=[[0,y] for y in ys])
+ if len(cut)>0:
+  stub=box([x0-0.9*b,-0.72*b,mid-c/2],[x0+0.05,0.72*b,mid+c/2])
+  paint(stub,"tin",at=[[0,y] for y in cut])
+  paint(box([x0-0.9*b-0.01,-0.7*b,mid-0.48*c],[x0-0.9*b+0.02,0.7*b,mid+0.48*c]),"copper",at=[[0,y] for y in cut])
+ k=0.12*tw
+ plate=poly([x0+0.25*w,-0.45*tw],[x1-0.1*w,-0.45*tw],[x1-0.1*w,-tw/2],[end-k,-tw/2],[end,-tw/2+k],[end,tw/2-k],[end-k,tw/2],[x1-0.1*w,tw/2],[x1-0.1*w,0.45*tw],[x0+0.25*w,0.45*tw]).extrude(tc)
+ plate.chamfer(0.05*tc,top)
+ paint(plate,"tin")
+ body=mould(w,d,0.03,a,tc+0.02,0,0.2).at(x,0,0)
+ # Where the mould was filled and the part pushed out.
+ r=0.07*d
+ body-=cylinder(r,0.3).at(x0+0.3*w,0.33*d,a-0.06)
+ paint(cylinder(r,0.01).at(x0+0.3*w,0.33*d,a-0.06),"polished_epoxy")
+ paint(body,"epoxy")

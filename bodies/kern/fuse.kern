@@ -1,0 +1,10 @@
+# Written by the tool `lists` from the footprints: change the tool, not this list.
+from chip import resistor, capacitor, led, moulded
+from can import can
+resistor("Fuse/Fuse_0402_1005Metric",1,0.5,0.35,0.2,0.25,"green_glaze")
+resistor("Fuse/Fuse_0603_1608Metric",1.6,0.8,0.45,0.3,0.3,"green_glaze")
+resistor("Fuse/Fuse_0805_2012Metric",2,1.2,0.5,0.4,0.4,"green_glaze")
+resistor("Fuse/Fuse_1206_3216Metric",3.2,1.6,0.55,0.5,0.5,"green_glaze")
+resistor("Fuse/Fuse_1210_3225Metric",3.2,2.5,0.55,0.5,0.5,"green_glaze")
+resistor("Fuse/Fuse_1812_4532Metric",4.5,3.2,0.6,0.5,0.5,"green_glaze")
+resistor("Fuse/Fuse_2920_7451Metric",7.4,5.1,0.6,0.6,1.2,"green_glaze")

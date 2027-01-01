@@ -1,0 +1,17 @@
+# Written by the tool `lists` from the footprints: change the tool, not this list.
+from chip import resistor, capacitor, led, moulded
+from can import can
+resistor("Resistor_SMD/R_01005_0402Metric",0.4,0.2,0.13,0.1,0.1)
+resistor("Resistor_SMD/R_0201_0603Metric",0.6,0.3,0.23,0.12,0.15)
+resistor("Resistor_SMD/R_0402_1005Metric",1,0.5,0.35,0.2,0.25)
+resistor("Resistor_SMD/R_0603_1608Metric",1.6,0.8,0.45,0.3,0.3)
+resistor("Resistor_SMD/R_0612_1632Metric",1.6,3.2,0.45,0.3,0.3)
+resistor("Resistor_SMD/R_0805_2012Metric",2,1.2,0.5,0.4,0.4)
+resistor("Resistor_SMD/R_1020_2550Metric",2.5,5,0.55,0.5,0.5)
+resistor("Resistor_SMD/R_1206_3216Metric",3.2,1.6,0.55,0.5,0.5)
+resistor("Resistor_SMD/R_1210_3225Metric",3.2,2.5,0.55,0.5,0.5)
+resistor("Resistor_SMD/R_1218_3246Metric",3.2,4.6,0.55,0.5,0.5)
+resistor("Resistor_SMD/R_1225_3264Metric",3.2,6.4,0.55,0.5,0.5)
+resistor("Resistor_SMD/R_2010_5025Metric",5,2.5,0.6,0.6,0.6)
+resistor("Resistor_SMD/R_2512_6332Metric",6.3,3.2,0.6,0.6,0.6)
+resistor("Resistor_SMD/R_2816_7142Metric",7.1,4.2,0.6,0.6,1.2)

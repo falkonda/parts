@@ -1,0 +1,52 @@
+# Steel spacers of Würth that are soldered to the board: a ring with a thread, and a collar that goes into the hole of the board.
+
+def bore(r,l,name_of="steel"):
+ return cylinder(r,l)
+
+def thread_lines(r,z0,z1,step):
+ # A thread is drawn as rings: seen from any distance it looks like one.
+ n=int((z1-z0)/step)
+ return [[z0+i*step] for i in range(n)]
+
+def spacer(name,d,h,thread,step,collar=0,deep=0,pin=0,through=False):
+ # d: outside, thread: its diameter, collar: diameter of the part in the board, deep: how far the thread goes down.
+ model(name)
+ body=cylinder(d/2,h)
+ body.chamfer(min(0.15,0.15*h),top,outer)
+ low=0
+ if collar>0:
+  low=-min(1.4,0.9+0.1*h)
+  body+=cylinder(collar/2-0.05,-low+0.01).at(z=low)
+ if pin>0:
+  nose=cylinder(pin/2-0.05,1.2).at(z=-1.2)
+  nose.chamfer(0.15,bottom)
+  body+=nose
+ bottom_of=low-1
+ if deep>0: bottom_of=h-deep
+ r=thread/2
+ body-=cylinder(r,h+1-bottom_of).at(z=bottom_of)
+ if not through:
+  # Flanks of the thread.
+  z0=max(bottom_of,low)
+  n=int((h-z0-0.2)/step)
+  ring=poly([r+0.02,0],[r+0.02,0.86*step],[r-0.5*step,0.43*step]).revolve()
+  if n>0: body+=[ring.at(z=z0+0.1+i*step) for i in range(n)]
+  body-=loft(circle(r-0.3*step),circle(r+0.25*step).at(z=0.5*step)).at(z=h-0.49*step)
+ paint(body,"satin_tin")
+
+def bolt(name,d,h,thread,step,pin,more):
+ # With the thread outside, on top of the spacer.
+ model(name)
+ body=cylinder(d/2,h)
+ body.chamfer(0.15,top)
+ nose=cylinder(pin/2-0.05,1.2).at(z=-1.2)
+ nose.chamfer(0.15,bottom)
+ body+=nose
+ r=thread/2
+ stem=cylinder(r-0.5*step,more).at(z=h)
+ stem.chamfer(0.3,top)
+ n=int((more-0.8)/step)
+ ring=poly([r-0.55*step,0],[r,0.43*step],[r-0.55*step,0.86*step]).revolve()
+ body+=stem
+ body+=[ring.at(z=h+0.35+i*step) for i in range(n)]
+ paint(body,"satin_tin")

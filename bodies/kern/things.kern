@@ -1,0 +1,158 @@
+from wired import boxed
+# Relays, converters, buzzers, trimmers and holders for cells.
+LOW=3.0
+
+# A relay in its cover: the walls lean a little, it stands on small feet, and its base is another part. pins: [x,y].
+def relay(name,pins,x0,y0,x1,y1,h,b,c,stuff="black_plastic"):
+ model(name)
+ w=x1-x0
+ d=y1-y0
+ x=(x0+x1)/2
+ y=(y0+y1)/2
+ cover=rect(w,d,r=0.5).extrude(h-0.35)
+ cover.fillet(0.3,top)
+ cover-=rect(w-1.6,d-1.6).extrude(0.8)
+ # A hole to let the air out after soldering, and the seam of the mould.
+ cover-=cylinder(0.5,0.6).at(w/2-2.0,d/2-2.0,h-0.7)
+ paint(cover.at(x,y,0.35),stuff)
+ floor1=rect(w-1.65,d-1.65).extrude(0.6)+box([-w/2+0.9,-d/2+0.9,-0.35],[-w/2+2,-d/2+2,0.1])+box([w/2-2,d/2-2,-0.35],[w/2-0.9,d/2-0.9,0.1])
+ paint(floor1.at(x,y,0.35),stuff)
+ along=w>d
+ pin=box([-b/2,-c/2,-LOW-0.3],[b/2,c/2,0.5])
+ pin.chamfer(0.2*c,bottom)
+ paint(pin,"tin",at=pins)
+
+# A converter filled with resin. metal: in a case of metal.
+def converter(name,pins,x0,y0,x1,y1,h,wd,metal=False):
+ model(name)
+ w=x1-x0
+ d=y1-y0
+ x=(x0+x1)/2
+ y=(y0+y1)/2
+ body=rect(w,d,r=0.03*min(w,d)+0.1).extrude(h-0.5)
+ body.fillet(0.03*min(w,d)+0.05,top)
+ body-=rect(w-1.4,d-1.4,r=0.2).extrude(0.8)
+ k=0.5
+ body+=box([-k,-k,-0.5],[k,k,1]).at([[sx*(w/2-k-0.05*min(w,d)),sy*(d/2-k-0.05*min(w,d))] for sx in [-1,1] for sy in [-1,1]])
+ if metal: paint(body.at(x,y,0.5),"steel")
+ else: paint(body.at(x,y,0.5),"black_plastic")
+ paint(rect(w-1.45,d-1.45,r=0.2).extrude(0.4).at(x,y,0.9),"epoxy")
+ pin=cylinder(wd/2,LOW+1).at(z=-LOW)
+ if wd<0.55: pin=box([-wd/2,-0.13,-LOW],[wd/2,0.13,1])
+ if d>w and wd<0.55: pin=pin.rotate(Z,90)
+ paint(pin,"tin",at=pins)
+
+def buzzer(name,d,h,p):
+ model(name)
+ x=p/2
+ body=cylinder(d/2,h)
+ body.fillet(0.05*d,top)
+ body-=cylinder(0.13*d,3).at(z=h-2)
+ body-=(cylinder(0.42*d,1)-cylinder(0.4*d,3,center=True)).at(z=h-0.15)
+ # Three slots at the side let the air in.
+ body-=box([0,-0.5,-1],[d,0.5,0.7]).around(3)
+ paint(body.at(x,0,0),"black_plastic")
+ pin=box([-0.3,-0.12,-LOW],[0.3,0.12,0.4])
+ paint(pin,"tin",at=[[0,0],[p,0]])
+
+# A trimmer in a box with a screw of brass. side: "top", "front", "left". sx,sy,sz: where the screw is.
+def trimmer(name,pins,x0,y0,x1,y1,h,screw,side="top",sr=1.1,stuff="blue_plastic"):
+ model(name)
+ w=x1-x0
+ d=y1-y0
+ body=box([x0,y0,0],[x1,y1,h])
+ body.chamfer(0.2)
+ body-=box([x0+0.9,y0-1,-1],[x1-0.9,y1+1,0.45])
+ one=cylinder(sr,0.6).at(z=-0.25)-box([-0.28,-9,-0.05],[0.28,9,1])
+ if sr>1.6: one-=box([-9,-0.28,-0.05],[9,0.28,1])
+ one.fillet(0.05,top)
+ hollow=cylinder(sr+0.1,9).at(z=-0.3)
+ if side=="front":
+  one=one.rotate(X,90)
+  hollow=hollow.rotate(X,90)
+ if side=="left":
+  one=one.rotate(Y,-90)
+  hollow=hollow.rotate(Y,-90)
+ if side=="right":
+  one=one.rotate(Y,90)
+  hollow=hollow.rotate(Y,90)
+ body-=hollow.at(screw[0],screw[1],screw[2])
+ paint(body,stuff)
+ paint(one.at(screw[0],screw[1],screw[2]),"brass")
+ pin=cylinder(0.25,LOW+0.8).at(z=-LOW)
+ paint(pin,"tin",at=pins)
+
+# A potentiometer with a slider. l: way of the slider.
+def slider(name,pins,lugs,x0,y0,x1,y1,l):
+ model(name)
+ w=x1-x0
+ d=y1-y0
+ x=(x0+x1)/2
+ y=(y0+y1)/2
+ h=6.5
+ case=box([-w/2,-d/2,0.2],[w/2,d/2,h])
+ case.fillet(0.4,top)
+ case-=box([-w/2+0.5,-d/2+0.5,-1],[w/2-0.5,d/2-0.5,h-0.5])
+ case-=box([-l/2-1.5,-0.9,0],[l/2+1.5,0.9,h+1])
+ case-=cylinder(1.0,9).at([[-w/2+2,0],[w/2-2,0]])
+ paint(case.at(x,y,0),"steel")
+ paint(box([-w/2+0.55,-d/2+0.55,0.5],[w/2-0.55,d/2-0.55,2]).at(x,y,0),"fr4")
+ knob=box([-2,-0.6,2],[2,0.6,h+10])
+ knob.chamfer(0.3,top)
+ paint(knob.at(x,y,0),"black_plastic")
+ pin=box([-0.5,-0.15,-LOW],[0.5,0.15,2])
+ paint(pin,"tin",at=pins)
+ paint(box([-0.6,-0.25,-LOW],[0.6,0.25,2]),"steel",at=lugs)
+
+# Holders for button cells, with a cell in it. d, t: of the cell.
+def cell_clip(name,d,t,px,wide=0):
+ # Keystone 3000: a bow of metal over the cell, which lies on the copper of the board.
+ model(name)
+ cell(d,t,0,0,0.15)
+ h=t+0.9
+ bow=path([-px-1,0,0.15],[-d/2-0.35,0,0.15],[-d/2-0.35,0,h],[d/2+0.35,0,h],[d/2+0.35,0,0.15],[px+1,0,0.15],r=0.5)
+ one=bow.extrude([0,0.62*d,0]).thicken(0.3,center=True).at(0,-0.31*d,0)
+ one-=slot(0.5*d,0.12*d).extrude(9,center=True).at(0,0,h+4)
+ tongue=box([-0.3*d,-0.1*d,h-0.3],[0.3*d,0.1*d,h])
+ paint(one,"nickel")
+
+def cell(d,t,x,y,z):
+ low=cylinder(0.44*d,0.5*t).at(x,y,z)
+ low.fillet(0.1*t,bottom)
+ paint(low,"steel")
+ paint((cylinder(0.465*d,0.35*t)-cylinder(0.44*d,t)).at(x,y,z+0.1*t),"black_plastic")
+ up=cylinder(d/2,t-0.12*t)
+ up.fillet(0.12*t)
+ up-=cylinder(0.465*d,0.42*t).at(z=-0.01)
+ paint(up.at(x,y,z+0.12*t),"nickel")
+
+def cell_ring(name,d,t,w,l,px):
+ # Keystone 1058: a ring of plastic, a spring at each side.
+ model(name)
+ h=t+1.6
+ ring1=(circle(l/2)&rect(w,l))+rect(w,0.5*l)
+ body=ring1.extrude(h)
+ body.chamfer(0.3,top)
+ body-=cylinder(d/2+0.25,9).at(z=1.0)
+ body-=rect(0.5*d,0.5*d).extrude(9,center=True)
+ body-=box([-6,-l,1.0],[6,-d/2+3,9])
+ paint(body,"black_plastic")
+ cell(d,t,0,0,1.15)
+ for s in [-1,1]:
+  way=path([s*(px+1.2),0,0.2],[s*(w/2+0.25),0,0.2],[s*(w/2+0.25),0,h+0.25],[s*(d/2-2),0,h+0.25],[s*(d/2-3.5),0,t+1.25],r=0.3)
+  if s<0: way=path([s*(px+1.2),0,0.2],[s*(w/2-1),0,0.2],[s*(d/2-3),0,0.95],[s*2,0,1.1],r=0.3)
+  paint(way.extrude([0,5,0]).thicken(0.3,center=True).at(0,-2.5,0),"nickel")
+
+# A converter on the surface. feet: [x,y,outer end].
+def smd_box(name,x,y,w,d,h,feet,lw):
+ model(name)
+ body=rect(w,d,r=0.5).extrude(h-0.3).at(z=0.3)
+ body.fillet(0.4,top)
+ paint(body,"black_plastic")
+ legs=[]
+ for f in feet:
+  s=1
+  if f[0]<0: s=-1
+  line=path([s*(w/2-0.3),f[1],1.5],[s*(w/2+0.35),f[1],1.5],[s*(w/2+0.35),f[1],0.13],[s*f[2],f[1],0.13],r=0.3)
+  legs+=[line.extrude([0,lw,0]).thicken(0.25,center=True).at(0,-lw/2,0)]
+ paint(legs,"tin")

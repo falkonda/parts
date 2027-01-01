@@ -1,0 +1,69 @@
+from cable import put
+# Sockets for flat cables. The cable goes in at the front, a slide or a flap holds it. area: [x0,y0,x1,y1] with the slide, xs: contacts.
+
+def slide(name,area,h,xs,b,tip,metal,cable,colour,over):
+ # cable: thickness of its slot. over: contacts touch the cable from above.
+ model(name)
+ x0=area[0]
+ x1=area[2]
+ f=area[1]
+ deep=0.26*(area[3]-f)
+ y0=f+deep
+ first=xs[0]
+ last=xs[len(xs)-1]
+ e=first-x0
+ a=first-min(0.45*e,1.1)
+ c=last+min(0.45*e,1.1)
+ body=box([x0+0.25*e,y0,0.05],[x1-0.25*e,area[3],h])
+ body.chamfer(0.12*h,top,back)
+ body-=box([a,y0-1,0.3*h],[c,area[3]-0.25*(area[3]-y0),0.3*h+cable+0.35*h])
+ y3=area[3]-0.25*(area[3]-y0)
+ # The plastic is open above or below each contact.
+ for x in xs:
+  body-=box([x-0.62*b,y0-1,0.62*h],[x+0.62*b,y0+0.3*(y3-y0),h+1])
+ paint(body,colour)
+ slider=box([x0,f,0.12*h],[x1,y0-0.05,0.98*h])
+ slider.fillet(0.1*h,X,front)
+ slider-=box([a+0.1,f-1,0.3*h],[c-0.1,y0+1,0.3*h+cable+0.05*h])
+ slider-=loft(rect(c-a+0.2,0.35*h),rect(c-a-0.2,cable+0.05*h).at(z=0.3)).rotate(X,-90).at((a+c)/2,f-0.01,0.3*h+cable/2+0.02*h)
+ slider+=[box([x0,f+0.3*deep,0.25*h],[x0+0.22*e,y0+0.55*(area[3]-y0),0.75*h]),box([x1-0.22*e,f+0.3*deep,0.25*h],[x1,y0+0.55*(area[3]-y0),0.75*h])]
+ paint(slider,"brown_plastic")
+ z=0.3*h+0.05
+ if over: z=0.3*h+cable+0.25*h
+ inner=box([-b/2,y0+0.3,z-0.08*h],[b/2,y3+0.1,z+0.08*h])
+ paint(inner,"gold",at=[[x,0] for x in xs])
+ t=min(0.2,0.1*h)
+ edge=area[3]
+ foot=path([0,tip,t/2],[0,edge+0.25,t/2],[0,edge+0.12,0.35*h],[0,edge-0.3,0.35*h],r=1.1*t).extrude([b,0,0]).thicken(t,center=True).at(-b/2,0,0)
+ paint(foot,"tin",at=[[x,0] for x in xs])
+ for q in metal:
+  side=1
+  if q[0]<0: side=-1
+  lo=q[0]-0.4*q[2]
+  hi=q[0]+0.4*q[2]
+  # It reaches under the plastic, and up into it.
+  paint(box([lo,q[1]-0.42*q[3],0],[hi,q[1]+0.42*q[3],t])+box([q[0]-0.06-t/2,y0+0.1,0],[q[0]-0.06+t/2,min(q[1]+0.42*q[3],area[3]),0.5*h]),"tin")
+
+def flap(name,area,h,turn,left,right,b,metal):
+ # Hirose FH26: one millimetre high, contacts at both sides in turns, and a flap at the back that turns up. Drawn with the cable
+ # coming from the front; left: contacts at the front, right: those at the back, [x,y].
+ model(name)
+ x0=area[0]
+ x1=area[2]
+ y0=area[1]
+ y1=area[3]
+ m=(y0+y1)/2
+ body=box([x0,y0,0.03],[x1,y1,h])
+ body-=box([x0+0.35,y0-1,0.32*h],[x1-0.35,m+0.6,0.32*h+0.25])
+ body-=box([x0+0.25,m+0.35,0.45*h],[x1-0.25,y1+1,h+1])
+ body-=[box([q[0]-0.6*b,m-0.9,0.5*h],[q[0]+0.6*b,m+0.9,h+1]) for q in left+right]
+ paint(body,"beige_plastic",at=put([[0,0]],turn))
+ key=box([x0+0.3,m+0.42,0.5*h],[x1-0.3,y1-0.05,0.96*h])
+ key.fillet(0.1,X,top)
+ key-=[box([q[0]-0.6*b,m,0.3*h],[q[0]+0.6*b,m+0.65,h+1]) for q in left+right]
+ paint(key,"black_plastic",at=put([[0,0]],turn))
+ blade=box([-b/2+0.02,m-0.85,0.55*h],[b/2-0.02,m+0.6,0.85*h])
+ paint(blade,"gold",at=put([[q[0],0] for q in left+right],turn))
+ paint(box([-b/2+0.03,left[0][1]-0.3,0],[b/2-0.03,y0+0.5,0.12]),"gold",at=put([[q[0],0] for q in left],turn))
+ paint(box([-b/2+0.03,y1-0.5,0],[b/2-0.03,right[0][1]+0.25,0.12]),"gold",at=put([[q[0],0] for q in right],turn))
+ for q in metal: paint(box([q[0]-0.4*q[2],q[1]-0.4*q[3],0],[q[0]+0.4*q[2],q[1]+0.4*q[3],0.25*h]),"tin",at=put([[0,0]],turn))

@@ -1,0 +1,41 @@
+# Runs the scripts in `kern/`, which draw the 3D models, and writes them as STEP files with materials.
+[package]
+name = "bodies"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+default-run = "bodies"
+
+[workspace]
+
+# PartScript (github.com/falkonda/partscript) lies beside this repository, with `kernel/setup.sh` run once.
+[dependencies]
+kern-occt = { path = "../../partscript/crates/kern-occt" }
+kern-script = { path = "../../partscript/crates/kern-script" }
+occt-io = { git = "https://github.com/Thrivima-Labs/OCCT-Rust", rev = "bace75842f5acea5ee09ae27833c7d2ebf47e5a0" }
+occt-topo = { git = "https://github.com/Thrivima-Labs/OCCT-Rust", rev = "bace75842f5acea5ee09ae27833c7d2ebf47e5a0" }
+rayon = "1"
+
+[patch."https://github.com/Thrivima-Labs/OCCT-Rust"]
+occt-approx = { path = "../../partscript/.kernel/crates/occt-approx" }
+occt-bop = { path = "../../partscript/.kernel/crates/occt-bop" }
+occt-brepbuilder = { path = "../../partscript/.kernel/crates/occt-brepbuilder" }
+occt-brepbuilder2 = { path = "../../partscript/.kernel/crates/occt-brepbuilder2" }
+occt-brepfill = { path = "../../partscript/.kernel/crates/occt-brepfill" }
+occt-check = { path = "../../partscript/.kernel/crates/occt-check" }
+occt-classify = { path = "../../partscript/.kernel/crates/occt-classify" }
+occt-extrema2 = { path = "../../partscript/.kernel/crates/occt-extrema2" }
+occt-fillet = { path = "../../partscript/.kernel/crates/occt-fillet" }
+occt-geom = { path = "../../partscript/.kernel/crates/occt-geom" }
+occt-gp = { path = "../../partscript/.kernel/crates/occt-gp" }
+occt-gprop = { path = "../../partscript/.kernel/crates/occt-gprop" }
+occt-inttools = { path = "../../partscript/.kernel/crates/occt-inttools" }
+occt-io = { path = "../../partscript/.kernel/crates/occt-io" }
+occt-mesh = { path = "../../partscript/.kernel/crates/occt-mesh" }
+occt-offset = { path = "../../partscript/.kernel/crates/occt-offset" }
+occt-parallel = { path = "../../partscript/.kernel/crates/occt-parallel" }
+occt-sewing = { path = "../../partscript/.kernel/crates/occt-sewing" }
+occt-prim = { path = "../../partscript/.kernel/crates/occt-prim" }
+occt-topo = { path = "../../partscript/.kernel/crates/occt-topo" }
+
