@@ -3,7 +3,7 @@ from places import around
 # nx: legs along the front, and the same along the back. ny: along the left and the right side. gaps: missing ones.
 # w,d: body across and along. span: over the toes, left to right. a: height, a1: gap below the body.
 # b: width of a leg, c: its thickness, foot: length of the foot. h: bevel along the side of pin 1.
-# ew,ed: metal area below, 0 if there is none. ends: whether bars of copper come out at the front and back.
+# ew,ed: metal area below, tw,td: the same on top, 0 if there is none. ends: whether bars of copper come out at the front and back.
 
 def leg(w,span,mid,b,c,foot):
  out=span/2
@@ -32,10 +32,10 @@ def mould(w,d,z0,z1,mid,h,corner):
  up.fillet(k,top)
  down.fillet(k,bottom)
  # What the mould leaves at its seam.
- seam=rect(w,d).chamfer(corner).offset(0.01).extrude(0.016).at(z=mid-0.008)
+ seam=rect(w+0.02,d+0.02).chamfer(corner).extrude(0.016).at(z=mid-0.008)
  return up+down+seam
 
-def gull(name,nx,ny,pitch,w,d,span,a,a1,b,c,foot,h=0,ew=0,ed=0,gaps=[],ends=True):
+def gull(name,nx,ny,pitch,w,d,span,a,a1,b,c,foot,h=0,ew=0,ed=0,gaps=[],ends=True,tw=0,td=0):
  model(name)
  mid=a1+(a-a1)*0.5
  t=(a-mid)*tan(7)
@@ -72,4 +72,7 @@ def gull(name,nx,ny,pitch,w,d,span,a,a1,b,c,foot,h=0,ew=0,ed=0,gaps=[],ends=True
   q=0.1*min(w,d)
   body-=cylinder(q,0.2).at(0,0,a1-0.2+0.04)
   paint(cylinder(q,0.01).at(0,0,a1+0.03),"polished_epoxy")
+ if tw>0:
+  body-=box([-tw/2,-td/2,a-0.15],[tw/2,td/2,a+1])
+  paint(rect(tw,td,r=0.05).extrude(0.15).at(z=a-0.15),"nickel")
  paint(body,"epoxy")
