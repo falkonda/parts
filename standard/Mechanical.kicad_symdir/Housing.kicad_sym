@@ -1,0 +1,157 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "Housing"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "N"
+			(at -1.27 4.953 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Housing"
+			(at -1.27 -5.588 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Housing"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "enclosure case mechanical"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Enclosure* Housing*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Housing_0_1"
+			(polyline
+				(pts
+					(xy -5.715 -4.318) (xy -0.381 -4.318) (xy 3.175 -0.762) (xy 3.175 3.683) (xy -2.159 3.683) (xy -5.715 0.127)
+					(xy -5.715 -4.318)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.715 0.127) (xy -0.381 0.127) (xy -0.381 -4.318)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.381 0.127) (xy 3.175 3.683)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.915 -1.562) (xy -1.181 -1.562) (xy -1.181 -0.54) (xy -4.915 -0.54) (xy -4.915 -1.562)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.804 -2.985) (xy -3.881 -2.696) (xy -4.093 -2.484) (xy -4.381 -2.407) (xy -4.67 -2.484) (xy -4.882 -2.696)
+					(xy -4.959 -2.985) (xy -4.882 -3.273) (xy -4.67 -3.485) (xy -4.381 -3.562) (xy -4.093 -3.485) (xy -3.881 -3.273)
+					(xy -3.804 -2.985)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.137 -2.985) (xy -1.214 -2.696) (xy -1.426 -2.484) (xy -1.715 -2.407) (xy -2.003 -2.484)
+					(xy -2.215 -2.696) (xy -2.292 -2.985) (xy -2.215 -3.273) (xy -2.003 -3.485) (xy -1.715 -3.562)
+					(xy -1.426 -3.485) (xy -1.214 -3.273) (xy -1.137 -2.985)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "Housing_1_1")
+	)
+)

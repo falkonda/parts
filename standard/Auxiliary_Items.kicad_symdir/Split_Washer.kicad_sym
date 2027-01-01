@@ -1,0 +1,165 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "Split_Washer"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(property "Reference" "H"
+			(at 0.003 2.721 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Split_Washer"
+			(at 0.003 -2.721 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Split washer"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "DIN 127 spring mechanical"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Split_Washer_0_1"
+			(polyline
+				(pts
+					(xy 1.174 -0.733) (xy 1.708 -0.521) (xy 2.098 -0.241) (xy 2.31 0.083) (xy 2.327 0.424) (xy 2.146 0.752)
+					(xy 1.783 1.041) (xy 1.27 1.265) (xy 0.648 1.406) (xy -0.027 1.451) (xy -0.701 1.397) (xy -1.314 1.248)
+					(xy -1.816 1.018) (xy -2.163 0.724) (xy -2.327 0.393) (xy -2.293 0.053) (xy -2.064 -0.269) (xy -1.659 -0.543)
+					(xy -1.114 -0.748) (xy -0.473 -0.865) (xy 0.207 -0.885) (xy 0.13 -0.442) (xy -0.338 -0.424) (xy -0.771 -0.333)
+					(xy -1.122 -0.177) (xy -1.356 0.026) (xy -1.447 0.256) (xy -1.387 0.489) (xy -1.182 0.7) (xy -0.852 0.867)
+					(xy -0.433 0.973) (xy 0.031 1.006) (xy 0.493 0.964) (xy 0.903 0.85) (xy 1.22 0.677) (xy 1.409 0.462)
+					(xy 1.451 0.228) (xy 1.341 0) (xy 1.092 -0.199) (xy 0.729 -0.347) (xy 1.174 -0.733)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.338 -0.281) (xy -2.33 -0.374) (xy -2.308 -0.466) (xy -2.271 -0.557) (xy -2.22 -0.647) (xy -2.155 -0.734)
+					(xy -2.076 -0.818) (xy -1.984 -0.899) (xy -1.88 -0.976) (xy -1.763 -1.049) (xy -1.636 -1.116) (xy -1.498 -1.179)
+					(xy -1.351 -1.236) (xy -1.195 -1.286) (xy -1.031 -1.331) (xy -0.861 -1.369) (xy -0.685 -1.399)
+					(xy -0.506 -1.423) (xy -0.323 -1.44)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.174 -1.294) (xy 1.428 -1.209) (xy 1.659 -1.108) (xy 1.86 -0.993) (xy 2.031 -0.866) (xy 2.166 -0.729)
+					(xy 2.264 -0.584) (xy 2.324 -0.434) (xy 2.344 -0.281)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.338 0.281) (xy -2.338 -0.281)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.344 0.281) (xy 2.344 -0.281)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.174 -0.726) (xy 1.174 -1.287)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.214 -0.889) (xy 0.214 -1.451)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Split_Washer_1_1")
+	)
+)

@@ -1,0 +1,126 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "Battery"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "BT"
+			(at 1.27 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Battery"
+			(at 1.27 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Battery or cell"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "mechanical"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Battery_0_1"
+			(polyline
+				(pts
+					(xy -5.285 5.08) (xy -5.741 4.831) (xy -6.152 4.11) (xy -6.478 2.986) (xy -6.687 1.57) (xy -6.76 0)
+					(xy -6.687 -1.57) (xy -6.478 -2.986) (xy -6.152 -4.11) (xy -5.741 -4.831) (xy -5.285 -5.08) (xy 7.005 -5.08)
+					(xy 7.005 -5.08) (xy 7.461 -4.831) (xy 7.872 -4.11) (xy 8.199 -2.986) (xy 8.408 -1.57) (xy 8.48 0)
+					(xy 8.408 1.57) (xy 8.199 2.986) (xy 7.872 4.11) (xy 7.461 4.831) (xy 7.005 5.08) (xy -5.285 5.08)
+					(xy -5.285 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(arc
+				(start 7.005 5.08)
+				(mid 5.531 0)
+				(end 7.005 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 7.661 1.393)
+				(end 9.3 -1.393)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(text "+"
+				(at 2.499 0 0)
+				(effects
+					(font
+						(size 2.87 2.87)
+					)
+				)
+			)
+			(text "-"
+				(at -4.465 0 0)
+				(effects
+					(font
+						(size 2.87 2.87)
+					)
+				)
+			)
+		)
+		(symbol "Battery_1_1")
+	)
+)

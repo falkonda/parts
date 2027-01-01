@@ -1,0 +1,291 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "SYM_EasterEgg_42x60mm"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(property "Reference" "SYM"
+			(at -0.11 60.279 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SYM_EasterEgg_42x60mm"
+			(at -0.11 1.487 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Symbol:EasterEgg_EWG1308-2013_ClassA"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Easter egg of 42x60mm"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "fun picture symbol"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "EasterEgg*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SYM_EasterEgg_42x60mm_0_1"
+			(polyline
+				(pts
+					(xy -0.11 59.009) (xy 2.934 58.582) (xy 5.945 57.313) (xy 8.883 55.241) (xy 11.698 52.429) (xy 14.324 48.962)
+					(xy 16.682 44.946) (xy 18.68 40.503) (xy 20.218 35.767) (xy 21.198 30.883) (xy 21.53 25.999) (xy 21.145 21.264)
+					(xy 20.004 16.82) (xy 18.101 12.804) (xy 15.475 9.338) (xy 12.205 6.526) (xy 8.41 4.454) (xy 4.246 3.185)
+					(xy -0.11 2.757) (xy -4.466 3.185) (xy -8.63 4.454) (xy -12.424 6.526) (xy -15.695 9.338) (xy -18.321 12.804)
+					(xy -20.224 16.82) (xy -21.365 21.264) (xy -21.75 25.999) (xy -21.417 30.883) (xy -20.438 35.767)
+					(xy -18.9 40.503) (xy -16.902 44.946) (xy -14.544 48.962) (xy -11.918 52.429) (xy -9.103 55.241)
+					(xy -6.165 57.313) (xy -3.154 58.582) (xy -0.11 59.009)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -10.121 54.322) (xy 9.902 54.322)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -18.912 40.472) (xy 18.692 40.472)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -21.257 31.949) (xy 21.037 31.949)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -20.932 19.164) (xy 20.713 19.164)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -19.126 31.949) (xy -15.504 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -15.717 31.949) (xy -12.095 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -12.308 31.949) (xy -8.686 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -8.899 31.949) (xy -5.276 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.489 31.949) (xy -1.867 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.08 31.949) (xy 1.542 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.329 31.949) (xy 4.951 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 4.738 31.949) (xy 8.361 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 8.147 31.949) (xy 11.77 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 11.557 31.949) (xy 15.179 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 14.966 31.949) (xy 18.588 40.472)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -18.221 27.687) (xy -13.693 23.426) (xy -9.166 27.687) (xy -4.638 23.426) (xy -0.11 27.687)
+					(xy 4.418 23.426) (xy 8.946 27.687) (xy 13.474 23.426) (xy 18.001 27.687)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SYM_EasterEgg_42x60mm_1_1")
+	)
+)

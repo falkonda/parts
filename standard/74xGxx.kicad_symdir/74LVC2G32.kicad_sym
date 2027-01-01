@@ -1,0 +1,270 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "74LVC2G32"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 1.27 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "74LVC2G32"
+			(at 1.27 -6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Two OR gates with 2 inputs"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "74LVC OR gate logic"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SSOP* VSSOP*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "74LVC2G32_1_1"
+			(polyline
+				(pts
+					(xy -8.763 -5.08) (xy -8.307 -4.309) (xy -7.927 -3.497) (xy -7.628 -2.652) (xy -7.413 -1.782) (xy -7.283 -0.895)
+					(xy -7.239 0) (xy -7.283 0.895) (xy -7.413 1.782) (xy -7.628 2.652) (xy -7.927 3.497) (xy -8.307 4.309)
+					(xy -8.763 5.08) (xy -3.503 5.08) (xy -2.462 5.009) (xy -1.435 4.83) (xy -0.431 4.546) (xy 0.537 4.16)
+					(xy 1.461 3.676) (xy 2.33 3.099) (xy 3.134 2.436) (xy 3.866 1.692) (xy 4.517 0.878) (xy 5.08 0)
+					(xy 4.517 -0.878) (xy 3.866 -1.692) (xy 3.134 -2.436) (xy 2.33 -3.099) (xy 1.461 -3.676) (xy 0.537 -4.16)
+					(xy -0.431 -4.546) (xy -1.435 -4.83) (xy -2.462 -5.009) (xy -3.503 -5.08) (xy -8.763 -5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin input line
+				(at -15.24 2.54 0)
+				(length 7.62)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -2.54 0)
+				(length 7.62)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 12.7 0 180)
+				(length 7.62)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "74LVC2G32_2_1"
+			(polyline
+				(pts
+					(xy -8.763 -5.08) (xy -8.307 -4.309) (xy -7.927 -3.497) (xy -7.628 -2.652) (xy -7.413 -1.782) (xy -7.283 -0.895)
+					(xy -7.239 0) (xy -7.283 0.895) (xy -7.413 1.782) (xy -7.628 2.652) (xy -7.927 3.497) (xy -8.307 4.309)
+					(xy -8.763 5.08) (xy -3.503 5.08) (xy -2.462 5.009) (xy -1.435 4.83) (xy -0.431 4.546) (xy 0.537 4.16)
+					(xy 1.461 3.676) (xy 2.33 3.099) (xy 3.134 2.436) (xy 3.866 1.692) (xy 4.517 0.878) (xy 5.08 0)
+					(xy 4.517 -0.878) (xy 3.866 -1.692) (xy 3.134 -2.436) (xy 2.33 -3.099) (xy 1.461 -3.676) (xy 0.537 -4.16)
+					(xy -0.431 -4.546) (xy -1.435 -4.83) (xy -2.462 -5.009) (xy -3.503 -5.08) (xy -8.763 -5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin output line
+				(at 12.7 0 180)
+				(length 7.62)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 2.54 0)
+				(length 7.62)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -2.54 0)
+				(length 7.62)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "74LVC2G32_3_1"
+			(rectangle
+				(start -5.08 5.08)
+				(end 5.08 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin power_in line
+				(at 0 -10.16 90)
+				(length 5.08)
+				(name "GND"
+					(effects
+						(font
+							(size 1.016 1.016)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 10.16 270)
+				(length 5.08)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.016 1.016)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+)

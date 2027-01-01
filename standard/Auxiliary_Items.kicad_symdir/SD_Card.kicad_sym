@@ -1,0 +1,203 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "SD_Card"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(property "Reference" "A"
+			(at -0.127 10.414 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SD_Card"
+			(at -0.127 -10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "SD card"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "microSD memory mechanical"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SD_Card_0_1"
+			(polyline
+				(pts
+					(xy -7.341 7.341) (xy -5.537 9.144) (xy 7.087 9.144) (xy 7.087 -8.89) (xy -7.341 -8.89) (xy -7.341 7.341)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.086 6.439) (xy -4.185 6.439) (xy -4.185 8.423) (xy -5.086 8.423) (xy -5.086 6.439)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.599 6.439) (xy -2.697 6.439) (xy -2.697 8.423) (xy -3.599 8.423) (xy -3.599 6.439)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.111 6.439) (xy -1.209 6.439) (xy -1.209 8.423) (xy -2.111 8.423) (xy -2.111 6.439)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.623 6.439) (xy 0.279 6.439) (xy 0.279 8.423) (xy -0.623 8.423) (xy -0.623 6.439)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.865 6.439) (xy 1.767 6.439) (xy 1.767 8.423) (xy 0.865 8.423) (xy 0.865 6.439)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.353 6.439) (xy 3.254 6.439) (xy 3.254 8.423) (xy 2.353 8.423) (xy 2.353 6.439)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.84 6.439) (xy 4.742 6.439) (xy 4.742 8.423) (xy 3.84 8.423) (xy 3.84 6.439)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 5.328 6.439) (xy 6.23 6.439) (xy 6.23 8.423) (xy 5.328 8.423) (xy 5.328 6.439)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -6.619 5.086) (xy -5.718 5.086) (xy -5.718 7.07) (xy -6.619 7.07) (xy -6.619 5.086)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.086 -0.775) (xy 4.832 -0.775) (xy 4.832 -7.087) (xy -5.086 -7.087) (xy -5.086 -0.775)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SD_Card_1_1")
+	)
+)

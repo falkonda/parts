@@ -1,0 +1,95 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "Logo_Open_Hardware_Small"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(property "Reference" "#SYM"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "Logo_Open_Hardware_Small"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mark of open hardware, small"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "OSHW gear logo picture symbol"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Logo_Open_Hardware_Small_0_1"
+			(polyline
+				(pts
+					(xy 2.629 -4.343) (xy 2.21 -3.207) (xy 2.719 -2.841) (xy 3.241 -2.319) (xy 3.607 -1.81) (xy 4.743 -2.229)
+					(xy 5.213 -1.095) (xy 4.113 -0.587) (xy 4.214 0.031) (xy 4.214 0.769) (xy 4.113 1.388) (xy 5.213 1.895)
+					(xy 4.743 3.029) (xy 3.607 2.61) (xy 3.241 3.119) (xy 2.719 3.641) (xy 2.21 4.007) (xy 2.629 5.144)
+					(xy 1.495 5.613) (xy 0.988 4.513) (xy 0.369 4.614) (xy -0.369 4.614) (xy -0.988 4.513) (xy -1.495 5.613)
+					(xy -2.629 5.144) (xy -2.21 4.007) (xy -2.719 3.641) (xy -3.241 3.119) (xy -3.607 2.61) (xy -4.743 3.029)
+					(xy -5.213 1.895) (xy -4.113 1.388) (xy -4.214 0.769) (xy -4.214 0.031) (xy -4.113 -0.587) (xy -5.213 -1.095)
+					(xy -4.743 -2.229) (xy -3.607 -1.81) (xy -3.241 -2.319) (xy -2.719 -2.841) (xy -2.21 -3.207) (xy -2.629 -4.343)
+					(xy -0.549 -0.958) (xy -0.897 -0.757) (xy -1.179 -0.469) (xy -1.371 -0.115) (xy -1.459 0.278) (xy -1.437 0.679)
+					(xy -1.307 1.06) (xy -1.078 1.391) (xy -0.767 1.647) (xy -0.399 1.809) (xy 0 1.864) (xy 0.399 1.809)
+					(xy 0.767 1.647) (xy 1.078 1.391) (xy 1.307 1.06) (xy 1.437 0.679) (xy 1.459 0.278) (xy 1.371 -0.115)
+					(xy 1.179 -0.469) (xy 0.897 -0.757) (xy 0.549 -0.958) (xy 2.629 -4.343)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "Logo_Open_Hardware_Small_1_1")
+	)
+)

@@ -1,0 +1,138 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "SYM_Magnet_Large"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(property "Reference" "#SYM"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "SYM_Magnet_Large"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mark: magnetic field, large"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "warning picture symbol"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SYM_Magnet_Large_0_1"
+			(polyline
+				(pts
+					(xy -5.08 -5.034) (xy 5.08 -5.034) (xy 0 3.764) (xy -5.08 -5.034)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 -5.034) (xy 5.08 -5.034) (xy 0 3.764) (xy -5.08 -5.034)
+				)
+				(stroke
+					(width 0.381)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.829 -2.596) (xy -1.783 -3.003) (xy -1.648 -3.389) (xy -1.43 -3.736) (xy -1.14 -4.026) (xy -0.793 -4.244)
+					(xy -0.407 -4.379) (xy 0 -4.425) (xy 0.407 -4.379) (xy 0.793 -4.244) (xy 1.14 -4.026) (xy 1.43 -3.736)
+					(xy 1.648 -3.389) (xy 1.783 -3.003) (xy 1.829 -2.596) (xy 1.829 -1.377) (xy 0.711 -1.377) (xy 0.711 -2.596)
+					(xy 0.676 -2.816) (xy 0.575 -3.014) (xy 0.418 -3.171) (xy 0.22 -3.272) (xy 0 -3.307) (xy -0.22 -3.272)
+					(xy -0.418 -3.171) (xy -0.575 -3.014) (xy -0.676 -2.816) (xy -0.711 -2.596) (xy -0.711 -1.377)
+					(xy -1.829 -1.377) (xy -1.829 -2.596)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.829 -1.377) (xy -0.711 -1.377) (xy -0.711 -0.666) (xy -1.829 -0.666) (xy -1.829 -1.377)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.711 -1.377) (xy 1.829 -1.377) (xy 1.829 -0.666) (xy 0.711 -0.666) (xy 0.711 -1.377)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "SYM_Magnet_Large_1_1")
+	)
+)

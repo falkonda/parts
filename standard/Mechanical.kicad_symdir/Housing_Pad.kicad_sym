@@ -1,0 +1,168 @@
+(kicad_symbol_lib
+	(version 20241209)
+	(generator "ecad")
+	(symbol "Housing_Pad"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "N"
+			(at -0.635 6.731 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Housing_Pad"
+			(at -3.81 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Housing that is connected"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "enclosure case shield mechanical"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Housing_Pad_0_1"
+			(polyline
+				(pts
+					(xy -5.08 -2.54) (xy 0.254 -2.54) (xy 3.81 1.016) (xy 3.81 5.461) (xy -1.524 5.461) (xy -5.08 1.905)
+					(xy -5.08 -2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.08 1.905) (xy 0.254 1.905) (xy 0.254 -2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 3.81 5.461)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -4.28 0.216) (xy -0.546 0.216) (xy -0.546 1.238) (xy -4.28 1.238) (xy -4.28 0.216)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.169 -1.206) (xy -3.246 -0.918) (xy -3.458 -0.706) (xy -3.746 -0.629) (xy -4.035 -0.706)
+					(xy -4.247 -0.918) (xy -4.324 -1.206) (xy -4.247 -1.495) (xy -4.035 -1.707) (xy -3.746 -1.784)
+					(xy -3.458 -1.707) (xy -3.246 -1.495) (xy -3.169 -1.206)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -0.502 -1.206) (xy -0.579 -0.918) (xy -0.791 -0.706) (xy -1.079 -0.629) (xy -1.368 -0.706)
+					(xy -1.58 -0.918) (xy -1.657 -1.206) (xy -1.58 -1.495) (xy -1.368 -1.707) (xy -1.079 -1.784) (xy -0.791 -1.707)
+					(xy -0.579 -1.495) (xy -0.502 -1.206)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "Housing_Pad_1_1"
+			(pin input line
+				(at -5.08 -5.08 90)
+				(length 2.54)
+				(name "PAD"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+)
