@@ -52,6 +52,8 @@ Maker_Name.3dshapes/PACKAGE.step
 The folder [standard](standard) is apart from these: screw holes, fiducials, pin headers, test points,
 resistors, capacitors, inductors, fuses, LEDs, diodes, transistor packages, DIP, SO, QFP, QFN and DFN chips, whose sizes come from standards.
 
+The folder [bodies](bodies) has the scripts that draw a detailed 3D model for each of them.
+
 ## Licence
 
 [CC-BY-SA 4.0 with an exception for designs](LICENSE.md), the same as KiCad's libraries. What you design with these
