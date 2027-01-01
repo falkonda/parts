@@ -1,0 +1,226 @@
+# Headers for cables: a housing with pins in it. Everything is drawn with the cable going up or to the front; `turn` then turns
+# the whole by 90, 180 or 270 degrees. area: [x0,y0,x1,y1] of the housing, pins: [x,y] of the contacts, s: thickness of a pin.
+
+def spin(at,turn):
+ if turn==90: return [[-p[1],p[0]]+p[2:] for p in at]
+ if turn==180: return [[-p[0],-p[1]]+p[2:] for p in at]
+ if turn==270: return [[p[1],-p[0]]+p[2:] for p in at]
+ return at
+
+def put(at,turn):
+ # Places for something that is drawn at the origin and turns with the rest.
+ return [[p[0],p[1],turn] for p in spin(at,turn)]
+
+def spread(pins):
+ xs=[p[0] for p in pins]
+ return [min(xs),max(xs)]
+
+def housing(x0,x1,v,l,style,t,pins,p,floor):
+ # Open at z=l, its side with the key at y=0, the other at y=v.
+ w=x1-x0
+ m=(x0+x1)/2
+ if style=="cells":
+  one=box([x0,0,0],[x1,v,l])
+  one.fillet(min(0.3,0.1*p),Z)
+  return one
+ one=box([x0,0,0],[x1,v,l])
+ one.fillet(min(0.25,0.3*t),Z)
+ te=max(t,0.3*((spread(pins)[0]-x0)))
+ te=min(te,spread(pins)[0]-x0-0.3*p)
+ te=max(te,0.12)
+ inner=box([x0+te,t,floor],[x1-te,v-t,l+1])
+ one-=inner
+ k=0.25*t
+ funnel=loft(rect(w-2*te,v-2*t),rect(w-2*te+2*k+0.4,v-2*t+2*k+0.4).at(z=k+0.2)).at(m,v/2,l-k)
+ one-=funnel
+ up=l-floor
+ if style=="xh":
+  # Two slots for the ribs of the plug, and a step at both ends.
+  for x in [x0+0.17*p+te+0.5,x1-0.17*p-te-0.5]: one-=box([x-0.5,-1,floor+0.25*up],[x+0.5,t+0.1,l+1])
+  for x in [x0,x1]: one-=box([x-te-0.1,0.42*v,floor+0.55*up],[x+te+0.1,0.42*v+0.25*v,l+1])
+ if style=="ph":
+  # The side with the key is cut out between its ends, and the ends have slots.
+  one-=box([x0+te+0.2*p,-1,floor+0.45*up],[x1-te-0.2*p,t+0.1,l+1])
+  for x in [x0,x1]: one-=box([x-te-0.1,0.36*v,floor+0.15*up],[x+te+0.1,0.36*v+0.24*v,l+1])
+ if style=="eh":
+  one-=box([x0+te+0.1,-1,floor+0.2*up],[x1-te-0.1,t+0.1,l+1])
+  for x in [x0,x1]: one-=box([x-te-0.1,0.5*v,floor+0.5*up],[x+te+0.1,0.5*v+0.2*v,l+1])
+ if style=="lock":
+  # Windows that the catches of the plug snap into.
+  e=min(0.9*p,0.16*w)
+  for x in [x0+te+0.15*p,x1-te-0.15*p-e]: one-=box([x,-1,floor+0.45*up],[x+e,t+0.1,floor+0.8*up])
+  for x in [x0,x1]: one-=box([x-te-0.1,0.55*v,floor+0.35*up],[x+te+0.1,0.55*v+0.18*v,l+1])
+ if style=="bridge":
+  # A bridge over the lever of the plug.
+  e=min(0.32*w,2.2*p)
+  one-=box([x0+te,-1,floor+0.55*up],[m-e-0.5*t,t+0.1,l+1])
+  one-=box([m+e+0.5*t,-1,floor+0.55*up],[x1-te,t+0.1,l+1])
+  one-=box([m-e+0.6*t,-1,floor+0.25*up],[m+e-0.6*t,t+0.1,floor+0.72*up])
+ if style=="open":
+  one-=box([x0+te,-1,floor],[x1-te,t+0.1,l+1])
+ return one
+
+def wall(x0,x1,v,l,t,pins,p,floor):
+ # A base, and behind the pins a wall with a catch for each two of them.
+ one=box([x0,0,0],[x1,v,floor])
+ one.chamfer(0.12*p,Z)
+ back=box([x0+0.1*p,v-t,0],[x1-0.1*p,v,l])
+ back+=poly([v-t+0.01,l-0.35*p],[v-t-0.22*p,l-0.35*p],[v-t+0.01,l]).on(YZ).extrude(x1-x0-0.2*p).at(x0+0.1*p,0,0)
+ n=len(pins)
+ xs=[q[0] for q in pins]
+ for i in range(n-1):
+  if i%2==1 or n==2:
+   x=(xs[i]+xs[i+1])/2
+   if n>2: back-=box([x-0.13*p,v-t-p,floor+0.15*p],[x+0.13*p,v+1,l+1])
+ return one+back
+
+def cells(one,x0,x1,v,l,pins,ys,p,floor):
+ # A hole for each contact of the plug, every other one with two corners cut, so that it fits only one way.
+ i=0
+ xs=[]
+ for q in pins:
+  known=False
+  for x in xs:
+   if abs(x-q[0])<0.1: known=True
+  if not known: xs+=[q[0]]
+ for x in xs:
+  for y in ys:
+   g=0.4*p
+   k=0.16*p
+   if i%2==0: hole=poly([-g,-g],[g,-g],[g,g-k],[g-k,g],[-g+k,g],[-g,g-k])
+   else: hole=rect(2*g,2*g)
+   one-=hole.extrude(l).at(x,y,floor)
+   i+=1
+ # The catch for the lever of the plug.
+ m=(x0+x1)/2
+ e=min(0.55*p,0.3*(x1-x0))
+ one+=poly([0.01,l-0.25*p],[-0.3*p,l-0.45*p],[-0.3*p,l-0.62*p],[0.01,l-0.62*p]).on(YZ).extrude(2*e).at(m-e,0,0)
+ return one
+
+def straight(s,z0,z1):
+ one=box([-s/2,-s/2,z0],[s/2,s/2,z1])
+ one.chamfer(0.27*s,top)
+ one.chamfer(0.27*s,bottom)
+ return one
+
+def pegs(at,turn,colour):
+ for q in at:
+  one=cylinder(0.47*q[2],1.7).at(z=-1.6)
+  one.chamfer(0.15*q[2],bottom)
+  paint(one,colour,at=put([q],turn))
+
+def nails(at,area,h,turn):
+ # Metal at both ends, soldered to the board: [x,y,w,d] of the pads.
+ for q in at:
+  side=1
+  if q[0]<(area[0]+area[2])/2: side=-1
+  edge=area[2]
+  if side<0: edge=area[0]
+  far=q[0]+side*(q[2]/2-0.12)
+  if side*(far-edge)<0.22: far=edge+side*0.22
+  l=0.84*q[3]
+  c=0.2
+  a=min(edge-side*0.05,edge+side*c)
+  b=max(edge-side*0.05,edge+side*c)
+  paint(box([a,q[1]-0.35*l,0],[b,q[1]+0.35*l,0.5*h])+box([min(edge,far),q[1]-l/2,0],[max(edge,far),q[1]+l/2,c]),"tin",at=put([[0,0]],turn))
+
+def feet(pads,y,to,b,z,turn):
+ # Flat ones on the surface: from the outer end of a pad to the housing, up, and in.
+ c=min(0.2,0.45*b)
+ z=max(z,2.8*c)
+ ys=[]
+ for q in pads:
+  known=False
+  for k in ys:
+   if abs(k-q[1])<0.1: known=True
+  if not known: ys+=[q[1]]
+ for k in ys:
+  end=1
+  if k<y: end=-1
+  some=[q for q in pads if abs(q[1]-k)<0.1]
+  if len(some)>0:
+   q=some[0]
+   tip=q[1]+end*(0.5*q[3]-0.15)
+   edge=to[0]
+   if end<0: edge=to[1]
+   if end*(tip-edge)>0.5:
+    line=path([0,tip,c/2],[0,edge+end*0.28,c/2],[0,edge+end*0.28-end*0.1,z],[0,edge-end*0.3,z],r=1.1*c)
+   else: line=path([0,tip,c/2],[0,tip-end*0.8*q[3],c/2])
+   one=line.extrude([b,0,0]).thicken(c,center=True).at(-b/2,0,0)
+   paint(one,"tin",at=put([[k[0],0] for k in some],turn))
+
+def upright(name,turn,area,pins,p,s,h,style,colour,tail=3.3,holes=[],metal=[],pads=[],t=0.9,key=-1,high=0,gold="tin"):
+ model(name)
+ v=area[3]-area[1]
+ floor=max(0.18*h,1.1*s+0.3)
+ if style=="wall": floor=0.28*h
+ if style=="wall": one=wall(area[0],area[2],v,h,t,pins,p,floor)
+ else:
+  one=housing(area[0],area[2],v,h,style,t,pins,p,floor)
+  if style=="cells":
+   ys=[]
+   for q in pins:
+    known=False
+    for y in ys:
+     if abs(y-(q[1]-area[1]))<0.1: known=True
+    if not known: ys+=[q[1]-area[1]]
+   if key>0: ys=[v-y for y in ys]
+   one=cells(one,area[0],area[2],v,h,pins,ys,p,floor)
+ if key>0: one=one.mirror(Y).at(0,v,0)
+ # Small feet keep it off the solder.
+ one=one.at(0,area[1],0)
+ paint(one,colour,at=put([[0,0]],turn))
+ up=0.78*h
+ if high>0: up=high
+ if len(pads)>0:
+  paint(straight(s,0.3*floor,up),gold,at=put(pins,turn))
+  feet(pads,pins[0][1],[area[3],area[1]],max(s*0.9,0.2),0.45*floor,turn)
+ else: paint(straight(s,-tail,up),gold,at=put(pins,turn))
+ nails(metal,area,h,turn)
+ pegs(holes,turn,colour)
+
+def lying(name,turn,area,pins,p,s,h,style,colour,tail=3.3,holes=[],metal=[],pads=[],t=0.9,key=1,gold="tin",rows=1):
+ # The cable leaves to the front. Behind the housing the pins bend down; its ends reach around them.
+ model(name)
+ ahead=max([q[1] for q in pins])
+ near=min([q[1] for q in pins])
+ end=area[3]
+ wings=False
+ if len(pads)==0 and near-0.75*s-0.35<area[3]:
+  end=near-0.75*s-0.35
+  wings=True
+ l=end-area[1]
+ floor=max(0.2*l,1.1*s+0.3)
+ if style=="wall": floor=0.3*l
+ pitch=p
+ zs=[h/2]
+ if rows==2: zs=[h/2-pitch/2,h/2+pitch/2]
+ if style=="wall": one=wall(area[0],area[2],h,l,t,pins,p,floor)
+ else:
+  one=housing(area[0],area[2],h,l,style,t,pins,p,floor)
+  if style=="cells":
+   ys=zs
+   if key>0: ys=[h-z for z in zs]
+   one=cells(one,area[0],area[2],h,l,pins,ys,p,floor)
+ if key>0: one=one.mirror(Y).at(0,h,0)
+ one=one.rotate(X,90).at(0,end,0)
+ if wings:
+  e=min(0.9*t,0.8*(spread(pins)[0]-area[0]-s/2))
+  if e>0.2:
+   for x in [area[0],area[2]-e]: one+=box([x,end-0.01,0],[x+e,area[3],0.62*h])
+ paint(one,colour,at=put([[0,0]],turn))
+ tip=area[1]+0.24*l
+ if len(pads)>0:
+  for z in zs: 
+   pin=box([-s/2,tip,z-s/2],[s/2,end-0.2,z+s/2])
+   pin.chamfer(0.27*s,front)
+   paint(pin,gold,at=put([[q[0],0] for q in pins],turn))
+  feet(pads,(area[1]+area[3])/2,[area[3],area[1]],max(s*0.9,0.2),0.3*h,turn)
+ else:
+  for q in pins:
+   z=zs[0]
+   if rows==2 and q[1]>(near+ahead)/2: z=zs[1]
+   one=path([0,q[1],-tail],[0,q[1],z],[0,tip,z],r=1.1*s).extrude([s,0,0]).thicken(s,center=True).at(-s/2,0,0)
+   paint(one,gold,at=put([[q[0],0]],turn))
+ nails(metal,area,h,turn)
+ pegs(holes,turn,colour)

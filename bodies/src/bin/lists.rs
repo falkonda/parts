@@ -6,12 +6,14 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 #[derive(Debug, Clone)]
-struct Pad { number: String, x: f64, y: f64, w: f64, h: f64 }
+struct Pad { number: String, x: f64, y: f64, w: f64, h: f64, drilled: bool }
 
 #[derive(Debug)]
 struct Footprint {
     name: String,
     pads: Vec<Pad>,
+    /// Without copper, for pegs: x, y and how wide.
+    holes: Vec<[f64; 3]>,
     /// Of the body, as the description has it: `4 x 4 mm`.
     size: Option<[f64; 2]>,
     /// The body as it is drawn: lower left and upper right corner, y to the back.
@@ -31,14 +33,15 @@ fn read(path: &Path) -> Option<Footprint> {
         let (at, size) = (numbers(p, "(at "), numbers(p, "(size "));
         let turned = at.get(2).is_some_and(|t| (t.rem_euclid(180.0) - 90.0).abs() < 1.0);
         let (w, h) = if turned { (size.get(1)?, size.first()?) } else { (size.first()?, size.get(1)?) };
-        Some(Pad { number: p.split('"').next()?.to_owned(), x: *at.first()?, y: -*at.get(1)?, w: *w, h: *h })
+        Some(Pad { number: p.split('"').next()?.to_owned(), x: *at.first()?, y: -*at.get(1)?, w: *w, h: *h, drilled: p.contains("(drill") })
     }).collect();
+    let holes = text.split("(pad \"").skip(1).filter(|p| p.contains("np_thru_hole")).filter_map(|p| { let (at, d) = (numbers(p, "(at "), numbers(p, "(drill ")); Some([*at.first()?, -*at.get(1)?, *d.first()?]) }).collect();
     let about = text.split("(descr \"").nth(1).and_then(|t| t.split('"').next()).unwrap_or("");
     let size = about.split(", ").find_map(|p| {
         let (x, y) = p.strip_suffix(" mm")?.split_once(" x ")?;
         Some([x.parse().ok()?, y.parse().ok()?])
     });
-    Some(Footprint { name: path.file_stem()?.to_str()?.to_owned(), pads, size, fab: drawn(&text) })
+    Some(Footprint { name: path.file_stem()?.to_str()?.to_owned(), pads, holes, size, fab: drawn(&text) })
 }
 
 /// Around what is drawn of the body.
@@ -722,7 +725,7 @@ fn thing(library: &str, f: &Footprint) -> Option<String> {
 fn grid(library: &str, f: &Footprint) -> Option<String> {
     let name = model_name(&f.name);
     let word = |w: &str| name.contains(w);
-    if word("LFCSP") { return nolead(library, &Footprint { name: f.name.replace("LFCSP-VQ", "VQFN").replace("LFCSP-WD", "WDFN").replace("LFCSP", "WQFN"), pads: f.pads.clone(), size: f.size, fab: f.fab }).map(|l| l.replacen(&l.split('"').nth(1).unwrap().to_owned(), &format!("{library}/{name}"), 1)); }
+    if word("LFCSP") { return nolead(library, &Footprint { name: f.name.replace("LFCSP-VQ", "VQFN").replace("LFCSP-WD", "WDFN").replace("LFCSP", "WQFN"), pads: f.pads.clone(), holes: vec![], size: f.size, fab: f.fab }).map(|l| l.replacen(&l.split('"').nth(1).unwrap().to_owned(), &format!("{library}/{name}"), 1)); }
     let [[x0, y0], [x1, y1]] = f.fab;
     let (w, d) = (x1 - x0, y1 - y0);
     let steps = |v: Vec<f64>| -> Vec<f64> { let mut v = v; v.sort_by(f64::total_cmp); v.dedup_by(|a, b| (*a - *b).abs() < 0.02); v };
@@ -764,6 +767,69 @@ fn leaded(library: &str, f: &Footprint) -> Option<String> {
     Some(format!("socket(\"{library}/{name}\",{nx},{ny},{},pins=[{}],x0={},y0={})\n", join(&[w, d, x1 - x0, y1 - y0, 8.6]), pins.join(","), short(x), short(y)))
 }
 
+/// Headers for cables: words of the name, how the housing looks, the pin, heights with the cable going up and along, the
+/// colour and the wall.
+struct Header { word: &'static str, style: &'static str, pin: f64, up: f64, flat: f64, colour: &'static str, wall: f64 }
+const fn header(word: &'static str, style: &'static str, [pin, up, flat, wall]: [f64; 4], colour: &'static str) -> Header { Header { word, style, pin, up, flat, colour, wall } }
+const HEADERS: &[Header] = &[
+    header("JST_XH", "xh", [0.64, 7.0, 6.1, 0.85], "nylon"), header("JST_EH", "eh", [0.64, 6.0, 4.1, 0.6], "nylon"),
+    header("JST_PHD", "lock", [0.5, 7.4, 6.5, 0.6], "nylon"), header("JST_PH", "ph", [0.5, 6.0, 4.8, 0.6], "nylon"),
+    header("JST_PUD", "bridge", [0.5, 10.3, 8.3, 0.8], "nylon"), header("JST_GH", "lock", [0.25, 4.05, 4.25, 0.4], "nylon"),
+    header("JST_SHL", "lock", [0.2, 2.0, 2.0, 0.28], "nylon"), header("JST_SH", "lock", [0.2, 4.25, 2.95, 0.3], "nylon"), header("JST_SUR", "ph", [0.18, 2.6, 2.0, 0.25], "nylon"),
+    header("VH-FB", "bridge", [1.14, 9.4, 9.4, 0.9], "nylon"), header("JST_VH", "wall", [1.14, 9.4, 8.5, 1.2], "nylon"),
+    header("JST_XA", "bridge", [0.64, 8.2, 6.4, 0.8], "nylon"), header("JST_ZE", "bridge", [0.5, 7.6, 5.8, 0.6], "nylon"), header("JST_ZH", "ph", [0.5, 4.5, 3.5, 0.5], "nylon"),
+    header("CLIK-Mate", "bridge", [0.4, 5.6, 5.1, 0.5], "nylon"), header("DuraClik", "bridge", [0.5, 6.2, 6.2, 0.7], "nylon"), header("KK-396", "wall", [1.14, 11.9, 9.0, 1.3], "nylon"),
+    header("Mega-Fit", "cells", [1.3, 14.8, 12.6, 1.0], "black_plastic"), header("Micro-Fit", "cells", [0.64, 9.9, 6.9, 0.8], "black_plastic"), header("Nano-Fit", "cells", [0.6, 10.4, 6.0, 0.7], "black_plastic"),
+    header("Micro-Latch", "ph", [0.5, 6.0, 4.5, 0.55], "nylon"), header("MicroClasp", "bridge", [0.5, 7.0, 6.7, 0.7], "nylon"), header("Pico-Clasp", "lock", [0.2, 4.25, 3.0, 0.3], "nylon"),
+    header("PicoBlade", "ph", [0.32, 4.2, 3.2, 0.42], "nylon"), header("Molex_SL", "open", [0.64, 10.2, 6.6, 1.0], "black_plastic"), header("SPOX", "eh", [0.64, 6.9, 4.9, 0.8], "nylon"),
+];
+
+fn cable(library: &str, f: &Footprint) -> Option<String> {
+    let name = model_name(&f.name);
+    let kind = HEADERS.iter().find(|h| name.contains(h.word))?;
+    let p = pitch(&name)?;
+    let lies = name.contains("Horizontal");
+    let (x0, y0, x1, y1) = (f.fab[0][0], f.fab[0][1], f.fab[1][0], f.fab[1][1]);
+    let contacts: Vec<&Pad> = f.pads.iter().filter(|p| p.number.parse::<u32>().is_ok()).collect();
+    let (xs, ys) = (span(contacts.iter().map(|p| p.x)), span(contacts.iter().map(|p| p.y)));
+    let on_end = name.contains("Nano-Fit");
+    // Where the cable leaves: at the side that the contacts are farthest from.
+    let away = [ys[0] - y0, x1 - xs[1], y1 - ys[1], xs[0] - x0];
+    let turn = if lies { if on_end { 1 } else if away[0] >= away[2] { 0 } else { 2 } } else if on_end { 1 } else { 0 };
+    let back = |x: f64, y: f64| match turn { 1 => (y, -x), 2 => (-x, -y), 3 => (-y, x), _ => (x, y) };
+    let (a, b) = (back(x0, y0), back(x1, y1));
+    let area = [a.0.min(b.0), a.1.min(b.1), a.0.max(b.0), a.1.max(b.1)];
+    let is_smd = name.contains("-1MP") || name.contains("43045-0415") || contacts.iter().all(|c| !c.drilled);
+    let flat = |c: &Pad| { let (x, y) = back(c.x, c.y); let (w, h) = if turn % 2 == 1 { (c.h, c.w) } else { (c.w, c.h) }; [x, y, w, h] };
+    let list = |v: Vec<Vec<f64>>| format!("[{}]", v.iter().map(|q| format!("[{}]", join(q))).collect::<Vec<_>>().join(","));
+    let spots: Vec<[f64; 4]> = contacts.iter().map(|c| flat(c)).collect();
+    let rows = if spots.iter().any(|s| (s[1] - spots[0][1]).abs() > 0.5) { 2 } else { 1 };
+    // Seen from above, contacts on the surface stand in the middle of the housing, those of two rows a pitch apart.
+    let middle = (area[1] + area[3]) / 2.0;
+    let pins: Vec<Vec<f64>> = spots.iter().map(|s| vec![s[0], if !is_smd || (lies && !is_smd) { s[1] } else if rows == 2 { middle + if s[1] > middle { p / 2.0 } else { -p / 2.0 } } else { middle + 0.08 * (area[3] - area[1]) }]).collect();
+    let (low, high) = (area[1], area[3]);
+    let mean = spots.iter().map(|s| s[1]).sum::<f64>() / spots.len() as f64;
+    // Plugs have their key at the side where there is more room.
+    let key = if lies { 1 } else if mean - low >= high - mean { -1 } else { 1 };
+    let mut pitch_of = p;
+    if on_end { pitch_of = 2.5; }
+    let one_row = lies && rows == 1 && matches!(kind.word, "Micro-Fit" | "Nano-Fit");
+    let mut h = if lies { kind.flat } else { kind.up };
+    if one_row { h = 0.66 * h; }
+    if name.contains("PH-SM4") { h = if lies { 5.5 } else { 6.5 }; }
+    let mut line = format!("{}(\"{library}/{name}\",{},[{}],{},{},\"{}\",\"{}\",t={}", if lies { "lying" } else { "upright" }, turn * 90, join(&area), list(pins), join(&[pitch_of, kind.pin, h]), kind.style, kind.colour, short(kind.wall));
+    if is_smd { line += &format!(",pads={}", list(spots.iter().map(|s| s.to_vec()).collect())); }
+    let metal: Vec<Vec<f64>> = f.pads.iter().filter(|p| p.number == "MP").map(|c| flat(c).to_vec()).collect();
+    if !metal.is_empty() { line += &format!(",metal={}", list(metal)); }
+    let holes: Vec<Vec<f64>> = f.holes.iter().map(|q| { let (x, y) = back(q[0], q[1]); vec![x, y, q[2]] }).collect();
+    if !holes.is_empty() { line += &format!(",holes={}", list(holes)); }
+    if key != if lies { 1 } else { -1 } { line += &format!(",key={key}"); }
+    if lies && rows == 2 { line += ",rows=2"; }
+    Some(line + ")\n")
+}
+
+fn span(v: impl Iterator<Item = f64>) -> [f64; 2] { v.fold([f64::MAX, f64::MIN], |a, x| [a[0].min(x), a[1].max(x)]) }
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [standard, kern] = &args[..] else { return Err("lists STANDARD KERN".into()) };
@@ -773,7 +839,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     const PINS: &str = "from header import header, header_lying, header_smd, socket, socket_lying, socket_smd\n";
     const CHIP: &str = "from chip import resistor, capacitor, led, moulded\nfrom can import can\n";
     const THINGS: &str = "from things import relay, converter, buzzer, trimmer, slider, cell_clip, cell_ring, smd_box\n";
-    let libraries: &[(&str, &str, Maker)] = &[("Package_BGA", "from bga import sawn, moulded, lidded, bare, wafer\n", grid), ("Package_CSP", "from bga import sawn, moulded, lidded, bare, wafer\nfrom nolead import nolead\n", grid), ("Package_LCC", "from lcc import plcc, socket\n", leaded),
+    let libraries: &[(&str, &str, Maker)] = &[("Connector_JST", "from cable import upright, lying\n", cable), ("Connector_Molex", "from cable import upright, lying\n", cable),
+        ("Package_BGA", "from bga import sawn, moulded, lidded, bare, wafer\n", grid), ("Package_CSP", "from bga import sawn, moulded, lidded, bare, wafer\nfrom nolead import nolead\n", grid), ("Package_LCC", "from lcc import plcc, socket\n", leaded),
         ("Package_SO", "from gull import gull\nfrom jay import jay\n", gull), ("Package_QFP", GULL, gull),
         ("Package_DFN_QFN", FLAT, nolead), ("Package_SON", FLAT, nolead), ("Resistor_SMD", CHIP, chip), ("Capacitor_SMD", CHIP, chip),
         ("Capacitor_Tantalum_SMD", CHIP, chip), ("Inductor_SMD", "from chip import capacitor\nfrom coil import pressed, drum, shielded, air, wound\n", coil), ("LED_SMD", CHIP, chip), ("Diode_SMD", CHIP, chip), ("Fuse", CHIP, chip), ("Package_DIP", "from dip import dip, dip_socket, cerdip\n", dual),
