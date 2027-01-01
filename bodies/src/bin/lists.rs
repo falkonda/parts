@@ -590,7 +590,7 @@ fn quartz(library: &str, f: &Footprint) -> Option<String> {
     if name.contains("_HC") {
         // Width, depth, height, thickness of the wire.
         let (p, [w, d, h, wire]) = if name.contains("HC49-4H") { (4.88, [11.05, 4.65, 3.5, 0.43]) } else if name.contains("HC49") { (4.88, [11.05, 4.65, 13.46, 0.43]) }
-            else if name.contains("HC50") { (4.88, [11.05, 4.65, 13.46, 0.8]) } else { (3.76, [7.9, 3.2, between(name, "-", "mm").unwrap_or(8.0), 0.43]) };
+            else if name.contains("HC50") { (4.88, [11.05, 4.65, 13.46, 0.8]) } else if name.contains("HC51") { (12.34, [18.4, 9.3, 19.7, 1.0]) } else { (3.76, [7.9, 3.2, between(name, "-", "mm").unwrap_or(8.0), 0.43]) };
         let way = if name.contains("Horizontal") { format!("\"lie\",gap={}", short(-low[1] - h)) } else if name.contains("3Pin") { "\"up\",pins=3".into() } else { "\"up\"".into() };
         return Some(format!("hc(\"{full}\",{},{way})\n", join(&[p, w, d, h, wire])));
     }
@@ -639,9 +639,11 @@ fn switch(library: &str, f: &Footprint) -> Option<String> {
         let pitch = between(name, "_P", "mm").or_else(|| name.split("_P").last()?.split("mm").next()?.parse().ok())?;
         let sizes = f.size.unwrap_or([w, d]);
         let piano = name.contains("Piano");
-        let h = if pitch < 1.1 { 1.3 } else if pitch < 2.0 { 1.6 } else if name.contains("LowProfile") || name.contains("A6S") { 2.6 } else if piano { 5.5 } else { 3.8 };
+        let h = if pitch < 1.1 { 1.3 } else if name.contains("CHS") { 2.5 } else if pitch < 2.0 { 1.6 } else if name.contains("LowProfile") || name.contains("A6S") { 3.1 } else if piano { 7.9 } else { 5.8 };
+        // The buttons of CTS 206 stand 0.89 mm out.
+        let out = if h == 5.8 { ",out=0.89" } else { "" };
         let colour = if name.contains("Copal") || name.contains("A6H") || name.contains("A6S") { ",colour=\"black_plastic\"" } else if name.contains("LowProfile") { ",colour=\"blue_plastic\"" } else { "" };
-        return Some(format!("dips(\"{full}\",{},{n},{},{feet},{}{end}{}{colour})\n", join(&[x, y]), join(&[pitch, if piano { sizes[0] - 1.1 } else { w }, d, h]), short(0.2 * pitch), if piano { ",piano=True" } else { "" }));
+        return Some(format!("dips(\"{full}\",{},{n},{},{feet},{}{end}{}{colour}{out})\n", join(&[x, y]), join(&[pitch, if piano { sizes[0] - 1.1 } else { w }, d, h]), short(0.2 * pitch), if piano { ",piano=True" } else { "" }));
     }
     let pegs: Vec<String> = f.pads.iter().filter(|p| p.number.is_empty()).map(|p| format!("[{}]", join(&[p.x, p.y, p.w]))).collect();
     let pegs = if pegs.is_empty() { String::new() } else { format!(",pegs=[{}]", pegs.join(",")) };
@@ -844,11 +846,11 @@ fn phoenix(library: &str, f: &Footprint) -> Option<String> {
     if has("SPT_") {
         let big = has("SPT_5");
         let pins: Vec<String> = f.pads.iter().filter(|p| !p.number.is_empty()).map(|p| format!("[{}]", join(&[p.x, p.y]))).collect();
-        let (h, up) = match (has("_Vertical"), big) { (false, false) => (if has("SPT_1.5") { 8.35 } else { 10.0 }, ""), (true, false) => (15.0, ",up=True"), (false, true) => (15.7, ""), (true, true) => (23.2, ",up=True") };
-        return Some(format!("spring({path},{n},{},{area},{},[{}],{},{}{up})\n", short(p), short(h), pins.join(","), short(if big { 1.5 } else { 0.9 }), short(3.5)));
+        let (h, up) = match (has("_Vertical"), big) { (false, false) => (13.5, ""), (true, false) => (15.0, ",up=True"), (false, true) => (19.6, ""), (true, true) => (23.2, ",up=True") };
+        return Some(format!("spring({path},{n},{},{area},{},[{}],{},{}{up})\n", short(p), short(h), pins.join(","), short(if big { 1.5 } else { 0.8 }), short(if big { 4.6 } else { 2.5 })));
     }
     if has("TerminalBlock") {
-        let (h, s, tail) = if has("MKDS-1,5") { (10.0, 0.9, 3.5) } else if has("MKDS-3") { (14.2, 0.9, 4.0) } else if has("MKDS-1-") { (10.0, 0.7, 3.5) } else if has("MPT") { (8.45, 0.6, 3.5) } else if has("3.5-H") { (8.6, 0.8, 3.5) } else { (10.4, 0.9, 3.5) };
+        let (h, s, tail) = if has("MKDS-1,5") { (13.8, 0.9, 3.5) } else if has("MKDS-3") { (18.0, 0.9, 3.5) } else if has("MKDS-1-") { (8.5, 0.7, 3.5) } else if has("MPT") { (8.45, 0.6, 3.5) } else if has("3.5-H") { (8.6, 0.8, 3.5) } else { (10.4, 0.9, 3.5) };
         return Some(format!("clamp({path},{n},{},{area},{},{})\n", join(&[p, s]), short(h), join(&[tail, 0.0])));
     }
     // The plug of MC is 7.25 mm high, its header 9.2 mm deep; of MSTB 8.6 and 12 mm.

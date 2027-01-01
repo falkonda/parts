@@ -69,7 +69,8 @@ def push_side(name,xc,w,y0,y1,yb,h,bw,bh,feet,lw,hole=False,stuff="black_plastic
  paint([l.at(xc,0,0) for l in legs_out(local,w,lw,0.035*w,0.3*h,hole)],"tin")
 
 # DIP switches. n positions from the back to the front, p: pitch, w,d: body across and along. slide: length of an opening.
-def dips(name,xc,yc,n,p,w,d,h,feet,lw,hole=False,piano=False,colour="red_plastic"):
+def dips(name,xc,yc,n,p,w,d,h,feet,lw,hole=False,piano=False,colour="red_plastic",out=0):
+ # out: how far the buttons stand out.
  model(name)
  body=box([-w/2,-d/2,0.1],[w/2,d/2,h])
  body.chamfer(0.04*w,top)
@@ -87,7 +88,7 @@ def dips(name,xc,yc,n,p,w,d,h,feet,lw,hole=False,piano=False,colour="red_plastic
   else:
    cuts+=[box([-sl/2,y-sw/2,h-0.3*w if w<6 else h-1.3],[sl/2,y+sw/2,h+1])]
    s=0.3*sl
-   k=box([-sl/2+0.03*w,y-sw/2+0.04*p,0.55*h],[-sl/2+0.03*w+0.42*sl,y+sw/2-0.04*p,h-0.02*h])
+   k=box([-sl/2+0.03*w,y-sw/2+0.04*p,0.55*h],[-sl/2+0.03*w+0.42*sl,y+sw/2-0.04*p,h-0.02*h+out])
    k.fillet(0.04*p,top)
    knobs+=[k]
  body-=cuts
