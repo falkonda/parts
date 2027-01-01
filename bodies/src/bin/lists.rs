@@ -830,6 +830,35 @@ fn cable(library: &str, f: &Footprint) -> Option<String> {
 
 fn span(v: impl Iterator<Item = f64>) -> [f64; 2] { v.fold([f64::MAX, f64::MIN], |a, x| [a[0].min(x), a[1].max(x)]) }
 
+/// Phoenix Contact: headers for plugs, and terminals. Heights are those of the series.
+fn phoenix(library: &str, f: &Footprint) -> Option<String> {
+    let name = model_name(&f.name);
+    let p = pitch(&name)?;
+    let has = |w: &str| name.contains(w);
+    let [[x0, y0], [x1, y1]] = f.fab;
+    let n = f.pads.iter().filter_map(|p| p.number.parse::<usize>().ok()).max()?;
+    let area = format!("[{}]", join(&[x0, y0, x1, y1]));
+    let path = format!("\"{library}/{name}\"");
+    if has("SPT_") {
+        let big = has("SPT_5");
+        let pins: Vec<String> = f.pads.iter().filter(|p| !p.number.is_empty()).map(|p| format!("[{}]", join(&[p.x, p.y]))).collect();
+        let (h, up) = match (has("_Vertical"), big) { (false, false) => (if has("SPT_1.5") { 8.35 } else { 10.0 }, ""), (true, false) => (15.0, ",up=True"), (false, true) => (15.7, ""), (true, true) => (23.2, ",up=True") };
+        return Some(format!("spring({path},{n},{},{area},{},[{}],{},{}{up})\n", short(p), short(h), pins.join(","), short(if big { 1.5 } else { 0.9 }), short(3.5)));
+    }
+    if has("TerminalBlock") {
+        let (h, s, tail) = if has("MKDS-1,5") { (10.0, 0.9, 3.5) } else if has("MKDS-3") { (14.2, 0.9, 4.0) } else if has("MKDS-1-") { (10.0, 0.7, 3.5) } else if has("MPT") { (8.45, 0.6, 3.5) } else if has("3.5-H") { (8.6, 0.8, 3.5) } else { (10.4, 0.9, 3.5) };
+        return Some(format!("clamp({path},{n},{},{area},{},{})\n", join(&[p, s]), short(h), join(&[tail, 0.0])));
+    }
+    // The plug of MC is 7.25 mm high, its header 9.2 mm deep; of MSTB 8.6 and 12 mm.
+    let small = has("_MC_") || has("_MCV_");
+    let (s, t, tail) = if small { (0.8, 0.8, 3.4) } else { (1.0, 1.0, 3.9) };
+    let flange = has("-GF");
+    // Without flanges the end is a wall, with them a block as wide as its nut.
+    let e = if flange { if small { 2.1 } else { 2.9 } } else { (-x0 - t).max(0.35 * p) }.min(-x0 - 0.5);
+    let (word, h) = if has("_Vertical") { ("plug_up", if small { 9.2 } else { 12.0 }) } else { ("plug_lying", if small { 7.25 } else { 8.6 }) };
+    Some(format!("{word}({path},{n},{},{area},{}{})\n", join(&[p, s]), join(&[h, t, e, tail]), if flange { ",flange=True" } else { "" }))
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [standard, kern] = &args[..] else { return Err("lists STANDARD KERN".into()) };
@@ -839,7 +868,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     const PINS: &str = "from header import header, header_lying, header_smd, socket, socket_lying, socket_smd\n";
     const CHIP: &str = "from chip import resistor, capacitor, led, moulded\nfrom can import can\n";
     const THINGS: &str = "from things import relay, converter, buzzer, trimmer, slider, cell_clip, cell_ring, smd_box\n";
-    let libraries: &[(&str, &str, Maker)] = &[("Connector_JST", "from cable import upright, lying\n", cable), ("Connector_Molex", "from cable import upright, lying\n", cable),
+    let libraries: &[(&str, &str, Maker)] = &[("Connector_Phoenix_MC", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_MC_HighVoltage", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_MSTB", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_GMSTB", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("Connector_Phoenix_SPT", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), ("TerminalBlock_Phoenix", "from phoenix import plug_up, plug_lying, clamp, spring\n", phoenix), 
+        ("Connector_JST", "from cable import upright, lying\n", cable), ("Connector_Molex", "from cable import upright, lying\n", cable),
         ("Package_BGA", "from bga import sawn, moulded, lidded, bare, wafer\n", grid), ("Package_CSP", "from bga import sawn, moulded, lidded, bare, wafer\nfrom nolead import nolead\n", grid), ("Package_LCC", "from lcc import plcc, socket\n", leaded),
         ("Package_SO", "from gull import gull\nfrom jay import jay\n", gull), ("Package_QFP", GULL, gull),
         ("Package_DFN_QFN", FLAT, nolead), ("Package_SON", FLAT, nolead), ("Resistor_SMD", CHIP, chip), ("Capacitor_SMD", CHIP, chip),
