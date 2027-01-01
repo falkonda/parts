@@ -1,7 +1,7 @@
 //! `bodies OUT SCRIPT.kern [NAME]`: runs a script of `kern/` and writes its models as `OUT/LIBRARY.3dshapes/NAME.step`.
 //!
 //! A script has two words more than PartScript: `model("LIBRARY/NAME")` starts a model, and `paint(body, "tin")` puts a
-//! body or a list of them into it. With `NAME`, only models are written whose name holds that text.
+//! body or a list of them into it, once or at the places `at=[[x,y],[x,y,turn]]`. With `NAME`, only models are written whose name holds that text.
 mod material;
 mod step;
 
@@ -10,14 +10,17 @@ use kern_script::world::{Call, Datum, Given, Refusal, Thing};
 use kern_script::{Limits, Options, Runner, Words, World};
 use material::{MATERIALS, Material};
 use occt_topo::{Explorer, ShapeEnum};
+use step::{Group, Place};
 use rayon::prelude::*;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock};
 
-static WORDS: LazyLock<Words> = LazyLock::new(|| Words::new(&[], "\nmodel(name:str) +none\npaint(what:body|list,material:str) +none\n"));
+static WORDS: LazyLock<Words> = LazyLock::new(|| Words::new(&[], "\nmodel(name:str) +none\npaint(what:body|list,material:str,at:list=) +none\n"));
 
-struct Model { name: String, bodies: Vec<(Given, &'static Material)> }
+struct Painted { body: Given, material: &'static Material, places: Vec<Place> }
+
+struct Model { name: String, bodies: Vec<Painted> }
 
 /// `only`: text in the names of the models that are wanted.
 struct Shop { models: Vec<Model>, only: String }
@@ -50,7 +53,16 @@ impl World for Shop {
         let model = self.models.last_mut().ok_or(("there is no model yet".to_string(), "write model(\"LIBRARY/NAME\") first".to_string()))?;
         let mut found = vec![];
         all(c.take("what").unwrap_or(Datum::None), &mut found)?;
-        if model.name.contains(&self.only) { model.bodies.extend(found.into_iter().map(|g| (g, m))); }
+        let mut places = vec![];
+        if let Some(Datum::List(l)) = c.take("at") {
+            for p in l {
+                let Datum::List(p) = p else { return Err(("`at` is a list of places".into(), "write [[x,y],[x,y,turn]]".into())) };
+                let n: Vec<f64> = p.iter().filter_map(|n| if let Datum::Num(n) = n { Some(*n) } else { None }).collect();
+                places.push([n.first().copied().unwrap_or(0.0), n.get(1).copied().unwrap_or(0.0), n.get(2).copied().unwrap_or(0.0)]);
+            }
+            if places.is_empty() { return Ok(Datum::None); }
+        }
+        if model.name.contains(&self.only) { model.bodies.extend(found.into_iter().map(|body| Painted { body, material: m, places: places.clone() })); }
         Ok(Datum::None)
     }
     fn show(&mut self, _: Thing, _: bool) -> String { String::new() }
@@ -67,26 +79,25 @@ fn inputs(script: &Path) -> BTreeMap<String, Arc<[u8]>> {
 
 fn write(m: &Model, given: &BTreeMap<u32, Arc<Vec<Body>>>, out: &Path) -> Result<String, String> {
     let (library, name) = m.name.split_once('/').expect("checked when it was made");
-    let (mut shapes, mut each) = (vec![], vec![]);
-    for (g, material) in &m.bodies {
-        for b in given.get(&g.id).ok_or("a body is missing")?.iter() {
+    // What stands at the same places is one thing.
+    let mut groups: Vec<Group> = vec![];
+    for p in &m.bodies {
+        let i = groups.iter().position(|g| g.places == p.places).unwrap_or_else(|| {
+            groups.push(Group { name: if p.places.is_empty() { "body" } else { "contact" }, solids: vec![], places: p.places.clone() });
+            groups.len() - 1
+        });
+        for b in given.get(&p.body.id).ok_or("a body is missing")?.iter() {
             let mut solids = Explorer::find(&b.shape, ShapeEnum::Solid);
-            while solids.more() { shapes.push(solids.current().clone()); each.push(*material); solids.next(); }
+            while solids.more() { groups[i].solids.push((solids.current().clone(), p.material)); solids.next(); }
         }
     }
-    let whole = compound(shapes)?;
-    let file = step::paint(&occt_io::write_step(&whole, name).map_err(|e| e.to_string())?, &each)?;
+    let file = step::write(name, &groups)?;
+    let count: usize = groups.iter().map(|g| g.solids.len() * g.places.len().max(1)).sum();
     let folder = out.join(format!("{library}.3dshapes"));
     std::fs::create_dir_all(&folder).map_err(|e| e.to_string())?;
     let path = folder.join(format!("{name}.step"));
     std::fs::write(&path, &file).map_err(|e| e.to_string())?;
-    Ok(format!("{}: {} solids, {} kB", m.name, each.len(), file.len() / 1000))
-}
-
-fn compound(shapes: Vec<occt_topo::Shape>) -> Result<occt_topo::Shape, String> {
-    let c = occt_topo::Builder.make_compound();
-    for s in &shapes { occt_topo::Builder.add(c.as_shape(), s).map_err(|e| e.to_string())?; }
-    Ok(c.into_shape())
+    Ok(format!("{}: {} solids, {} kB", m.name, count, file.len() / 1000))
 }
 
 fn main() -> Result<(), String> {

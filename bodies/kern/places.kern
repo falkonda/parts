@@ -1,0 +1,19 @@
+# Places of contacts around a part, counted against the clock from the top left, without those in `gaps`.
+# A contact is drawn for the left side. nx: along the back and the front, ny: along the left and the right side.
+
+def around(nx,ny,pitch,w,d,gaps):
+ out=[]
+ k=(d-w)/2
+ number=0
+ for side in range(4):
+  n=ny
+  if side%2==1: n=nx
+  for i in range(n):
+   number+=1
+   if not number in gaps:
+    t=((n-1)/2-i)*pitch
+    if side==0: out+=[[0,t,0]]
+    if side==1: out+=[[-t,-k,90]]
+    if side==2: out+=[[0,-t,180]]
+    if side==3: out+=[[t,k,270]]
+ return out
