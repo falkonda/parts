@@ -1,25 +1,13 @@
-from gull import gull
-from flat import flat, sot89
-from tab import tab
-from can import can
-from melf import melf
-from array import array
-from chip import moulded
-gull("Package_TO_SOT_SMD/SOT-23",0,3,0.95,1.3,2.9,2.4,1.05,0.05,0.42,0.13,0.35,gaps=[2,4,6],dot=False)
-gull("Package_TO_SOT_SMD/SOT-23-5",0,3,0.95,1.6,2.9,2.8,1.2,0.07,0.4,0.15,0.45,gaps=[5])
-gull("Package_TO_SOT_SMD/SOT-143",0,2,1.9,1.3,2.9,2.4,1.0,0.05,0.43,0.13,0.35,gaps=[1],dot=False,more=[[0.83,0,0.75,0]])
-gull("Package_TO_SOT_SMD/SOT-223",0,3,2.3,3.5,6.5,7.0,1.65,0.06,0.7,0.28,0.95,gaps=[4,5,6],dot=False,more=[[3.0,0,0,180]])
-gull("Diode_SMD/D_SOD-123",0,1,1,2.7,1.55,3.65,1.15,0.05,0.55,0.12,0.4,dot=False,band=0.4)
-flat("Package_TO_SOT_SMD/SOT-563",0,3,0.5,1.2,1.6,1.6,0.55,0.22,0.13)
-flat("Diode_SMD/D_SMF",0,1,1,2.7,1.8,3.7,0.98,1.0,0.17,band=0.4,dot=False)
-sot89("Package_TO_SOT_SMD/SOT-89-3")
-tab("Package_TO_SOT_SMD/TO-252-2",[2.286,-2.286],[0],-2.9,3.2,6.6,2.3,-5.7,1.5,0.76,0.5,4.3,5.33,0.5,1.0)
-tab("Package_TO_SOT_SMD/TO-263-2",[2.54,-2.54],[0],-4.2,4.85,10.2,4.45,-9.05,2.3,0.81,0.45,6.15,8.5,1.27,2.5)
-can("Capacitor_SMD/CP_Elec_6.3x5.4",6.3,5.4)
-can("Capacitor_SMD/C_Elec_8x6.2",8,6.2,False)
-melf("Resistor_SMD/R_MELF_MMB-0207",5.8,2.2,1.0,"green_glaze")
-melf("Diode_SMD/D_MELF",5.0,2.5,0.5,"glass",0.4)
-array("Resistor_SMD/R_Array_Convex_4x0603",4,0.8,1.6,3.2,0.5,0.45,0.3)
-array("Resistor_SMD/R_Array_Concave_4x0603",4,0.8,1.6,3.2,0.5,0.4,0.3,False)
-moulded("Diode_SMD/D_SMA",5.1,2.6,2.2,1.1,1.45,t=0.2,stuff="epoxy",notch=False,band=0.5)
-moulded("Diode_SMD/D_SMC",7.9,5.9,2.3,1.1,3.0,t=0.2,stuff="epoxy",notch=False,band=0.8)
+from header import header, header_lying, header_smd, socket, socket_lying, socket_smd
+from dip import dip, dip_socket, cerdip
+header("Connector_PinHeader_2.54mm/PinHeader_2x05_P2.54mm_Vertical",2,5,2.54,0.64,5.08,2.54,6,3)
+header_lying("Connector_PinHeader_2.54mm/PinHeader_2x04_P2.54mm_Horizontal",2,4,2.54,0.64,1.5,2.54,6,3)
+header_smd("Connector_PinHeader_2.54mm/PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Left",1,4,2.54,0.64,2.54,2.54,6,2.8,-1)
+socket("Connector_PinSocket_2.54mm/PinSocket_1x06_P2.54mm_Vertical",1,6,2.54,0.64,2.54,8.5,3.1,1.47)
+socket_lying("Connector_PinSocket_2.54mm/PinSocket_2x04_P2.54mm_Horizontal",2,4,2.54,0.64,1.52,8.5,3.1)
+socket_smd("Connector_PinSocket_2.54mm/PinSocket_2x04_P2.54mm_Vertical_SMD",2,4,2.54,0.64,5.08,8.5,3.7,1,1.47)
+dip("Package_DIP/DIP-8_W7.62mm",4,7.62,6.35,9.6)
+dip_socket("Package_DIP/DIP-14_W7.62mm_Socket",7,7.62,6.35,19.1,10.1)
+cerdip("Package_DIP/CERDIP-14_W7.62mm_SideBrazed",7,7.62,7.3,17.9)
+dip("Package_DIP/SMDIP-8_W9.53mm",4,8.6,6.35,9.6,"out",toe=1.2)
+dip("Package_DIP/SMDIP-6_W7.62mm",3,7.62,6.35,7.3,"cut")

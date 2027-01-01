@@ -14,6 +14,8 @@ struct Footprint {
     pads: Vec<Pad>,
     /// Of the body, as the description has it: `4 x 4 mm`.
     size: Option<[f64; 2]>,
+    /// The body as it is drawn: lower left and upper right corner, y to the back.
+    fab: [[f64; 2]; 2],
 }
 
 /// The numbers after `word` up to the next bracket.
@@ -36,7 +38,31 @@ fn read(path: &Path) -> Option<Footprint> {
         let (x, y) = p.strip_suffix(" mm")?.split_once(" x ")?;
         Some([x.parse().ok()?, y.parse().ok()?])
     });
-    Some(Footprint { name: path.file_stem()?.to_str()?.to_owned(), pads, size })
+    Some(Footprint { name: path.file_stem()?.to_str()?.to_owned(), pads, size, fab: drawn(&text) })
+}
+
+/// Around what is drawn of the body.
+fn drawn(text: &str) -> [[f64; 2]; 2] {
+    let (mut low, mut high) = ([f64::MAX; 2], [f64::MIN; 2]);
+    let mut add = |x: f64, y: f64| {
+        low = [low[0].min(x), low[1].min(-y)];
+        high = [high[0].max(x), high[1].max(-y)];
+    };
+    for shape in text.split("\n\t(").filter(|s| s.contains("\"F.Fab\"") && !s.starts_with("fp_text") && !s.starts_with("property")) {
+        let (a, b, c) = (numbers(shape, "(start "), numbers(shape, "(end "), numbers(shape, "(center "));
+        if let ([x, y], [ex, ey]) = (&c[..], &b[..]) {
+            let r = (x - ex).hypot(y - ey);
+            add(x - r, y - r);
+            add(x + r, y + r);
+            continue;
+        }
+        for p in [a, b] { if let [x, y] = p[..] { add(x, y); } }
+        for p in shape.split("(xy ").skip(1) {
+            let n: Vec<f64> = p.split(')').next().unwrap_or("").split_whitespace().filter_map(|n| n.parse().ok()).collect();
+            if let [x, y] = n[..] { add(x, y); }
+        }
+    }
+    [low, high]
 }
 
 /// `EP3x4.2mm` with the word `_EP`.
@@ -64,7 +90,7 @@ fn model_name(name: &str) -> String {
     for end in ["_ThermalVias", "_Pad", "_HandSold", "_Handsold"] {
         name = name.split(end).next().unwrap_or(name);
     }
-    name.to_owned()
+    name.replace("_LongPads", "")
 }
 
 #[derive(Debug)]
@@ -305,16 +331,89 @@ fn coil(library: &str, f: &Footprint) -> Option<String> {
     Some(format!("{maker}(\"{full}\",{sizes})\n"))
 }
 
+/// Pin headers and sockets, by the sizes in `header.rs` and `strip.rs` of Falkonda's `ecad-standard`.
+fn strip(library: &str, f: &Footprint) -> Option<String> {
+    let name = &f.name;
+    let full = format!("{library}/{name}");
+    let p = pitch(name)?;
+    let (cols, rows) = name.split('_').nth(1)?.split_once('x')?;
+    let (cols, rows): (usize, usize) = (cols.parse().ok()?, rows.parse().ok()?);
+    let (s, up, low, deep, out) = match p {
+        2.54 => (0.64, 6.0, 3.0, 2.54, 6.0),
+        2.0 => (0.5, 4.0, 2.8, 2.0, 4.0),
+        1.27 => (0.4, 3.0, 2.3, 0.0, 0.0),
+        _ => (0.3, 2.5, 2.1, 0.0, 0.0),
+    };
+    let h = match p { 2.54 => 2.54, 2.0 => 2.0, 1.27 => 1.5, _ => 1.3 };
+    // Sockets: M20-782, BF085, PBS1.27, BC065.
+    let tall = match p { 2.54 => 8.5, 2.0 => 4.5, 1.27 => 4.3, _ => 3.5 };
+    let end = match p { 2.54 => 1.47, 2.0 => 1.3, 1.27 => 0.885, _ => 0.75 };
+    let wide = f.fab[1][0] - f.fab[0][0];
+    let plastic = match (p, name.starts_with("PinSocket")) { (1.27, false) => [2.5, 3.4], (1.27, _) => [2.54, 3.0], (1.0, false) => [1.3, 2.3], (1.0, _) => [1.5, 2.5], _ => [p, 2.0 * p] }[cols - 1];
+    let is_smd = name.contains("SMD");
+    let pad = f.pads.iter().find(|p| p.number == "1")?;
+    let first = if pad.x < 0.0 { -1 } else { 1 };
+    let toe = pad.x.abs() + pad.w / 2.0 - 0.15 * p;
+    let grid = format!("{cols},{rows}");
+    Some(match (name.starts_with("PinSocket"), name.contains("Horizontal"), is_smd) {
+        (false, true, _) => format!("header_lying(\"{full}\",{grid},{})\n", join(&[p, s, 1.5, deep, out, low])),
+        (false, _, true) => format!("header_smd(\"{full}\",{grid},{},{first})\n", join(&[p, s, plastic, h, up, toe])),
+        (false, _, _) => format!("header(\"{full}\",{grid},{})\n", join(&[p, s, wide, h, up, low])),
+        (true, true, _) => format!("socket_lying(\"{full}\",{grid},{})\n", join(&[p, s, 1.5, if p > 2.3 { 8.5 } else { 6.35 }, low])),
+        (true, _, true) => format!("socket_smd(\"{full}\",{grid},{},{first},{})\n", join(&[p, s, plastic, tall, toe]), end),
+        (true, _, _) => format!("socket(\"{full}\",{grid},{}{})\n", join(&[p, s, wide, tall, low, end]), if p == 1.0 { ",-0.29" } else { "" }),
+    })
+}
+
+fn dual(library: &str, f: &Footprint) -> Option<String> {
+    let name = f.name.split("_LongPads").next()?.split("_Clearance").next()?;
+    let own = &model_name(&f.name);
+    let full = format!("{library}/{own}");
+    let w: f64 = name.split("_W").nth(1)?.split("mm").next()?.parse().ok()?;
+    let ys: Vec<f64> = f.pads.iter().filter(|p| !p.number.is_empty()).map(|p| p.y).collect();
+    let (low, high) = (ys.iter().copied().fold(f64::MAX, f64::min), ys.iter().copied().fold(f64::MIN, f64::max));
+    let n = ((high - low) / 2.54).round() as usize + 1;
+    let left = f.pads.iter().map(|p| p.x).fold(f64::MAX, f64::min);
+    let gaps: Vec<usize> = (0..2 * n).filter(|i| {
+        let (y, is_right) = if *i < n { (high - *i as f64 * 2.54, false) } else { (low + (i - n) as f64 * 2.54, true) };
+        !f.pads.iter().any(|p| (p.y - y).abs() < 0.1 && (p.x > left + 2.0) == is_right)
+    }).map(|i| i + 1).collect();
+    // The body as the standards have it, in the middle of what they allow.
+    let bw = if w < 12.0 { if n > 10 && w > 9.9 && w < 10.5 { 9.1 } else { 6.35 } } else { w - 1.5 };
+    let bl = match (n, w < 12.0) {
+        (1..=6, _) => n as f64 * 2.54 - 0.5,
+        (7, _) => 19.1, (8, _) => 19.3, (9, _) => 22.9, (10, _) => 26.0, (12, _) => 31.8, (14, true) => 34.9, (14, _) => 37.0, (20, _) => 52.1,
+        _ => n as f64 * 2.54 + 1.5,
+    };
+    let end = if gaps.is_empty() { String::new() } else { format!(",gaps={gaps:?}").replace(", ", ",") };
+    if own.starts_with("CERDIP") {
+        return Some(format!("cerdip(\"{full}\",{n},{}{})\n", join(&[w, 7.3, n as f64 * 2.54 + 0.1]), if own.contains("Socket") { ",3.0" } else { "" }));
+    }
+    if own.starts_with("SMDIP") {
+        let outer = f.pads.iter().map(|p| p.x + p.w / 2.0).fold(0.0, f64::max);
+        let is_cut = !own.contains("W9.53") && !own.contains("W11.48");
+        if is_cut { return Some(format!("dip(\"{full}\",{n},{},\"cut\"{end})\n", join(&[w.min(25.2), bw, bl]))); }
+        // Down beside the body, and out to the end of the pad.
+        let down = if w > 10.0 { 9.9 } else { 8.0 };
+        return Some(format!("dip(\"{full}\",{n},{},\"out\"{end},toe={})\n", join(&[down, bw, bl]), short(outer - 0.35 - down / 2.0)));
+    }
+    if own.contains("Socket") { return Some(format!("dip_socket(\"{full}\",{n},{}{end})\n", join(&[w, bw, bl, w + 2.5]))); }
+    Some(format!("dip(\"{full}\",{n},{}{end})\n", join(&[w, bw, bl])))
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let [standard, kern] = &args[..] else { return Err("lists STANDARD KERN".into()) };
     type Maker = fn(&str, &Footprint) -> Option<String>;
     const GULL: &str = "from gull import gull\n";
     const FLAT: &str = "from nolead import nolead\n";
+    const PINS: &str = "from header import header, header_lying, header_smd, socket, socket_lying, socket_smd\n";
     const CHIP: &str = "from chip import resistor, capacitor, led, moulded\nfrom can import can\n";
     let libraries: &[(&str, &str, Maker)] = &[("Package_SO", "from gull import gull\nfrom jay import jay\n", gull), ("Package_QFP", GULL, gull),
         ("Package_DFN_QFN", FLAT, nolead), ("Package_SON", FLAT, nolead), ("Resistor_SMD", CHIP, chip), ("Capacitor_SMD", CHIP, chip),
-        ("Capacitor_Tantalum_SMD", CHIP, chip), ("Inductor_SMD", "from chip import capacitor\nfrom coil import pressed, drum, shielded, air, wound\n", coil), ("LED_SMD", CHIP, chip), ("Diode_SMD", CHIP, chip), ("Fuse", CHIP, chip)];
+        ("Capacitor_Tantalum_SMD", CHIP, chip), ("Inductor_SMD", "from chip import capacitor\nfrom coil import pressed, drum, shielded, air, wound\n", coil), ("LED_SMD", CHIP, chip), ("Diode_SMD", CHIP, chip), ("Fuse", CHIP, chip), ("Package_DIP", "from dip import dip, dip_socket, cerdip\n", dual),
+        ("Connector_PinHeader_2.54mm", PINS, strip), ("Connector_PinHeader_2.00mm", PINS, strip), ("Connector_PinHeader_1.27mm", PINS, strip), ("Connector_PinHeader_1.00mm", PINS, strip),
+        ("Connector_PinSocket_2.54mm", PINS, strip), ("Connector_PinSocket_2.00mm", PINS, strip), ("Connector_PinSocket_1.27mm", PINS, strip), ("Connector_PinSocket_1.00mm", PINS, strip)];
     for (library, head, make) in libraries {
         let mut files: Vec<_> = std::fs::read_dir(Path::new(standard).join(format!("{library}.pretty")))?.flatten().map(|f| f.path()).collect();
         files.sort();
