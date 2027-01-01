@@ -1,0 +1,9 @@
+# Written by the tool `lists` from the footprints: change the tool, not this list.
+from things import relay, converter, buzzer, trimmer, slider, cell_clip, cell_ring, smd_box
+buzzer("Buzzer_Beeper/Buzzer_TDK_PS1240P02BT_D12.2mm_H6.5mm",12.2,6.5,5)
+buzzer("Buzzer_Beeper/Buzzer_TDK_PS1240P02CT3_D12.2mm_H3.5mm",12.2,3.5,5)
+buzzer("Buzzer_Beeper/Buzzer_TDK_PS1420P02CT_D14.0mm_H11.0mm",14,11,5)
+buzzer("Buzzer_Beeper/Buzzer_TDK_PS1440P02BT_D14.0mm_H8.0mm",14,8,5)
+buzzer("Buzzer_Beeper/Buzzer_TDK_PS1720P02_D17.0mm_H8.0mm",17,8,10)
+buzzer("Buzzer_Beeper/Buzzer_TDK_PS1740P02CE_D17.0mm_H4.6mm",17,4.6,10)
+buzzer("Buzzer_Beeper/Buzzer_TDK_PS1740P02E_D17.0mm_H7.5mm",17,7.5,10)

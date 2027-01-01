@@ -1,0 +1,171 @@
+from gull import mould
+# Power parts with legs through the board: TO-220, TO-247, TO-126 and the like. All is drawn lying on its back, the legs to the front.
+# feet: [x,y] of each hole. xc: middle of the body. w: width, hp: length of the plastic, h: with the tab. a: thickness, q: from the back to the middle of a leg.
+# t: thickness of the metal. kind: "tab" stands out of the plastic, "full" has plastic all around it, "plastic" has no metal to be seen.
+# b,c: width and thickness of a leg, bw,wide: width and length of its upper part. hole,hy: for the screw. way: "up", "down", "over" (the tab above).
+# z0: from the board to an upright body, yb: where its legs come out, dist: from the holes to a lying one.
+
+def power_body(kind,w,hp,h,a,q,t,hole,hy):
+ parts=[]
+ if kind=="tab":
+  body=mould(w-0.25,hp,0,a,q,0,0.15).at(0,hp/2,0)
+  k=0.05*w
+  plate=rect([-w/2,hp-0.6],[w/2,h]).chamfer(k,near(-w/2,h)).chamfer(k,near(w/2,h))+rect([-0.42*w,0.6],[0.42*w,hp])
+  if hole>0:
+   # A step beside the tab, where it was cut from the strip.
+   plate-=[rect([-w,hp-0.01],[-w/2+0.25,hp+1.6]),rect([w/2-0.25,hp-0.01],[w,hp+1.6])]
+   plate-=circle(hole/2).at(0,hy)
+  plate=plate.extrude(t)
+  plate.chamfer(0.06,top)
+  body-=box([-0.42*w,0.6,-1],[0.42*w,hp+1,t])
+  body-=box([-w,hp-0.61,-1],[w,hp+1,t])
+  r=min(0.75,0.08*w)
+  spot=[[-0.3*w,0.25*hp],[0.3*w,0.25*hp]]
+  if w<8: spot=[[0,0.7*hp]]
+  body-=cylinder(r,9).at(spot,z=a-0.1)
+  paint_list=[[body,"epoxy"],[cylinder(r,0.01).at(spot,z=a-0.1),"polished_epoxy"],[plate,"tin"]]
+  return paint_list
+ if kind=="plastic":
+  body=mould(w,h,0,a,q,0,0.3).at(0,h/2,0)
+  # Thinner around the screw.
+  body-=box([-w,hp,0.58*a],[w,h+1,a+1])
+  body-=cylinder(hole/2,9*a,center=True).at(0,hy,0)
+  body-=cylinder(0.75,9).at([[-0.3*w,0.25*hp],[0.3*w,0.25*hp]],z=a-0.1)
+  return [[body,"epoxy"]]
+ body=mould(w,h,0,a,q,0,0.3).at(0,h/2,0)
+ m=box([-0.42*w,0.16*h,-1],[0.42*w,0.93*h,t])
+ if hole>0:
+  # The plastic goes around the screw, so that it does not touch the metal.
+  m-=cylinder(hole/2+1,9,center=True).at(0,hy,0)
+  body-=cylinder(hole/2,9*a,center=True).at(0,hy,0)
+  body-=cylinder(hole/2+1.3,9).at(0,hy,a-0.12)
+ if w>12:
+  # Hollows at both edges for a clip, and two at the top.
+  body-=cylinder(0.11*w,9*a,center=True).at([[-w/2-0.03*w,hy],[w/2+0.03*w,hy]])
+  m-=cylinder(0.11*w+0.6,9*a,center=True).at([[-w/2-0.03*w,hy],[w/2+0.03*w,hy]])
+  body-=box([-1.2,-2,0.15*a],[1.2,0.35,9]).at([[-0.32*w,h],[0.32*w,h]])
+  body-=cylinder(1.1,9).at(0,0.3*h,a-0.1)
+ body-=m
+ m=m&box([-w,-1,0],[w,h+1,t])
+ return [[body,"epoxy"],[m.at(z=0.01),"tin"]]
+
+def power_leg(x,y,q,b,c,bw,wide,way,z0,yb,dist,a):
+ if way=="up":
+  if abs(y-yb)<0.2:
+   s=rect([-b/2,-3.2],[b/2,z0])
+   if wide>0: s+=rect([-bw/2,z0-wide],[bw/2,z0])
+   s=s.on(XZ).extrude(c,center=True)
+   s+=box([-b/2+0.1,-c/2+0.05,-3.5],[b/2-0.1,c/2-0.05,-3.2])
+   s+=box([-bw/2,-c/2,z0],[bw/2,c/2,z0+0.1])
+   return s.at(x,yb,0)
+  k=min(z0-0.6,1.6)
+  line=path([x,yb,z0+0.1],[x,yb,z0-k],[x,y,z0-k],[x,y,-3.3],r=min(1.1,0.45*abs(y-yb)))
+  if abs(z0-k)<1: line=path([x,yb,z0+0.1],[x,yb,z0-0.3],[x,y,0.9],[x,y,-3.3],r=0.6)
+  return rect(b,c).at(x,yb).sweep(line.at(0,0,-z0-0.1)).at(0,0,z0+0.1)
+ s=1
+ z=q
+ if way=="over":
+  s=-1
+  z=a-q
+ line=path([x,s*(dist+0.1),z],[x,y,z],[x,y,-3.3],r=1.0)
+ one=line.extrude([b,0,0]).thicken(c,center=True).at(-b/2,0,0)
+ if wide>0:
+  far=max(dist-wide,1.3)
+  one+=box([x-bw/2,s*far,z-c/2],[x+bw/2,s*(dist+0.05),z+c/2])
+ return one
+
+def power(name,feet,xc,kind,w,hp,h,a,q,t,b,c,bw,wide,hole,hy,way,z0=0,yb=0,dist=0):
+ model(name)
+ for p in power_body(kind,w,hp,h,a,q,t,hole,hy):
+  s=p[0]
+  if way=="up": s=s.rotate(X,90).at(xc,q+yb,z0)
+  if way=="down": s=s.at(xc,dist,0.02)
+  if way=="over": s=s.rotate(X,180).at(xc,-dist,a)
+  paint(s,p[1])
+ paint([power_leg(f[0],f[1],q,b,c,bw,wide,way,z0,yb,dist,a) for f in feet],"tin")
+
+# TO-92. way: "up", "front" (lies on its flat side), "back". xb: where the legs come out.
+def bean(name,feet,xb,way,z0=2.5,dist=3.9,thin=False):
+ model(name)
+ h=4.7
+ xc=(xb[0]+xb[len(xb)-1])/2
+ r=2.35
+ if thin:
+  h=3.1
+  shape=poly([-2,0.75],[-2,-0.1],[-1.25,-0.8],[1.25,-0.8],[2,-0.1],[2,0.75])
+ else: shape=circle(r).at(0,0.2)&rect([-9,-1.3],[9,9])
+ body=shape.extrude(h)
+ body.fillet(0.12)
+ if thin: seam=shape.offset(0.01).extrude(0.02).at(z=0.5*h)
+ else:
+  # The mark of the mould along both sides, and where it was filled.
+  seam=box([-r-0.015,0.19,0.15],[r+0.015,0.21,h-0.15])
+  body-=cylinder(0.55,0.06).at(0,0.5,h-0.05)
+ body+=seam
+ low=1.3
+ high=2.55
+ if way=="up": body=body.at(xc,0,z0)
+ if way=="front": body=body.rotate(X,90).at(xc,-dist,low)
+ if way=="back": body=body.rotate(X,-90).at(xc,dist,high)
+ paint(body,"epoxy")
+ legs=[]
+ for i in range(len(feet)):
+  f=feet[i]
+  x=xb[i]
+  if way=="up":
+   if abs(f[0]-x)+abs(f[1])<0.01: one=box([-0.24,-0.2,-3.2],[0.24,0.2,z0+0.2]).at(x,0,0)
+   else: one=rect(0.48,0.4).sweep(path([0,0,0],[0,0,-0.5],[f[0]-x,f[1],0.5-z0],[f[0]-x,f[1],-3.2-z0],r=0.4)).at(x,0,z0)
+  else:
+   s=1
+   z=high
+   if way=="front":
+    s=-1
+    z=low
+   e=s*(dist+0.1)
+   if abs(f[0]-x)<0.01: way3=path([x,e,z],[x,f[1],z],[x,f[1],-3.2],r=0.7)
+   else: way3=path([x,e,z],[x,s*(dist-0.6),z],[f[0],s*1.3,z],[f[0],f[1],z],[f[0],f[1],-3.2],r=0.4)
+   one=rect(0.48,0.4).on(XZ).at(x,e,z).sweep(way3)
+  legs+=[one]
+ paint(legs,"tin")
+
+# Round metal cans. f: flange, d: can, h: height, ring: [x,y] of the leads, turn: where the tab is.
+def metal_can(name,f,d,h,leads,xc,tw,tl,turn,top=""):
+ model(name)
+ z=0.5
+ e=0.25
+ wall=0.2
+ r=0.6
+ base=circle(f/2)+rect([0,-tw/2],[f/2+tl,tw/2]).rotate(Z,turn)
+ base=base.extrude(0.35).at(xc,0,z)
+ base.chamfer(0.05)
+ paint(base,"gold")
+ q=r*(1-sin(45))
+ outer=poly([0,0],[d/2+0.35,0],[d/2+0.35,0.2],[d/2,0.45],[d/2,h-r],arc([d/2-q,h-q],[d/2-r,h]),[0,h]).revolve()
+ if top!="":
+  o=0.34*d
+  outer-=cylinder(d/2-wall,h-wall)
+  outer-=cylinder(o,9).at(z=h-1)
+  if top=="Lens": paint((sphere(1.35*o).at(0,0,h-0.95*o)&cylinder(o-0.01,9).at(z=h-1)).at(xc,0,z+0.35),"glass")
+  else: paint(cylinder(o+0.3,0.4).at(xc,0,z+0.35+h-wall-0.4),"glass")
+  # The chip on its base, with a thread of gold.
+  paint(box([-0.2*d,-0.2*d,0],[0.2*d,0.2*d,0.3]).at(xc,0,z+0.35),"polished_epoxy")
+ paint(outer.at(xc,0,z+0.35),"nickel")
+ pin=cylinder(0.23,3.3+z).at(z=-3.3)
+ pin.chamfer(0.08,bottom)
+ paint(pin,"gold",at=leads)
+
+def to3(name,pins,xc,yc):
+ model(name)
+ screws=[[xc+15.08,yc],[xc-15.08,yc]]
+ leaf=hull(circle(12.9).at(xc,yc),circle(4.5).at(screws))-circle(2.05).at(screws)
+ leaf=leaf.extrude(1.6)
+ leaf.chamfer(0.15,outer)
+ paint(leaf,"nickel")
+ h=6.6
+ r=1.3
+ q=r*(1-sin(45))
+ cap=poly([0,0],[11.2,0],[11.2,0.5],[10.1,1.0],[9.8,h-r],arc([9.8-q,h-q],[9.8-r,h]),[0,h]).revolve()
+ paint(cap.at(xc,yc,1.6),"nickel")
+ pin=cylinder(0.5,4.2).at(z=-4)
+ pin.chamfer(0.15,bottom)
+ paint(pin,"nickel",at=pins)

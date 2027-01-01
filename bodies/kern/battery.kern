@@ -1,0 +1,10 @@
+# Written by the tool `lists` from the footprints: change the tool, not this list.
+from things import relay, converter, buzzer, trimmer, slider, cell_clip, cell_ring, smd_box
+cell_ring("Battery/BatteryHolder_Keystone_1058_1x2032",20,3.2,28.4,22.4,14.68)
+cell_ring("Battery/BatteryHolder_Keystone_1060_1x2032",20,3.2,28.4,22,14.68)
+cell_clip("Battery/BatteryHolder_Keystone_3000_1x12mm",12,2.5,7.874)
+cell_clip("Battery/BatteryHolder_Keystone_3001_1x12mm",12,2.5,6.604)
+cell_clip("Battery/BatteryHolder_Keystone_3002_1x2032",20,3.2,12.827)
+cell_clip("Battery/BatteryHolder_Keystone_3008_1x2450",24,5,15.24)
+cell_clip("Battery/BatteryHolder_Keystone_3009_1x2450",24,5,12.7)
+cell_ring("Battery/BatteryHolder_Keystone_3034_1x20mm",20,3.2,21.209,20,10.986)

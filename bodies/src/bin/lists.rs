@@ -301,7 +301,7 @@ fn chip(library: &str, f: &Footprint) -> Option<String> {
 const COILS: &[(&str, f64)] = &[("NR-20", 1.2), ("NR-24", 1.2), ("NR-30", 1.5), ("NR-40", 1.8), ("NR-50", 2.0), ("NR-60", 2.8), ("NR-80", 4.0), ("NR-10050", 5.0),
     ("MD-16", 1.0), ("MD-20", 1.2), ("MD-30", 1.5), ("MD-40", 1.8), ("MD-50", 2.0), ("XAL1010", 10.0), ("XAL1510", 10.0), ("XAL1580", 8.0), ("IHLP-1212", 2.0), ("IHLP-1616", 2.0),
     ("IHLP-2020", 3.0), ("IHLP-2525", 3.0), ("IHLP-3232", 4.0), ("IHLP-4040", 4.0), ("IHLP-5050", 5.0), ("IHLP-6767", 7.0), ("IHSM-3825", 4.45), ("IHSM", 6.35),
-    ("MSS1583", 8.3), ("SRR1208", 8.0), ("WE-PD-Typ", 4.5), ("WE-PD2", 5.4), ("WE-PDF", 6.4), ("PA4340", 3.0), ("PA4341", 5.0), ("MWSA1204", 4.0), ("MWSA1205", 5.0),
+    ("MSS1583", 8.3), ("SRR1208", 8.0), ("WE-PD-Typ", 4.5), ("WE-PD2", 5.4), ("WE-PDF", 6.4), ("PA4340", 3.0), ("PA4341", 3.0), ("MWSA1204", 4.0), ("MWSA1205", 5.0),
     ("MWSA1206", 6.0), ("2213", 13.0), ("DLG-0302", 2.0), ("DLG-0403", 3.2), ("DLG-0504", 4.5), ("DLG-0703", 3.5), ("DLG-0705", 5.0), ("DLG-1004", 4.0), ("DLG-1005", 5.4),
     ("1515SQ", 3.3), ("2222SQ", 5.3), ("2929SQ", 6.9), ("XHMI-6060", 6.0), ("XHMI-8080", 8.0)];
 
@@ -390,15 +390,332 @@ fn dual(library: &str, f: &Footprint) -> Option<String> {
         return Some(format!("cerdip(\"{full}\",{n},{}{})\n", join(&[w, 7.3, n as f64 * 2.54 + 0.1]), if own.contains("Socket") { ",3.0" } else { "" }));
     }
     if own.starts_with("SMDIP") {
-        let outer = f.pads.iter().map(|p| p.x + p.w / 2.0).fold(0.0, f64::max);
         let is_cut = !own.contains("W9.53") && !own.contains("W11.48");
         if is_cut { return Some(format!("dip(\"{full}\",{n},{},\"cut\"{end})\n", join(&[w.min(25.2), bw, bl]))); }
         // Down beside the body, and out to the end of the pad.
         let down = if w > 10.0 { 9.9 } else { 8.0 };
-        return Some(format!("dip(\"{full}\",{n},{},\"out\"{end},toe={})\n", join(&[down, bw, bl]), short(outer - 0.35 - down / 2.0)));
+        return Some(format!("dip(\"{full}\",{n},{},\"out\"{end},toe={})\n", join(&[down, bw, bl]), short(w / 2.0 + 0.3 - down / 2.0)));
     }
     if own.contains("Socket") { return Some(format!("dip_socket(\"{full}\",{n},{}{end})\n", join(&[w, bw, bl, w + 2.5]))); }
     Some(format!("dip(\"{full}\",{n},{}{end})\n", join(&[w, bw, bl])))
+}
+
+/// Name, kind, width, plastic, height, thickness, back to lead, metal, lead (width, thickness), its upper part (width, length), hole, its place, from
+/// the holes to a lying body. Sizes: see `tab.rs` of `ecad-standard`, in the middle of what the sheets allow.
+type Case = (&'static str, &'static str, [f64; 15]);
+const CASES: [Case; 9] = [
+    ("TO-220F", "plastic", [10.1, 9.2, 15.8, 4.7, 2.75, 0.0, 0.7, 0.5, 1.25, 3.0, 3.2, 12.8, 3.0, 0.0, 0.0]),
+    ("TO-220", "tab", [10.1, 9.02, 15.5, 4.5, 2.6, 1.3, 0.8, 0.5, 1.3, 3.8, 3.7, 12.61, 4.05, 0.0, 0.0]),
+    ("TO-247", "full", [15.9, 0.0, 20.9, 5.0, 2.4, 2.0, 1.2, 0.6, 2.0, 4.2, 3.6, 15.36, 4.5, 0.0, 0.0]),
+    ("TO-264", "full", [19.9, 0.0, 26.0, 5.0, 2.8, 2.0, 1.2, 0.7, 2.5, 2.4, 3.3, 19.87, 5.2, 0.0, 0.0]),
+    ("TO-218", "tab", [15.2, 12.4, 20.3, 4.8, 2.9, 1.9, 1.1, 0.6, 1.9, 4.0, 4.1, 16.2, 0.0, 0.0, 0.0]),
+    ("TO-126", "full", [7.8, 0.0, 11.0, 2.7, 1.4, 0.5, 0.76, 0.5, 1.2, 2.2, 3.2, 7.3, 3.8, 0.0, 0.0]),
+    ("TO-251", "tab", [6.6, 6.1, 7.1, 2.3, 1.1, 0.5, 0.7, 0.5, 0.9, 1.9, 0.0, 0.0, 0.0, 0.0, 0.0]),
+    ("TO-262", "tab", [10.1, 9.0, 10.3, 4.5, 2.6, 1.3, 0.8, 0.45, 1.3, 3.6, 0.0, 0.0, 0.0, 0.0, 0.0]),
+    ("Multiwatt", "tab", [20.0, 10.7, 17.5, 5.0, 2.65, 1.6, 0.7, 0.5, 0.0, 0.0, 3.7, 14.7, 0.0, 0.0, 0.0]),
+];
+
+fn spots(pads: &[&Pad]) -> String {
+    let all: Vec<String> = pads.iter().map(|p| format!("[{},{}]", short(p.x), short(p.y))).collect();
+    format!("[{}]", all.join(","))
+}
+
+/// Legs through the board: power parts, TO-92 and metal cans.
+fn through(library: &str, f: &Footprint) -> Option<String> {
+    let name = f.name.trim_end_matches("_HandSolder");
+    let full = format!("{library}/{}", model_name(&f.name));
+    let mut pads: Vec<&Pad> = Vec::new();
+    for p in &f.pads { if !p.number.is_empty() && pads.iter().all(|q| q.number != p.number) { pads.push(p); } }
+    let feet = spots(&pads);
+    let [low, high] = f.fab;
+    let (xc, yc) = ((low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0);
+    if name == "TO-3" { return Some(format!("to3(\"{full}\",{},{},{})\n", spots(&pads[..2]), short(pads[0].x - 1.69), short((pads[0].y + pads[1].y) / 2.0))); }
+    if name.starts_with("TO-92") {
+        let n = pads.len();
+        let middle = (pads[0].x + pads[n - 1].x) / 2.0;
+        let step = if n == 2 { 2.54 } else { 1.27 };
+        let out: Vec<String> = (0..n).map(|i| short(middle + (i as f64 - (n - 1) as f64 / 2.0) * step)).collect();
+        let way = if !name.contains("Horizontal") { "up" } else if yc < 0.0 { "front" } else { "back" };
+        let more = if name == "TO-92S" { ",z0=1.5,thin=True" } else if way != "up" { "" } else if name.contains("Inline") || n == 2 { ",z0=1.8" } else { "" };
+        return Some(format!("bean(\"{full}\",{feet},[{}],\"{way}\"{more})\n", out.join(",")));
+    }
+    let (kind, rest) = name.strip_prefix("TO-")?.split_once('-')?;
+    let kind = format!("TO-{kind}");
+    if let Some(case) = CASES.iter().find(|c| c.0 == kind) {
+        let is_wide = high[0] - low[0] > 15.0 && kind == "TO-220";
+        let (_, body, [w, hp, h, a, q, t, b, c, bw, wide, hole, hy, dist, ..]) = if is_wide { &CASES[8] } else { case };
+        let way = if rest.contains("Down") { "down" } else if rest.contains("Up") { "over" } else { "up" };
+        let (mut bw, mut wide, mut dist, mut stand) = (*bw, *wide, *dist, if *wide > 0.0 { *wide } else { 4.0 });
+        if kind == "TO-247" && pads.len() == 4 { bw = 1.6; }
+        let mut yb = 0.0;
+        if rest.contains("Stagger") {
+            (bw, wide) = (0.0, 0.0);
+            let lead: f64 = rest.split("_Lead").nth(1)?.split("mm").next()?.parse().ok()?;
+            dist = pads.iter().map(|p| p.y).fold(f64::MAX, f64::min) + lead;
+            yb = dist + a - q;
+            stand = if is_wide { 4.5 } else { 7.0 };
+        }
+        let end = match way { "up" => format!("z0={},yb={}", short(stand), short(yb)), _ => format!("dist={}", short(dist)) };
+        let sizes = join(&[*w, *hp, *h, *a, *q, *t, *b, *c, bw, wide, *hole, *hy]);
+        return Some(format!("power(\"{full}\",{feet},{},\"{body}\",{sizes},\"{way}\",{end})\n", short(xc)));
+    }
+    // Metal cans: flange, can, height.
+    let (flange, can, tall, tab) = match kind.as_str() {
+        "TO-18" => (5.5, 4.7, 4.9, [1.05, 1.0]), "TO-46" => (5.5, 4.7, 2.0, [1.05, 1.0]), "TO-52" => (5.5, 4.7, 3.5, [1.05, 1.0]), "TO-72" => (5.5, 4.7, 4.9, [1.05, 1.0]),
+        "TO-5" => (9.1, 8.3, 6.3, [0.8, 0.9]), "TO-39" | "TO-12" | "TO-33" => (9.1, 8.2, 6.3, [0.8, 0.9]), _ => (9.1, 8.2, 4.4, [0.8, 0.9]),
+    };
+    let n: usize = rest.split('_').next()?.parse().ok()?;
+    let circle = pads.iter().map(|p| p.x).fold(f64::MIN, f64::max);
+    let middle = pads.iter().flat_map(|p| pads.iter().map(move |q| (p.x - q.x).hypot(p.y - q.y))).fold(0.0, f64::max) / 2.0;
+    let _ = circle;
+    // One step before lead 1, and lead 1 is at the left.
+    let turn = 180.0 - if n == 10 { 36.0 } else { 45.0 };
+    let top = if name.ends_with("Window") { ",\"Window\"" } else if name.ends_with("Lens") { ",\"Lens\"" } else { "" };
+    Some(format!("metal_can(\"{full}\",{},{feet},{},{},{}{top})\n", join(&[flange, can, tall]), short(middle), join(&tab), short(turn)))
+}
+
+/// The number after this letter in a name: `L6.3mm`.
+fn after(name: &str, letter: &str) -> Option<f64> {
+    name.split('_').find_map(|p| p.strip_prefix(letter)?.strip_suffix("mm")?.parse().ok())
+}
+
+/// Parts with wires: resistors, diodes, capacitors, lights and coils.
+fn wired(library: &str, f: &Footprint) -> Option<String> {
+    let name = &model_name(&f.name);
+    let full = format!("{library}/{name}");
+    let mut pads: Vec<&Pad> = Vec::new();
+    for p in &f.pads { if !p.number.is_empty() && pads.iter().all(|q| q.number != p.number) { pads.push(p); } }
+    let legs = spots(&pads);
+    let n = pads.len();
+    let [low, high] = f.fab;
+    let (x, y) = ((low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0);
+    let p = pads[n - 1].x.hypot(pads[n - 1].y);
+    let round = |l: f64, d: f64, wire: f64, kind: &str| {
+        let sizes = join(&[p, l, d, wire]);
+        Some(if name.contains("Vertical") {
+            let down = if name.contains("CathodeUp") { ",down=False" } else { "" };
+            format!("standing(\"{full}\",{sizes},\"{kind}\"{down})\n")
+        } else { format!("lying(\"{full}\",{sizes},\"{kind}\")\n") })
+    };
+    let (l, d, w, h) = (after(name, "L"), after(name, "D"), after(name, "W"), after(name, "H"));
+    let boxed = |tall: f64, wire: f64, stuff: &str, more: &str| Some(format!("boxed(\"{full}\",{legs},{},{},\"{stuff}\"{more})\n", join(&[low[0], low[1], high[0], high[1]]), join(&[tall, wire])));
+    match library.split('_').next()? {
+        "Resistor" => {
+            if name.contains("DIN") { return round(l?, d?, if d? > 4.0 { 0.8 } else if d? > 2.0 { 0.6 } else { 0.5 }, if d? > 3.0 { "power" } else { "film" }); }
+            if name.contains("SIP") { return Some(format!("slab(\"{full}\",{legs},{},\"epoxy\")\n", join(&[high[0] - low[0] - 0.3, 2.3, 5.0]))); }
+            if name.contains("Shunt") { return boxed(8.0, 1.0, "white_plastic", ""); }
+            if name.contains("Power") { return boxed(if l? > 12.0 { 25.0 } else { 20.0 }, 0.8, "alumina", ",corner=0.6,resin=\"alumina\""); }
+            boxed(8.5, 0.6, "black_plastic", "")
+        }
+        "Diode" => {
+            let kind = name.split('_').nth(1)?;
+            // Length, thickness and wire, in the middle of what the makers' sheets allow.
+            let (l, d, wire) = match kind {
+                "A-405" => (5.2, 2.5, 0.55), "DO-15" => (6.5, 3.2, 0.8), "DO-201" | "DO-201AD" | "DO-201AE" => (9.0, 5.2, 1.25), "DO-34" => (2.9, 1.7, 0.5), "DO-35" => (3.9, 1.85, 0.5),
+                "DO-41" => (4.7, 2.5, 0.8), "P600" => (8.9, 8.9, 1.25), "5KP" | "5W" => (8.9, 8.9, 1.25), "T-1" => (3.0, 2.4, 0.55),
+                "Bridge" => {
+                    let (tall, lift, wire, more) = if name.ends_with("GBU") { (18.5, 2.3, 1.2, ",hole=3.6") } else if name.ends_with("GBL") { (11.0, 2.3, 1.1, "") } else if name.ends_with("KBPM") { (11.5, 2.3, 0.8, "") } else if name.ends_with("KBPC1") { (6.3, 1.5, 0.9, ",hole=3.8,flat=True") } else { (6.3, 1.5, 1.0, ",flat=True") };
+                    return Some(format!("bridge(\"{full}\",{legs},{}{more})\n", join(&[low[0], low[1], high[0], high[1], tall, lift, wire])));
+                }
+                _ => return None,
+            };
+            round(l, d, wire, if kind == "DO-34" || kind == "DO-35" { "glass" } else { "diode" })
+        }
+        "LED" => {
+            let look = if name.contains("Clear") { "clear_epoxy" } else if name.contains("IRBlack") { "smoke_lens" } else if name.contains("IRGrey") { "grey_lens" } else if name.contains("RGB") { "white_lens" } else { "red_lens" };
+            let flat = if name.contains("Flat") { "True" } else { "False" };
+            let (shape, a, b, tall, rim) = if name.contains("Rectangular") { ("block", w?, h.or_else(|| after(name.split("-3").next()?, "H"))?, 7.0, 0.0) } else if name.contains("Oval") { ("oval", w?, h?, 7.0, 0.0) } else if let (Some(w), Some(h)) = (w, h) { ("block", w.max(3.3), h, 3.0, 0.0) } else {
+                let d: f64 = name.split("_D").nth(1)?.split("mm").next()?.parse().ok()?;
+                match d as u32 { 3 => ("round", 3.0, 3.7, 5.2, 1.0), 4 => ("round", 4.0, 4.8, 7.0, 1.0), 5 => ("round", 5.0, 5.8, 8.7, 1.1), 8 => ("round", 8.0, 9.2, 11.0, 2.0), 10 => ("round", 10.0, 11.0, 13.5, 2.0), _ => ("round", 20.0, 20.0, 27.0, 2.0) }
+            };
+            let middle = (pads[0].x + pads[n - 1].x) / 2.0;
+            let back = pads.iter().map(|p| p.y).sum::<f64>() / n as f64;
+            let mut end = String::new();
+            if let (Some(o), Some(z)) = (after(name, "O"), after(name, "Z")) { end = format!(",out={},zl={}", short(o), short(z)); }
+            Some(format!("lamp(\"{full}\",{legs},{},{},\"{shape}\",{},{flat},\"{look}\"{end})\n", short(middle), short(back), join(&[a, b, tall, rim])))
+        }
+        "Capacitor" => {
+            if name.starts_with("CP_Axial") { return round(l?, d?, if d? > 9.0 { 0.8 } else { 0.6 }, "can"); }
+            if name.starts_with("C_Axial") { return round(l?, d?, 0.5, "ceramic"); }
+            if name.contains("Tantal") { let d = d?; return Some(format!("dipped(\"{full}\",{},0.5,\"yellow_epoxy\",polar=True)\n", join(&[p, d, d, d * 1.25 + 1.8]))); }
+            if name.contains("Disc") {
+                let (d, w) = (d?, w?);
+                return Some(format!("dipped(\"{full}\",{},\"ochre\")\n", join(&[p, d, w, d, if d > 9.0 { 0.65 } else { 0.5 }])));
+            }
+            if name.contains("Radial") {
+                let d = d?;
+                let snap = name.contains("SnapIn");
+                let tall = h.unwrap_or(if snap { if d > 34.0 { 45.0 } else if d > 28.0 { 40.0 } else { 30.0 } } else { match (d * 10.0) as u32 { 0..=40 => 7.0, 41..=65 => 11.0, 66..=80 => 11.5, 81..=100 => 16.0, 101..=130 => 21.0, 131..=160 => 25.0, _ => 35.5 } });
+                let wire = if d > 9.0 { if d > 15.0 { 0.8 } else { 0.6 } } else if d > 4.5 { 0.5 } else { 0.45 };
+                let more = if snap { ",legs=\"snap\"" } else if name.starts_with("C_") { ",polar=False" } else { "" };
+                return Some(format!("can_up(\"{full}\",{}{more})\n", join(&[d, tall, p, wire])));
+            }
+            // Film: wide ones are higher, as in the tables of their makers.
+            let w = w?;
+            let tall = match p { p if p < 8.0 => 4.8 + 1.05 * w, p if p < 12.0 => 5.5 + 1.15 * w, p if p < 16.0 => 6.0 + 1.1 * w, _ => 9.0 + 1.15 * w };
+            let stuff = if name.contains("MKT") { "blue_plastic" } else if name.contains("KS") || name.contains("KP") { "red_plastic" } else { "grey_plastic" };
+            boxed(tall, if p < 12.0 { 0.6 } else { 0.8 }, stuff, "")
+        }
+        "Inductor" => {
+            if name.starts_with("L_Axial") { return round(l?, d?, if name.contains("IHA") { 1.0 } else if d? > 5.0 { 0.8 } else { 0.55 }, if name.contains("IHA") { "sleeve" } else { "moulded" }); }
+            if name.contains("Toroid_Horizontal") { let d = d?; return Some(format!("ring_lying(\"{full}\",{})\n", join(&[d, d * 0.45, p, if d > 30.0 { 1.3 } else { 0.8 }]))); }
+            if name.contains("Toroid_Vertical") {
+                let l = l?;
+                return Some(format!("ring_up(\"{full}\",{})\n", join(&[l, w?, p, if name.contains("Bourns") { match l as u32 { 0..=14 => 0.51, 15..=17 => 0.64, 18..=20 => 0.51, 21..=24 => 0.82, _ => 1.6 } } else if l < 24.0 { 0.8 } else if l < 30.0 { 1.3 } else { 1.14 }])));
+            }
+            if name.starts_with("L_Radial") { let d = d?; return Some(format!("coil_up(\"{full}\",{})\n", join(&[d, if name.contains("IHB") { d * 0.95 } else if d < 10.0 { 9.5 } else { d * 0.75 }, p, if d > 15.0 { 1.1 } else { 0.8 }]))); }
+            // Chokes in a box. The name ends with its size.
+            let tall = ((high[0] - low[0]).min(high[1] - low[1]) * 0.95).clamp(14.0, 27.0);
+            boxed(tall, 0.8, "black_plastic", ",corner=0.8")
+        }
+        _ => None,
+    }
+}
+
+/// The first number between two words.
+fn between(text: &str, from: &str, to: &str) -> Option<f64> { text.split(from).nth(1)?.split(to).next()?.trim().parse().ok() }
+
+/// Crystals and clocks.
+fn quartz(library: &str, f: &Footprint) -> Option<String> {
+    let name = &model_name(&f.name);
+    let full = format!("{library}/{name}");
+    let [low, high] = f.fab;
+    let (w, d) = (high[0] - low[0], high[1] - low[1]);
+    let pads: Vec<String> = f.pads.iter().filter(|p| !p.number.is_empty()).map(|p| format!("[{}]", join(&[p.x, p.y, p.w, p.h]))).collect();
+    let pads = format!("[{}]", pads.join(","));
+    if name.contains("_HC") {
+        // Width, depth, height, thickness of the wire.
+        let (p, [w, d, h, wire]) = if name.contains("HC49-4H") { (4.88, [11.05, 4.65, 3.5, 0.43]) } else if name.contains("HC49") { (4.88, [11.05, 4.65, 13.46, 0.43]) }
+            else if name.contains("HC50") { (4.88, [11.05, 4.65, 13.46, 0.8]) } else { (3.76, [7.9, 3.2, between(name, "-", "mm").unwrap_or(8.0), 0.43]) };
+        let way = if name.contains("Horizontal") { format!("\"lie\",gap={}", short(-low[1] - h)) } else if name.contains("3Pin") { "\"up\",pins=3".into() } else { "\"up\"".into() };
+        return Some(format!("hc(\"{full}\",{},{way})\n", join(&[p, w, d, h, wire])));
+    }
+    if name.contains("_DS") || name.contains("Round") || name.contains("_C38") || name.contains("_C26") {
+        let d = after(name, "D")?;
+        let l = match (d * 10.0) as u32 { 0..=12 => 4.45, 13..=17 => 5.1, 18..=22 => 6.2, _ => 8.1 };
+        let p = f.pads.iter().find(|p| p.number == "2")?.x;
+        let way = if name.contains("Horizontal") { format!("\"lie\",gap={}", short((-low[1] - l).max(1.0))) } else { "\"up\"".into() };
+        return Some(format!("tube(\"{full}\",{},{way})\n", join(&[p, d, l, if d < 1.2 { 0.18 } else if d < 1.7 { 0.2 } else { 0.25 }])));
+    }
+    if f.pads[0].number == "1" && name.contains("DIP-") {
+        let pins: Vec<&Pad> = f.pads.iter().collect();
+        return Some(format!("clock_can(\"{full}\",{},{},{},5.1,[-1,-1])\n", spots(&pins), join(&[(low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0]), join(&[w, d])));
+    }
+    if name.contains("SG-8002D") {
+        // A DIP chip whose legs in the middle are missing.
+        let n = if name.ends_with("DC") { 4 } else { 7 };
+        let gaps: Vec<String> = (1..=2 * n).filter(|i| !f.pads.iter().any(|p| p.number == i.to_string())).map(|i| i.to_string()).collect();
+        return Some(format!("dip(\"{full}\",{n},7.62,6.35,{},gaps=[{}])\n", short(d - 0.2), gaps.join(",")));
+    }
+    let tall = match (w.max(d) * 10.0).round() as u32 { 0..=17 => 0.4, 18..=21 => 0.5, 22..=26 => 0.6, 27..=33 => 0.75, 34..=45 => 0.9, 46..=52 => 1.1, 53..=65 => 1.2, _ => 1.4 };
+    let plastic = ["_MA", "_MC", "SG8002", "_SiT"].iter().any(|k| name.contains(k));
+    if name.contains("Resonator") { return Some(format!("block(\"{full}\",{},{pads},\"ceramic\",jay=False)\n", join(&[w, d, 0.9]))); }
+    if plastic {
+        let h = if name.contains("_MA") { 4.0 } else if name.contains("8002JC") { 2.5 } else if name.contains("8002CA") { 1.4 } else if name.contains("_MC146") { 1.4 } else if name.contains("_MC") { 2.4 } else { 0.75 };
+        let jay = if name.contains("_SiT") || name.contains("8002C") { ",jay=False" } else { "" };
+        return Some(format!("block(\"{full}\",{},{pads}{jay})\n", join(&[w, d, h])));
+    }
+    Some(format!("tray(\"{full}\",{},{pads})\n", join(&[w, d, tall])))
+}
+
+/// DIP switches and push buttons.
+fn switch(library: &str, f: &Footprint) -> Option<String> {
+    let name = &model_name(&f.name);
+    let full = format!("{library}/{name}");
+    let [low, high] = f.fab;
+    let hole = library.ends_with("THT");
+    let (w, d, x, y) = (high[0] - low[0], high[1] - low[1], (low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0);
+    let pads: Vec<&Pad> = f.pads.iter().filter(|p| !p.number.is_empty() && p.number != "SH" && !p.number.starts_with('M')).collect();
+    // Places of the legs, and where they end.
+    let feet: Vec<String> = pads.iter().map(|p| { let out = (p.x - x).abs() + p.w / 2.0 - 0.15; format!("[{}]", join(&[p.x, p.y, out])) }).collect();
+    let feet = format!("[{}]", feet.join(","));
+    let end = if hole { ",hole=True" } else { "" };
+    if name.contains("SW_DIP") {
+        let n: usize = name.split("SPSTx").nth(1)?.get(..2)?.parse().ok()?;
+        let pitch = between(name, "_P", "mm").or_else(|| name.split("_P").last()?.split("mm").next()?.parse().ok())?;
+        let sizes = f.size.unwrap_or([w, d]);
+        let piano = name.contains("Piano");
+        let h = if pitch < 1.1 { 1.3 } else if pitch < 2.0 { 1.6 } else if name.contains("LowProfile") || name.contains("A6S") { 2.6 } else if piano { 5.5 } else { 3.8 };
+        let colour = if name.contains("Copal") || name.contains("A6H") || name.contains("A6S") { ",colour=\"black_plastic\"" } else if name.contains("LowProfile") { ",colour=\"blue_plastic\"" } else { "" };
+        return Some(format!("dips(\"{full}\",{},{n},{},{feet},{}{end}{}{colour})\n", join(&[x, y]), join(&[pitch, if piano { sizes[0] - 1.1 } else { w }, d, h]), short(0.2 * pitch), if piano { ",piano=True" } else { "" }));
+    }
+    let pegs: Vec<String> = f.pads.iter().filter(|p| p.number.is_empty()).map(|p| format!("[{}]", join(&[p.x, p.y, p.w]))).collect();
+    let pegs = if pegs.is_empty() { String::new() } else { format!(",pegs=[{}]", pegs.join(",")) };
+    // Name, height, size of the button (0 across: round), width of a leg, and more.
+    type Kind = (&'static str, [f64; 4], &'static str);
+    const KINDS: &[Kind] = &[("KMR2", [1.9, 2.1, 1.6, 0.6], ""), ("KSC6", [3.5, 3.5, 0.0, 0.7], ""), ("KSC7", [5.2, 3.5, 0.0, 0.7], ""), ("KSC9", [7.7, 3.5, 0.0, 0.7], ""), ("PTS125", [4.3, 6.9, 0.0, 1.0], ""), ("B3U-1", [1.6, 1.5, 0.0, 1.2], ""),
+        ("KXT3", [0.6, 1.2, 0.0, 0.8], ""), ("EVQP2_Middle", [2.5, 1.8, 0.0, 0.6], ""), ("EVQP2_Short", [2.1, 1.8, 0.0, 0.6], ""), ("EVQP2", [2.5, 1.8, 0.0, 0.6], ""), ("EVQQ2", [3.1, 3.2, 0.0, 0.7], ""), ("B3FS-100", [3.1, 3.5, 0.0, 0.7], ""),
+        ("B3FS-101", [4.3, 3.5, 0.0, 0.7], ""), ("B3FS-105", [7.3, 3.5, 0.0, 0.7], ""), ("PTS645", [4.3, 3.5, 0.0, 0.7], ""), ("PTS810", [2.5, 2.1, 1.5, 0.5], ""), ("SKQG_WithStem", [1.5, 2.5, 0.0, 0.7], ",cap=\"white_plastic\""),
+        ("SKQG_WithoutStem", [0.9, 2.0, 0.0, 0.7], ",cap=\"white_plastic\""), ("PTS636", [2.5, 2.4, 1.4, 0.6], ""), ("SW_PUSH-12", [7.3, 6.8, 0.0, 1.1], ""), ("B3F-102", [5.0, 3.5, 0.0, 0.7], ""), ("B3F-105", [7.3, 3.5, 0.0, 0.7], ""), ("B3F-106", [7.0, 3.5, 0.0, 0.7], ""), ("B3F-107", [9.5, 3.5, 0.0, 0.7], ""), ("B3F-1", [4.3, 3.5, 0.0, 0.7], ""), ("SW_PUSH_6", [4.3, 3.5, 0.0, 0.7], "")];
+    if name.contains("Angled") {
+        return Some(format!("push_side(\"{full}\",{},6,-1.25,2.2,{},7,3.5,3.5,{feet},0.7,hole=True)\n", short(x), short(low[1]))).map(|s| s.replace(",-1.25,2.2,", &format!(",{},{},", short(low[1] + 3.15 - 0.6), short(high[1] + 0.4))));
+    }
+    for (k, [h, yb, body_d, bw], lw) in [("EVQPU", [1.65, 0.0, 3.5, 2.0], 0.6), ("KMS", [1.4, 0.0, 2.8, 1.9], 0.6), ("EVQP7", [1.35, 0.0, 2.9, 1.7], 0.5), ("B3U-3", [1.6, 0.0, 2.5, 1.5], 1.2)] {
+        if name.contains(k) {
+            let _ = yb;
+            let front = high[1] - body_d;
+            // The button may look to the front or to the back.
+            return Some(if high[1] + low[1] > 0.4 && k == "EVQPU" {
+                format!("push_side(\"{full}\",{},{feet},{}{pegs})\n", join(&[x, w, low[1], low[1] + body_d, low[1] - 0.9, h, bw, 0.55 * h]), short(lw))
+            } else { format!("push_side(\"{full}\",{},{feet},{}{pegs})\n", join(&[x, w, front, high[1], low[1], h, bw, 0.55 * h]), short(lw)) });
+        }
+    }
+    let (_, [h, a, b, lw], more) = KINDS.iter().find(|k| name.contains(k.0))?;
+    let h = name.split("mm_H").nth(1).and_then(|h| h.trim_end_matches("mm").parse().ok()).unwrap_or(*h);
+    Some(format!("push(\"{full}\",{},{feet},{}{end}{more}{pegs})\n", join(&[x, y, w, d, h, *a, *b]), short(*lw)))
+}
+
+/// Relays, converters, buzzers, trimmers, varistors and holders for cells.
+fn thing(library: &str, f: &Footprint) -> Option<String> {
+    let name = &model_name(&f.name);
+    let full = format!("{library}/{name}");
+    let [low, high] = f.fab;
+    let bounds = join(&[low[0], low[1], high[0], high[1]]);
+    let (lugs, pads): (Vec<&Pad>, Vec<&Pad>) = f.pads.iter().partition(|p| p.number.is_empty() || p.number == "MP");
+    let pins = spots(&pads);
+    match library {
+        "Varistor" => {
+            let (d, w, p) = (after(name, "D")?, after(name, "W")?, pads[1].x);
+            Some(format!("dipped(\"{full}\",{},\"blue_plastic\",dy={})\n", join(&[p, d, w, d, if d > 11.0 { 0.8 } else { 0.6 }]), short(pads[1].y)))
+        }
+        "Buzzer_Beeper" => Some(format!("buzzer(\"{full}\",{},{},{})\n", short(after(name, "D")?), short(after(name, "H")?), short(pads[1].x))),
+        "Relay_THT" => {
+            let h = [("40.", 15.7), ("34.51_H", 5.0), ("34.51", 15.0), ("FTR-F1", 16.5), ("HF115", 15.7), ("EC2", 9.4), ("G5V", 11.5), ("G6S", 9.4), ("_JW", 20.0), ("FTR-LY", 15.0), ("G5LE", 19.0), ("G2RL", 15.7)].iter().find(|k| name.contains(k.0))?.1;
+            let small = f.pads[0].w < 2.2;
+            let stuff = if name.contains("Finder") { ",stuff=\"blue_plastic\"" } else if name.contains("EC2") || name.contains("JW") || name.contains("FTR-L") { ",stuff=\"white_plastic\"" } else { "" };
+            Some(format!("relay(\"{full}\",{pins},{bounds},{}{stuff})\n", join(&[h, if small { 0.5 } else { 0.9 }, if small { 0.25 } else { 0.4 }])))
+        }
+        "Converter_DCDC" => {
+            if name.ends_with("_SMD") {
+                let feet: Vec<String> = pads.iter().map(|p| format!("[{}]", join(&[p.x, p.y, p.x.abs() + p.w / 2.0 - 0.2]))).collect();
+                return Some(format!("push(\"{full}\",0,0,{},8.5,0,0,[{}],0.6)\n", join(&[high[0] - low[0], high[1] - low[1]]), feet.join(",")).replace("push(", "smd_box(").replace(",8.5,0,0,", ",8.5,"));
+            }
+            let (w, d) = (high[0] - low[0], high[1] - low[1]);
+            let large = w.min(d) > 15.0;
+            let h = if large { 10.2 } else if name.contains("R-78") || name.contains("TSR-1") { 17.5 } else if name.contains("TRN3") || name.contains("TSR0.5") { 10.4 } else if name.contains("OKI") { if name.contains("Hor") { 8.6 } else { 16.5 } } else if name.contains("TMR") { 11.1 } else if name.contains("JTE") { 10.2 } else { 10.0 };
+            let wire = if f.pads[0].w > 2.2 { 1.0 } else { 0.5 };
+            Some(format!("converter(\"{full}\",{pins},{bounds},{}{})\n", join(&[h, wire]), if large && !name.contains("TMR") { ",metal=True" } else { "" }))
+        }
+        "Potentiometer_THT" => {
+            if name.contains("PTA") { return Some(format!("slider(\"{full}\",{pins},{},{bounds},{})\n", spots(&lugs), name.split("PTA").nth(1)?.get(..2)?)); }
+            let (x, y) = ((low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0);
+            let is_3386 = name.contains("3386") || name.contains("T73");
+            let (h, r) = if name.contains("3006") { (6.35, 1.1) } else if name.contains("3296") { if name.contains("Vertical") { (10.0, 1.1) } else { (9.53, 1.1) } } else if name.contains("3386P") || name.contains("YP") { (4.9, 1.9) } else { (9.53, 1.9) };
+            let r = if is_3386 { 1.9 } else { r };
+            let (side, at) = if name.contains("Vertical") { ("top", if is_3386 { [x, y, h] } else { [low[0] + 1.3, y, h] }) }
+                else if name.contains("3006") { ("left", [low[0], y, 0.6 * h]) } else if name.contains("3296P") { ("left", [low[0], low[1] + 1.4, 0.5 * h]) } else if name.contains("3296") { ("left", [low[0], y, h - 1.4]) }
+                else if high[0] - low[0] > high[1] - low[1] { ("front", [x, low[1], h / 2.0]) } else { ("right", [high[0], y, h / 2.0]) };
+            Some(format!("trimmer(\"{full}\",{pins},{bounds},{},[{}],\"{side}\",{})\n", short(h), join(&at), short(r)))
+        }
+        "Battery" => {
+            let px = pads.iter().map(|p| p.x.abs()).fold(0.0, f64::max);
+            if name.contains("1058") || name.contains("1060") || name.contains("3034") { return Some(format!("cell_ring(\"{full}\",20,3.2,{},{})\n", join(&[high[0] - low[0], high[1] - low[1]]), short(px))); }
+            let d: f64 = name.split("1x").nth(1)?.trim_end_matches("mm").parse().ok()?;
+            let (d, t) = if d > 100.0 { ((d / 100.0).floor(), (d % 100.0) / 10.0) } else { (d, 2.5) };
+            Some(format!("cell_clip(\"{full}\",{})\n", join(&[d, t, px])))
+        }
+        _ => None,
+    }
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -409,9 +726,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     const FLAT: &str = "from nolead import nolead\n";
     const PINS: &str = "from header import header, header_lying, header_smd, socket, socket_lying, socket_smd\n";
     const CHIP: &str = "from chip import resistor, capacitor, led, moulded\nfrom can import can\n";
+    const THINGS: &str = "from things import relay, converter, buzzer, trimmer, slider, cell_clip, cell_ring, smd_box\n";
     let libraries: &[(&str, &str, Maker)] = &[("Package_SO", "from gull import gull\nfrom jay import jay\n", gull), ("Package_QFP", GULL, gull),
         ("Package_DFN_QFN", FLAT, nolead), ("Package_SON", FLAT, nolead), ("Resistor_SMD", CHIP, chip), ("Capacitor_SMD", CHIP, chip),
         ("Capacitor_Tantalum_SMD", CHIP, chip), ("Inductor_SMD", "from chip import capacitor\nfrom coil import pressed, drum, shielded, air, wound\n", coil), ("LED_SMD", CHIP, chip), ("Diode_SMD", CHIP, chip), ("Fuse", CHIP, chip), ("Package_DIP", "from dip import dip, dip_socket, cerdip\n", dual),
+        ("Package_TO_SOT_THT", "from power import power, bean, metal_can, to3\n", through),
+        ("Resistor_THT", "from wired import lying, standing, can_up, dipped, boxed, slab, bridge, lamp, coil_up, ring_lying, ring_up\n", wired),
+        ("Diode_THT", "from wired import lying, standing, can_up, dipped, boxed, slab, bridge, lamp, coil_up, ring_lying, ring_up\n", wired),
+        ("LED_THT", "from wired import lying, standing, can_up, dipped, boxed, slab, bridge, lamp, coil_up, ring_lying, ring_up\n", wired),
+        ("Capacitor_THT", "from wired import lying, standing, can_up, dipped, boxed, slab, bridge, lamp, coil_up, ring_lying, ring_up\n", wired),
+        ("Inductor_THT", "from wired import lying, standing, can_up, dipped, boxed, slab, bridge, lamp, coil_up, ring_lying, ring_up\n", wired),
+        ("Crystal", "from quartz import hc, tube, tray, block, clock_can\nfrom dip import dip\n", quartz), ("Oscillator", "from quartz import hc, tube, tray, block, clock_can\nfrom dip import dip\n", quartz),
+        ("Button_Switch_SMD", "from switch import dips, push, push_side\n", switch), ("Button_Switch_THT", "from switch import dips, push, push_side\n", switch),
+        ("Varistor", "from wired import dipped\n", thing), ("Relay_THT", THINGS, thing), ("Converter_DCDC", THINGS, thing), ("Potentiometer_THT", THINGS, thing), ("Battery", THINGS, thing), ("Buzzer_Beeper", THINGS, thing),
         ("Connector_PinHeader_2.54mm", PINS, strip), ("Connector_PinHeader_2.00mm", PINS, strip), ("Connector_PinHeader_1.27mm", PINS, strip), ("Connector_PinHeader_1.00mm", PINS, strip),
         ("Connector_PinSocket_2.54mm", PINS, strip), ("Connector_PinSocket_2.00mm", PINS, strip), ("Connector_PinSocket_1.27mm", PINS, strip), ("Connector_PinSocket_1.00mm", PINS, strip)];
     for (library, head, make) in libraries {

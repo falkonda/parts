@@ -1,0 +1,105 @@
+# Switches and push buttons.
+LOW=3.0
+
+# Legs: to the pads of an SMD part (at the left and right), or through holes.
+def legs_out(feet,w,b,c,zl,hole):
+ out=[]
+ for f in feet:
+  s=1
+  if f[0]<0: s=-1
+  x=s*w/2
+  if hole:
+   if abs(f[0])>w/2+0.05:
+    # Pressed in a little at the board, so that the switch stays in its holes.
+    line=path([x-s*0.2,0,zl],[s*(abs(f[0])+0.1),0,zl],[s*(abs(f[0])+0.1),0,0.3],[s*(abs(f[0])-0.25),0,-0.9],[s*(abs(f[0])+0.05),0,-2.0],[s*(abs(f[0])),0,-LOW-0.3],r=0.25)
+    out+=[line.extrude([0,b,0]).thicken(c,center=True).at(0,f[1]-b/2,0)]
+   else: out+=[box([f[0]-c,f[1]-b/2,-LOW],[f[0]+c,f[1]+b/2,zl])]
+  else:
+   end=f[2]
+   if end>w/2+0.5: line=path([x-s*0.2,0,zl],[x+s*0.35*(end-w/2),0,zl],[x+s*0.5*(end-w/2),0,c/2],[s*end,0,c/2],r=0.9*c)
+   elif end>w/2+0.05: line=path([x-s*0.5,0,c/2],[s*end,0,c/2])
+   else: line=path([x-s*0.3,0,zl],[x+s*0.03,0,zl],[x+s*0.03,0,c/2],[x-s*0.9,0,c/2],r=0.9*c)
+   out+=[line.extrude([0,b,0]).thicken(c,center=True).at(0,f[1]-b/2,0)]
+ return out
+
+# Pushed from above. h: with the button. a,b: size of the button (b=0: round). feet: [x,y,outer end]. plate: a sheet of metal on top.
+def push(name,xc,yc,w,d,h,a,b,feet,lw,hole=False,plate=True,stuff="black_plastic",cap="black_plastic",hb=0,pegs=[]):
+ model(name)
+ if hb==0: hb=min(0.75*h,3.4)
+ base=rect(w,d,r=0.06*w).extrude(hb-0.02).at(z=0.02)
+ round_hole=circle(a/2+0.08)
+ if b>0: round_hole=rect(a+0.16,b+0.16,r=0.25*b)
+ t=0.05*w
+ if plate:
+  sheet=(rect(w-0.03*w,d-0.03*w,r=0.05*w)-round_hole).extrude(0.2).at(z=hb)
+  # Riveted at the corners.
+  k=[[sx*(w/2-0.14*w),sy*(d/2-0.14*w)] for sx in [-1,1] for sy in [-1,1]]
+  if d>0.7*w and w>4:
+   sheet-=cylinder(0.07*w,9).at(k)
+   pins=cylinder(0.068*w,0.32).at(k,z=hb)
+   for p in pins: p.fillet(0.1,top)
+   paint([p.at(xc,yc,0) for p in pins],stuff)
+  paint(sheet.at(xc,yc,0),"steel")
+ knob=circle(a/2)
+ if b>0: knob=rect(a,b,r=0.22*b)
+ knob=knob.extrude(h-hb+0.1)
+ knob.fillet(min(0.12*a,0.4*(h-hb)),top)
+ paint(knob.at(xc,yc,hb-0.1),cap)
+ for p in pegs: base+=cylinder(p[2]/2-0.05,0.9).at(p[0]-xc,p[1]-yc,-0.85)
+ paint(base.at(xc,yc,0),stuff)
+ local=[[f[0]-xc,f[1]-yc,f[2]] for f in feet]
+ paint([l.at(xc,yc,0) for l in legs_out(local,w,lw,0.03*w if w<7 else 0.25,min(0.45*hb,1.0),hole)],"tin")
+
+# Pushed from the side, the button to the front. y0,y1: front and back of the body, yb: end of the button.
+def push_side(name,xc,w,y0,y1,yb,h,bw,bh,feet,lw,hole=False,stuff="black_plastic",cap="black_plastic",pegs=[]):
+ model(name)
+ body=box([-w/2,y0,0.02],[w/2,y1,0.82*h])
+ body.chamfer(0.05*w,Z)
+ cover=box([-w/2-0.03*w,y0+0.1,0.78*h],[w/2+0.03*w,y1-0.05,h])+box([-w/2-0.03*w,y0+0.3*(y1-y0),0.35*h],[-w/2+0.02*w,y1-0.25*(y1-y0),h])+box([w/2-0.02*w,y0+0.3*(y1-y0),0.35*h],[w/2+0.03*w,y1-0.25*(y1-y0),h])
+ cover.fillet(0.04*h+0.02,top)
+ body-=cover
+ for p in pegs: body+=cylinder(p[2]/2-0.05,0.7).at(p[0]-xc,p[1],-0.65)
+ paint(body.at(xc,0,0),stuff)
+ paint(cover.at(xc,0,0),"steel")
+ z=0.45*h
+ knob=rect(bw,bh,r=0.18*bh).on(XZ).extrude(y0-yb+0.1).at(xc,y0+0.1,z)
+ knob.fillet(0.1*bh,front)
+ paint(knob,cap)
+ local=[[f[0]-xc,f[1],f[2]] for f in feet]
+ paint([l.at(xc,0,0) for l in legs_out(local,w,lw,0.035*w,0.3*h,hole)],"tin")
+
+# DIP switches. n positions from the back to the front, p: pitch, w,d: body across and along. slide: length of an opening.
+def dips(name,xc,yc,n,p,w,d,h,feet,lw,hole=False,piano=False,colour="red_plastic"):
+ model(name)
+ body=box([-w/2,-d/2,0.1],[w/2,d/2,h])
+ body.chamfer(0.04*w,top)
+ sw=0.5*p
+ sl=0.52*w
+ cuts=[]
+ knobs=[]
+ for i in range(n):
+  y=((n-1)/2-i)*p
+  if piano:
+   cuts+=[box([-w/2-1,y-0.36*p,0.35*h],[-0.1*w,y+0.36*p,h+1])]
+   lever=poly([-0.12*w,0.4*h],[-w/2-0.12*w,0.62*h],[-w/2-0.12*w,0.95*h],[-0.3*w,0.95*h],[-0.12*w,0.8*h]).on(XZ).extrude(0.66*p,center=True).at(0,y,0)
+   lever.fillet(0.15,left)
+   knobs+=[lever]
+  else:
+   cuts+=[box([-sl/2,y-sw/2,h-0.3*w if w<6 else h-1.3],[sl/2,y+sw/2,h+1])]
+   s=0.3*sl
+   k=box([-sl/2+0.03*w,y-sw/2+0.04*p,0.55*h],[-sl/2+0.03*w+0.42*sl,y+sw/2-0.04*p,h-0.02*h])
+   k.fillet(0.04*p,top)
+   knobs+=[k]
+ body-=cuts
+ paint(body.at(xc,yc,0),colour)
+ paint([k.at(xc,yc,0) for k in knobs],"white_plastic")
+ # Numbers beside the openings, and where "on" is.
+ if not piano and p>1.9:
+  marks=[]
+  for i in range(n):
+   marks+=[text(f"{i+1}",0.5*p).rotate(Z,90).extrude(0.01).at(-w/2+0.13*w,((n-1)/2-i)*p,h)]
+  for m in marks: paint(m.at(xc,yc,0),"ink")
+  paint(text("ON",0.42*p).rotate(Z,90).extrude(0.01).at(xc+w/2-0.13*w,yc+(n-1)/2*p,h),"ink")
+ elif not piano: paint(cylinder(0.13*p,0.01).at(xc-w/2+0.1*w,yc+(n-1)/2*p,h),"ink")
+ local=[[f[0]-xc,f[1]-yc,f[2]] for f in feet]
+ paint([l.at(xc,yc,0) for l in legs_out(local,w,lw,0.25 if p>2 else 0.15,0.4*h,hole)],"tin")
